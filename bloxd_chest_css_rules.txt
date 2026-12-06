@@ -1,0 +1,201 @@
+.InvenItem { align-items:center;background-color:var(--InventoryItemColor);border-bottom:.2rem solid color-mix(in oklab,var(--InventoryItemColor) 93%,#fff);border-left:.2rem solid color-mix(in oklab,var(--InventoryItemColor) 80%,#000);border-radius:0;border-right:.2rem solid color-mix(in oklab,var(--InventoryItemColor) 93%,#fff);border-top:.2rem solid color-mix(in oklab,var(--InventoryItemColor) 80%,#000);contain:strict;display:flex;height:4rem;justify-content:center;width:4rem }
+.InvenItem:not(.HoverDisabled):hover { background-color:color-mix(in Oklab,var(--InventoryItemColor) 90%,#fff) }
+.InvenItem:not(.HoverDisabled):active { background-color:color-mix(in Oklab,var(--InventoryItemColor) 90%,#fff) }
+.InvenItem.Highlighted { background-color:color-mix(in Oklab,var(--InventoryItemColor) 65%,#fff) }
+.InvenItem.Highlighted:not(.HoverDisabled):hover { background-color:color-mix(in Oklab,var(--InventoryItemColor) 60%,#fff) }
+.InvenItem.Highlighted:not(.HoverDisabled):active { background-color:color-mix(in Oklab,var(--InventoryItemColor) 60%,#fff) }
+.InvenItem .InvenItemNewDot { animation:newItemSparkle .9s ease-in-out 2;height:1.25rem;pointer-events:none;position:absolute;right:.1rem;top:.1rem;width:1.25rem }
+.InvenItem .InvenItemNewDot:after,.InvenItem .InvenItemNewDot:before { clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);content:"";position:absolute }
+.InvenItem .InvenItemNewDot:before { background-color:#1a1f2e;inset:0 }
+.InvenItem .InvenItemNewDot:after { background-color:#fff;inset:.13rem }
+.InvenItem .InvenItemNewDot { animation:none }
+.InvenItem .InvenItemUnfilled { -ms-interpolation-mode:nearest-neighbor;background-size:100% 100%;height:85%;image-rendering:optimizeSpeed;image-rendering:-o-crisp-edges;image-rendering:pixelated;image-rendering:optimize-contrast;width:85% }
+.Chest { -ms-interpolation-mode:nearest-neighbor;height:auto;image-rendering:optimizeSpeed;image-rendering:-o-crisp-edges;image-rendering:pixelated;image-rendering:optimize-contrast;width:20% }
+.Chest,.Rewards { left:50%;position:absolute;top:50%;transform:translate(-50%,-50%) }
+.ChestsLeft { font-size:3vw;left:50%;position:absolute;top:75%;transform:translate(-50%,-50%) }
+.ClientGameInventoryButtons { align-items:stretch;display:flex;gap:.75rem;margin-bottom:.75rem;pointer-events:auto;touch-action:manipulation }
+.ClientGameInventoryButtons .GoldButton { flex:1 1;font-size:1.05rem;min-height:44px;min-width:0 }
+.ClientGameInventoryButtons .GoldButton .ButtonBody { align-items:center;display:flex;flex-direction:column;gap:.1rem;justify-content:center;padding:.35rem .8rem }
+.ClientGameInventoryButtons .GoldButton.DisabledNewButton .ClientGameInventoryButtonIcon { filter:grayscale(1);opacity:.65 }
+.ClientGameInventoryButtons .ClientGameInventoryButtonIcon { height:1.8rem;pointer-events:none;width:1.8rem }
+.ClientGameInventoryButtons .ClientGameInventoryButtonIcon img { height:100%;image-rendering:pixelated;object-fit:contain;width:100% }
+.EntireInventoryWrapper { align-items:center;box-sizing:border-box;contain:layout style paint;display:flex;flex-direction:column;height:100vh;height:100dvh;isolation:isolate;justify-content:flex-end;left:0;padding:var(--notchTop) var(--notchRight) calc(6rem + min(3rem,var(--notchBottom))) var(--notchLeft);pointer-events:none;position:fixed;top:0;width:100vw;z-index:15 }
+.EntireInventoryWrapper:after { content:"";flex:0 1 5rem }
+.InventoryAdOuter { contain:layout style;flex-grow:1;flex-shrink:1;min-height:0;width:100% }
+.InventoryWrapper { align-items:flex-start;display:flex;justify-content:space-between }
+.InventoryWrapper .InventoryAdOuter { align-items:flex-end;display:flex;flex-grow:1;height:100%;pointer-events:none;position:relative;z-index:1 }
+.InventoryWrapper .InventoryAdOuter .InventoryAd { height:calc(100% - 10rem);position:relative;width:100% }
+.InventoryWrapper .InventoryAdOuter .InventoryAd .InventoryAdInner { align-items:center;display:flex;height:100%;justify-content:center;left:0;position:absolute;top:0;width:100% }
+.InventoryWrapper .Inventory { display:flex;flex-direction:column;flex-shrink:0;height:100%;justify-content:flex-start;pointer-events:none;position:relative;touch-action:none;z-index:2 }
+.InventoryWrapper .Inventory .InventoryFiller { flex-grow:1 }
+.InventoryWrapper .Inventory .InvenBody { align-items:stretch;display:flex;gap:2rem;justify-content:center;pointer-events:all }
+.InventoryWrapper .Inventory .InvenBody .GridItemSlots { grid-gap:.2rem;display:grid;gap:.2rem;grid-template-columns:repeat(6,1fr) }
+.InventoryWrapper .Inventory .InvenBody .GridItemSlots.LeftSideItemSlots { padding-right:2rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide { align-items:flex-start;background-color:var(--InventoryPanelColour,#303a59);border:1px solid #0f0f0f;border-radius:0;display:flex;flex-direction:column;overflow:hidden;padding:1rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide .InvenLeftSideHeader { color:#f2f2f2;font-size:1.5rem;font-weight:700;text-align:center }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide .ChestItemSlotsWrapper { display:flex;flex-direction:row;justify-content:center }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide .ChestItemSlots { display:flex;flex-direction:column;gap:1rem;justify-content:center }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide .IronChestPasskeyEditorWrapper { align-items:center;display:flex;flex-direction:column;justify-content:center }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide .IronChestPasskeyEditor { font-size:1rem;padding:.5rem 1rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide .IronChestPasskeyEditor .IronChestPasskeyDigitInputWrapper { margin:.3rem 1rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide .IronChestPasskeyEditor .IronChestPasskeyInputConfirmButton { margin-top:.5rem;padding:.5rem 1.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideChestStandard { --InventoryItemColor:#bf832e;background-color:#a57027;border:1rem solid #e9e6e0 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideChestIron { --InventoryItemColor:#d6d1ca;background-color:#c9c4bd;border:1rem solid #e9e6e0 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideChestMoonstone { --InventoryItemColor:#d5d6f2;background-color:#cacbe6;border:1rem solid #e9e6e0 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideWoodEnchantingTable { --InventoryItemColor:#c4a57c;background:linear-gradient(#eee6da,#e2d4bf);border:1rem solid #9c784a }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideStoneEnchantingTable { --InventoryItemColor:#cccaca;background:linear-gradient(#eee6da,#e2d4bf);border:1rem solid #a3a1a1 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideIronEnchantingTable { --InventoryItemColor:#fcf9f0;background:linear-gradient(#eee6da,#e2d4bf);border:1rem solid #e8e6e3 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideGoldEnchantingTable { --InventoryItemColor:#ffd280;background:linear-gradient(#eee6da,#e2d4bf);border:1rem solid #f3aa24 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideDiamondEnchantingTable { --InventoryItemColor:#9ad1db;background:linear-gradient(#eee6da,#e2d4bf);border:1rem solid #25abc1 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideSalvagingTable { --InventoryItemColor:#5d6363;background:linear-gradient(#4d5353,#45454b);border:1rem solid #7c6034 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideHandCrafting { --InventoryItemColor:var(--InventorySlotColour,#394980) }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideWorkbench { --InventoryItemColor:#a9864f;background:linear-gradient(#99773f,#8a6836);border:1rem solid #624928 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideArtisanBench { --InventoryItemColor:#8e949a;background:linear-gradient(#7e848a,#6e747a);border:1rem solid #7c6034 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideFurnace { --InventoryItemColor:#8e949a;background:linear-gradient(#7e848a,#6e747a);border:1rem solid #515559 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideFurnace .InvenLeftSideHeader { color:#fcc41c }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSidePotionTable { --InventoryItemColor:#555b5b;background:linear-gradient(#454b4b,#3d4343);border:1rem solid #2d3131 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSidePotionTable .InvenLeftSideHeader { color:#a4d40c }
+.InventoryWrapper .Inventory .InvenBody .InvenBodyRight { --InventoryItemColor:var(--InventorySlotColour,#394980);align-items:center;background-color:var(--InventoryPanelColour,#303a59);border:1px solid #0f0f0f;border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:1rem }
+.InventoryWrapper .Inventory .InvenBody .InvenBodyRight .ArmourItemSlots { display:flex;gap:.2rem }
+.InventoryWrapper .Inventory .InvenBody .InvenBodyRight .GridItemSlots { margin:1rem 0 0 }
+.DraggedInvenItem { align-items:center;height:4rem;width:4rem;z-index:17 }
+.DraggedInvenItem,.InvenHoveredItemInfo { display:flex;left:0;pointer-events:none;position:absolute;top:0;transform:translate(-1000px,-1000px) }
+.InvenHoveredItemInfo { background-color:#22283b;border:1px solid #0f0f0f;border-radius:0;color:#f2f2f2;flex-direction:column;font-size:1.2rem;max-width:20rem;padding:.4rem;width:max-content;z-index:16 }
+.InvenHoveredItemInfo.DraggedInvenItemName { left:.5rem;position:absolute;top:4.5rem;transform:none;z-index:17 }
+.InvenHoveredItemInfo .InvenHoveredItemInfoDescription { color:#cfcfcf;font-size:.8rem;white-space:pre-line }
+.InvenHoveredItemInfo .InvenHoveredItemInfoDescription .TextFromServerIngameItem { position:relative;top:.3rem }
+.IronChestPasskeyInputScreen { background-color:#c9c4bd;border:1rem solid #e9e6e0 }
+.IronChestPasskeyInput { align-items:center;display:flex;flex-direction:column;font-size:2rem;justify-content:center;padding:1rem 2rem }
+.IronChestPasskeyInput .IronChestPasskeyInputTitle { padding:.3rem 1rem }
+.IronChestPasskeyInput .GoldButton { box-shadow:none;margin:0 }
+.IronChestPasskeyInput .IronChestPasskeyInputRow { align-items:center;display:flex;flex-direction:row;justify-content:center }
+.IronChestPasskeyInput .IronChestPasskeyInputRow .IronChestPasskeyDigitInputWrapper { margin:.6rem 1.5rem }
+.IronChestPasskeyInput .IronChestPasskeyInputRow .IronChestPasskeyDigitInputWrapper .IronChestPasskeyDigitInput { align-items:center;display:flex;flex-direction:column;justify-content:center }
+.IronChestPasskeyInput .IronChestPasskeyInputRow .IronChestPasskeyDigitInputWrapper .IronChestPasskeyDigitInput .IronChestPasskeyDigit { align-items:center;background-color:#838383;border-left:1px solid #000;border-right:1px solid #000;display:flex;height:100%;justify-content:center;padding:.3rem .5rem;width:100% }
+.IronChestPasskeyInput .IronChestPasskeyInputRow .IronChestPasskeyDigitInputWrapper .IronChestPasskeyDigitInput .IronChestPasskeyChangeDigitButton { align-items:center;border-bottom:1px solid #000;border-top:1px solid #000;display:flex;height:100%;justify-content:center;width:100% }
+.IronChestPasskeyInput .IronChestPasskeyInputRow .IronChestPasskeyDigitInputWrapper .IronChestPasskeyDigitInput .IronChestPasskeyChangeDigitButton .ButtonBody { padding:.3rem .5rem }
+.IronChestPasskeyInput .IronChestPasskeyInputConfirmButton { margin-top:1rem }
+.EnchantingTable .EnchantingTableBody .EnchantingTableLeft .InvenItem { height:8rem;width:8rem }
+.SalvagingTable .SalvagingTableBody .SalvagingTableLeft .InvenItem { height:8rem;width:8rem }
+.CreativeItemSlotsWrapper { display:flex }
+.CreativeItemSlotsWrapper .CreativeCategoryRail { --tab-size:min(6rem,calc((var(--rail-height, 27.95rem) - (var(--tab-rows) - 1)*0.2rem)/var(--tab-rows)));grid-gap:.2rem;align-content:start;contain:size;display:grid;flex-shrink:0;gap:.2rem;grid-auto-rows:var(--tab-size);grid-template-columns:repeat(2,var(--tab-size));width:calc(var(--tab-size)*2 + .2rem) }
+.CreativeItemSlotsWrapper .CreativeCategoryRail .CreativeCategoryTab { align-items:center;background-color:var(--InventorySlotColour,#394980);border-radius:0;box-sizing:border-box;color:#f2f2f2;cursor:pointer;display:flex;font-size:calc(var(--tab-size)*.4);justify-content:center;padding:calc(var(--tab-size)*.18) }
+.CreativeItemSlotsWrapper .CreativeCategoryRail .CreativeCategoryTab:hover { background-color:color-mix(in Oklab,var(--InventorySlotColour,#394980) 90%,#fff) }
+.CreativeItemSlotsWrapper .CreativeCategoryRail .CreativeCategoryTab:active { background-color:color-mix(in Oklab,var(--InventorySlotColour,#394980) 90%,#fff) }
+.CreativeItemSlotsWrapper .CreativeCategoryRail .CreativeCategoryTab.Selected { background-color:var(--InventorySlotSelectedColour,#6578ba);outline:1px solid #fff;outline-offset:-1px }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain { align-items:center;display:flex;flex-direction:column }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreativeItemSlotsSearchRow { display:flex;gap:.4rem;justify-content:center;margin-bottom:.5rem;position:relative;width:100% }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreativeItemSlotsSearchRow .CreativeItemSlotsSearch { background-color:var(--InventorySlotColour,#394980);font-size:1.3rem;height:2.25rem;width:20rem }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreativeItemSlotsSearchRow .CreativeItemSlotsSearch::placeholder { color:#cfcfcf }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreativeItemSlotsSearchRow .CreativeCategoryIcon { align-items:center;display:flex;flex-shrink:0;height:max(1.8rem,22px);justify-content:center;width:max(1.8rem,22px) }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreativeItemSlotsSearchRow .CreativeCategoryDropdown { flex:0 0 45%;min-width:0 }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreativeItemSlotsSearchRow .CreativeCategoryDropdown .CreativeCategoryDropdownButton { align-items:center;background-color:var(--InventorySlotColour,#394980);border-radius:0;box-sizing:border-box;color:#f2f2f2;cursor:pointer;display:flex;font-size:1.3rem;gap:.5rem;height:100%;padding:0 .8rem }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreativeItemSlotsSearchRow .CreativeCategoryDropdown .CreativeCategoryDropdownButton span { flex:1 1;font-size:1.15rem;line-height:1.1;min-width:0;overflow-wrap:anywhere }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreativeItemSlotsSearchRow .CreativeCategoryDropdown .CreativeCategoryDropdownMenu { grid-gap:.2rem;background-color:#22283b;border-radius:0;display:grid;gap:.2rem;grid-template-columns:repeat(3,1fr);left:0;padding:.3rem;position:absolute;right:0;top:calc(100% + .2rem);z-index:1 }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreativeItemSlotsSearchRow .CreativeCategoryDropdown .CreativeCategoryDropdownMenu .CreativeCategoryDropdownOption { align-items:center;background-color:var(--InventorySlotColour,#394980);border-radius:0;box-sizing:border-box;color:#f2f2f2;cursor:pointer;display:flex;font-size:1.1rem;gap:.5rem;min-height:max(3rem,44px);padding:.3rem .5rem }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreativeItemSlotsSearchRow .CreativeCategoryDropdown .CreativeCategoryDropdownMenu .CreativeCategoryDropdownOption.Selected { background-color:var(--InventorySlotSelectedColour,#6578ba);outline:1px solid #fff;outline-offset:-1px }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreateItemSlotsScrollable { display:flex }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreateItemSlotsScrollable .CreativeScrollButtons { align-items:center;box-sizing:border-box;display:flex;flex-direction:column;height:100%;justify-content:space-between;padding:.2rem .2rem 0 0 }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreateItemSlotsScrollable .CreativeScrollButtons .CreativeScrollButton { align-items:center;background-color:#22283b;border-radius:0;cursor:pointer;display:flex;height:4rem;justify-content:center;transition:background-color .2s;width:max(2rem,25px) }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreateItemSlotsScrollable .CreativeScrollButtons .CreativeScrollButton:hover { background-color:#3c4b68 }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreateItemSlotsScrollable .CreativeScrollButtons .CreativeScrollButton:active { background-color:#3c4b68 }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreateItemSlotsScrollable .CreativeScrollButtons .CreativeScrollButton.Down .svg-inline--fa { rotate:180deg }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreateItemSlotsScrollable .CreativeItemSlots { --InventoryItemColor:var(--InventorySlotColour,#394980);height:25.2rem;overflow-x:clip;overflow-y:auto;width:26.8rem }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreateItemSlotsScrollable .CreativeItemSlots .CreativeItemSlotsInner { grid-gap:.2rem 0;display:grid;gap:.2rem 0;grid-template-columns:repeat(6,1fr);padding-right:.5rem;touch-action:none }
+.CreativeItemSlotsWrapper .CreativeItemSlotsMain .CreateItemSlotsScrollable .CreativeItemSlots .CreativeItemSlotsInner .LazyLoadedItemWrapper { height:4rem;transform:scale(.9);width:4rem }
+.CreativeItemSlotsWrapper.WithRail { flex:1 1;gap:.6rem }
+.CreativeItemSlotsWrapper.WithRail .CreativeItemSlotsMain .CreateItemSlotsScrollable { flex:1 1;min-height:25.2rem }
+.CreativeItemSlotsWrapper.WithRail .CreativeItemSlotsMain .CreateItemSlotsScrollable .CreativeItemSlots { contain:size;height:auto }
+.CreativeItemSlotsWrapper.WithDropdown .CreativeItemSlotsMain .CreativeItemSlotsSearchRow { height:max(2.75rem,40px);min-width:100%;width:0 }
+.CreativeItemSlotsWrapper.WithDropdown .CreativeItemSlotsMain .CreativeItemSlotsSearchRow .CreativeItemSlotsSearch { flex:1 1;height:100%;min-width:0;width:auto }
+.Inventory .InvenBody .InvenLeftSide .DoubleChestSlots .GridItemSlots { grid-template-columns:repeat(12,1fr) }
+.HotBarItem { align-items:center;background-color:var(--InventorySlotColour,#394980);border:.25rem solid var(--InventoryPanelColour,#303a59);border-radius:0;color:#fff;cursor:pointer;display:flex;height:calc(3.5rem - 1px);outline:1px solid #0f0f0f;position:relative;width:calc(3.5rem - 1px) }
+.HotBarItem.SelectedItem { background-color:var(--InventorySlotSelectedColour,#6578ba);margin-bottom:5px;outline:1px solid #fff;z-index:1 }
+.HotBarItem.ButtonHotBarItem { align-items:center;display:flex;font-size:2.25rem;justify-content:center;opacity:1;pointer-events:auto;transition:opacity .15s }
+.HotBarItem.ButtonHotBarItem.HiddenButtonHotBarItem { opacity:0;pointer-events:none }
+.HotBarItem .HotbarItemNumber { font-size:1.5rem;position:absolute;text-align:center;top:-1.4rem;width:100% }
+.HotBarContainer { --InventoryItemColor:var(--InventorySlotColour,#394980);align-items:center;display:flex;flex-direction:column;justify-content:center }
+.HotBarContainer .HotBar { align-items:flex-start;display:flex;height:4rem;justify-content:center;pointer-events:auto;position:relative;width:53.4rem;z-index:2 }
+.HotBarContainer .HotBar.HoverDisabled .ScaleOnHover { transform:none }
+.HotBarContainer .HotBar .HotBarGameItemsContainer { display:flex;justify-content:space-between;width:42rem }
+.HotBarContainer .HotBar .HotBarGameItemsContainer .InvenItem { border:.25rem solid var(--InventoryPanelColour,#303a59);border-radius:0;height:calc(3.5rem - 1px);outline:1px solid #0f0f0f;width:calc(3.5rem - 1px) }
+.HotBarContainer .HotBar .HotBarGameItemsContainer .InvenItem.Selected { background-color:var(--InventorySlotSelectedColour,#6578ba);outline:1px solid #fff }
+.HotBarContainer .HotBar .HotBarFiller { align-items:center;flex-grow:1;justify-content:center }
+.HotBarContainer .SelectedItemName { color:#fff;font-size:1.5rem;margin-bottom:2rem;pointer-events:none;position:absolute;text-align:start;width:42rem }
+.HotBarContainer .SelectedItemName.NoAuraBar { margin-bottom:.5rem }
+.HotBarContainer .SelectedItemName.Enchanted .SelectedItemNameGradient { left:50%;position:absolute;top:0;transform:translateX(-50%);width:100% }
+.HotBarContainer .SelectedItemName.Enchanted .SelectedItemNameGradient .TextFromServerIngameItem { position:relative;top:.25rem }
+.HotBarContainer .SelectedItemName.Enchanted .SelectedItemNameGradient .IndividualText { animation:shine calc(var(--duration)*1.25) linear infinite;background:linear-gradient(110deg,var(--enchantmentColour),var(--enchantmentColour) 2rem,#fff 2rem,#fff 4rem,var(--enchantmentColour) 4rem,var(--enchantmentColour));background-position:-4rem 0;background-size:calc(200% + 4rem) 100% }
+.HotBarContainer .SelectedItemName.Enchanted .SelectedItemNameGradient .IndividualText { background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none }
+.HotBarContainer .SelectedItemName.Enchanted .SelectedItemNameNormal { color:transparent }
+.HotBarContainer .SelectedItemName.Enchanted .SelectedItemNameNormal .TextFromServerIngameItem { opacity:0 }
+.HotBarContainer .SelectedItemName .SelectedItemShotsLeft { display:inline }
+.Baf2MachinePane.Baf2BenchPane .Baf2BenchSlot:has(>.InvenItem>.ItemWrapper) .Baf2BenchGhost { display:none }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane { --InventoryItemColor:var(--InventorySlotColour,#394980) }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneBurnerDrill { --InventoryItemColor:#82603f;background-color:#634427;border:1rem solid #3a2716 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneBurnerDrill { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneElectricDrill { --InventoryItemColor:#477380;background-color:#2b525d;border:1rem solid #183139 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneElectricDrill { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneCrusher { --InventoryItemColor:#6c6a66;background-color:#4a4845;border:1rem solid #2b2a28 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneCrusher { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneSmelter { --InventoryItemColor:#9c4f42;background-color:#7c3328;border:1rem solid #451a14 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneSmelter { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneAlloyKiln { --InventoryItemColor:#6a6484;background-color:#4b4660;border:1rem solid #2a2638 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneAlloyKiln { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneGenerator { --InventoryItemColor:#7d6830;background-color:#5a4816;border:1rem solid #33290b }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneGenerator { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PanePress { --InventoryItemColor:#4d6c99;background-color:#34507a;border:1rem solid #1d2e47 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PanePress { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneWireMill { --InventoryItemColor:#92613a;background-color:#6e421d;border:1rem solid #3e240f }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneWireMill { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneAssembler { --InventoryItemColor:#4b7656;background-color:#30553a;border:1rem solid #1a3221 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneAssembler { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneTreeCutter { --InventoryItemColor:#6b773c;background-color:#4f5a24;border:1rem solid #2c3413 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneTreeCutter { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneVoltEngine { --InventoryItemColor:#58488e;background-color:#3d2f6b;border:1rem solid #221a3d }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneVoltEngine { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneDeepDrill { --InventoryItemColor:#4f4880;background-color:#36305e;border:1rem solid #1e1a36 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneDeepDrill { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneShatterMill { --InventoryItemColor:#675a85;background-color:#4a3f63;border:1rem solid #29233a }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneShatterMill { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneSkyTap { --InventoryItemColor:#3d6f8c;background-color:#24506a;border:1rem solid #132d3d }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneSkyTap { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneCrystalVat { --InventoryItemColor:#7a4890;background-color:#5a2f6b;border:1rem solid #331a3d }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneCrystalVat { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneRecycler { --InventoryItemColor:#4d7243;background-color:#33522c;border:1rem solid #1c3018 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneRecycler { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneCropHarvester { --InventoryItemColor:#73694a;background-color:#534a2f;border:1rem solid #2f2a1a }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.Baf2Pane.Baf2PaneCropHarvester { border-width:.5rem }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideMachineBench { --InventoryItemColor:#8ea2b4;background-color:#56687a;border:1rem solid #2f3a45 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSidePartsBench { --InventoryItemColor:#dd8a45;background-color:#a4501f;border:1rem solid #5e2a12 }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideToolBench { --InventoryItemColor:#9a7bc6;background-color:#65448f;border:1rem solid #35234f }
+.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideMachineBench .SelectionReticle,.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSidePartsBench .SelectionReticle,.InventoryWrapper .Inventory .InvenBody .InvenLeftSide.InvenLeftSideToolBench .SelectionReticle { filter:drop-shadow(0 0 .12rem rgba(0,0,0,.95)) }
+.ClientGameInventoryButtons .GoldButton.Baf2QuestsButton { box-sizing:border-box;flex:0 1 var(--baf2-backpack-width,29rem);font-size:1.25rem }
+.ClientGameInventoryButtons .GoldButton.Baf2QuestsButton .ClientGameInventoryButtonIcon { height:2.2rem;width:2.2rem }
+.ClientGameInventoryButtons .GoldButton.Baf2TutorialButton { aspect-ratio:1;box-sizing:border-box;flex:0 0 auto;margin-left:auto }
+.ClientGameInventoryButtons .GoldButton.Baf2TutorialButton .ButtonBody { padding:.35rem }
+.ClientGameInventoryButtons .GoldButton.Baf2TutorialButton .ClientGameInventoryButtonIcon { align-items:center;display:flex;font-size:1.9rem;height:2.2rem;justify-content:center;width:2.2rem }
+.ClientGameInventoryButtons:has(.Baf2QuestsButton) { pointer-events:none }
+.ClientGameInventoryButtons:has(.Baf2QuestsButton) .Baf2QuestsButton,.ClientGameInventoryButtons:has(.Baf2QuestsButton) .Baf2TutorialButton { pointer-events:auto }
+.EntireInventoryWrapper:has(.Baf2QuestsButton) { align-items:safe center;padding-left:calc(var(--notchLeft) + .5rem);padding-right:calc(var(--notchRight) + min(21rem,34vw) + 1rem + 8px) }
+.EntireInventoryWrapper:has(.Baf2QuestsButton) { padding-right:calc(var(--notchRight) + min(200px,36vw) + 16px) }
+.ClientGameInventoryButtons .GoldButton.Baf2TutorialButton { min-height:40px }
+.ClientGameInventoryButtons .GoldButton.Baf2TutorialButton .ButtonBody { padding:2px }
+.ClientGameInventoryButtons .GoldButton.Baf2TutorialButton .ClientGameInventoryButtonIcon { font-size:18px;height:20px;width:20px }
+.ClientGameInventoryButtons .GoldButton.Baf2QuestsButton { font-size:max(1.25rem,12px);min-height:40px }
+.ClientGameInventoryButtons .GoldButton.Baf2QuestsButton .ButtonBody { flex-direction:row;gap:6px;padding:2px 12px }
+.ClientGameInventoryButtons .GoldButton.Baf2QuestsButton .ClientGameInventoryButtonIcon { height:20px;width:20px }
+.ItemSlotBar { background:#1a1f2e;bottom:8%;height:max(.35rem,4px);left:10%;pointer-events:none;position:absolute;right:10% }
+.ItemSlotBar i { background:#3fd2f2;display:block;height:100% }
+.ItemSlotBar.Mid i { background:#ffb914 }
+.ItemSlotBar.Low i { animation:itemSlotBarLow 1s steps(2,jump-none) infinite;background:#e34f4f }
+.ItemSlotBar.Low i { animation:none }
+.ChestContainer { height:5.5rem;position:relative;width:5rem }
+.ChestContainer .ChestImage { -ms-interpolation-mode:nearest-neighbor;animation:chestShake .4s 3;bottom:0;image-rendering:optimizeSpeed;image-rendering:-o-crisp-edges;image-rendering:pixelated;image-rendering:optimize-contrast;left:50%;position:absolute;transform:translateX(-50%);transform-origin:center center;transition:width .2s;width:4rem }
+.ChestContainer .ChestImage.ChestImageSmall { width:2.5rem }
+.ChestContainer .ChestShine { animation-delay:.2s;animation-duration:.2s;animation-fill-mode:backwards;animation-iteration-count:1;animation-name:fadeInScaleUp;bottom:1rem;clip-path:polygon(0 0,100% 0,70% 100%,30% 100%);height:2.5rem;isolation:isolate;left:calc(50% - 1.9rem);position:absolute;width:3.8rem }
+.ChestContainer .ChestShine .ChestShineBackground { background:linear-gradient(0,rgba(255,185,20,.8),rgba(255,185,20,0));bottom:0;height:100%;left:0;position:absolute;width:100% }
+.ChestContainer .RewardItemsContainer { align-items:center;display:flex;gap:.4rem;height:3rem;justify-content:center;left:0;position:absolute;top:0;width:100% }
+.ChestContainer .RewardItemsContainer .RewardItem { font-size:1.5rem;height:100%;position:relative;transform-origin:center bottom;width:0 }
+.ChestContainer .RewardItemsContainer .RewardItem.RewardItemShow .TextFromServer { bottom:.25rem;opacity:1 }
+.ChestContainer .RewardItemsContainer .RewardItem .TextFromServer { bottom:-1rem;opacity:0;position:absolute;transform:translateX(-50%);transition:opacity .4s,bottom .4s;transition-delay:.2s }

@@ -17,7 +17,7 @@
       "id": "C1R1",
       "slug": "fall",
       "name": "Where the Cage Fell",
-      "file": "blocks/ch1/C1R1_fall.js",
+      "file": "code-blocks/chapter-1/launchers/C1R1_fall.js",
       "enemies": 2,
       "boss": false,
       "next": "C1R2",
@@ -69,14 +69,14 @@
         ]
       ],
       "bytes": 1130,
-      "module_file": "blocks/ch1/modules/C1R1.js",
+      "module_file": "code-blocks/chapter-1/launchers/modules/C1R1.js",
       "module_bytes": 569
     },
     {
       "id": "C1R2",
       "slug": "ascent",
       "name": "The Mossveil Ascent",
-      "file": "blocks/ch1/C1R2_ascent.js",
+      "file": "code-blocks/chapter-1/launchers/C1R2_ascent.js",
       "enemies": 3,
       "boss": false,
       "next": "C1R3",
@@ -128,14 +128,14 @@
         ]
       ],
       "bytes": 1146,
-      "module_file": "blocks/ch1/modules/C1R2.js",
+      "module_file": "code-blocks/chapter-1/launchers/modules/C1R2.js",
       "module_bytes": 622
     },
     {
       "id": "C1R3",
       "slug": "rain",
       "name": "The Rainwell",
-      "file": "blocks/ch1/C1R3_rain.js",
+      "file": "code-blocks/chapter-1/launchers/C1R3_rain.js",
       "enemies": 3,
       "boss": false,
       "next": "C1R4",
@@ -187,14 +187,14 @@
         ]
       ],
       "bytes": 1132,
-      "module_file": "blocks/ch1/modules/C1R3.js",
+      "module_file": "code-blocks/chapter-1/launchers/modules/C1R3.js",
       "module_bytes": 599
     },
     {
       "id": "C1R4",
       "slug": "shelter",
       "name": "Pilgrim\u2019s Shelter",
-      "file": "blocks/ch1/C1R4_shelter.js",
+      "file": "code-blocks/chapter-1/launchers/C1R4_shelter.js",
       "enemies": 0,
       "boss": false,
       "next": "C1R5",
@@ -246,14 +246,14 @@
         ]
       ],
       "bytes": 1150,
-      "module_file": "blocks/ch1/modules/C1R4.js",
+      "module_file": "code-blocks/chapter-1/launchers/modules/C1R4.js",
       "module_bytes": 477
     },
     {
       "id": "C1R5",
       "slug": "causeway",
       "name": "The Broken Causeway",
-      "file": "blocks/ch1/C1R5_causeway.js",
+      "file": "code-blocks/chapter-1/launchers/C1R5_causeway.js",
       "enemies": 4,
       "boss": false,
       "next": "C1R6",
@@ -305,14 +305,14 @@
         ]
       ],
       "bytes": 1154,
-      "module_file": "blocks/ch1/modules/C1R5.js",
+      "module_file": "code-blocks/chapter-1/launchers/modules/C1R5.js",
       "module_bytes": 675
     },
     {
       "id": "C1R6",
       "slug": "seamer_rest",
       "name": "The Carrying Arch",
-      "file": "blocks/ch1/C1R6_seamer_rest.js",
+      "file": "code-blocks/chapter-1/launchers/C1R6_seamer_rest.js",
       "enemies": 0,
       "boss": false,
       "next": "C1R7",
@@ -364,14 +364,14 @@
         ]
       ],
       "bytes": 1150,
-      "module_file": "blocks/ch1/modules/C1R6.js",
+      "module_file": "code-blocks/chapter-1/launchers/modules/C1R6.js",
       "module_bytes": 482
     },
     {
       "id": "C1R7",
       "slug": "seamer",
       "name": "The Brass Seamer",
-      "file": "blocks/ch1/C1R7_seamer.js",
+      "file": "code-blocks/chapter-1/launchers/C1R7_seamer.js",
       "enemies": 0,
       "boss": true,
       "next": "C1R8",
@@ -423,14 +423,14 @@
         ]
       ],
       "bytes": 1148,
-      "module_file": "blocks/ch1/modules/C1R7.js",
+      "module_file": "code-blocks/chapter-1/launchers/modules/C1R7.js",
       "module_bytes": 476
     },
     {
       "id": "C1R8",
       "slug": "opening_scene",
       "name": "The Fallen Cage \u00b7 Court Viaduct",
-      "file": "blocks/ch1/C1R8_opening_scene.js",
+      "file": "code-blocks/chapter-1/launchers/C1R8_opening_scene.js",
       "enemies": 0,
       "boss": false,
       "next": null,
@@ -482,7 +482,7 @@
         ]
       ],
       "bytes": 1178,
-      "module_file": "blocks/ch1/modules/C1R8.js",
+      "module_file": "code-blocks/chapter-1/launchers/modules/C1R8.js",
       "module_bytes": 511
     }
   ]

@@ -1,0 +1,682 @@
+{
+ "packed": 1,
+ "kind": "mesh",
+ "title": "Crawler",
+ "npc": {
+  "name": "",
+  "size": 1,
+  "pose": "standing",
+  "lift": 0,
+  "facing": 0,
+  "look": {
+   "skin": "skin_0_4",
+   "eyes": "eyes_0_0",
+   "eyebrows": "eyebrows_1_0",
+   "shoes": "shoes_0_0",
+   "body": "body_0_1",
+   "legs": "legs_0_0",
+   "head": "head_1_0",
+   "hat": null,
+   "back": null
+  }
+ },
+ "groups": [
+  {
+   "id": "g_shell",
+   "name": "Shell",
+   "open": true
+  },
+  {
+   "id": "g_legs",
+   "name": "Legs",
+   "open": true
+  }
+ ],
+ "blocks": [],
+ "parts": [
+  {
+   "label": "Carapace",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_shell",
+   "size": [
+    0.92,
+    0.3,
+    0.72
+   ],
+   "offset": [
+    0,
+    0.66,
+    0
+   ],
+   "color": [
+    113,
+    129,
+    105
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Hump",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_shell",
+   "size": [
+    0.74,
+    0.26,
+    0.58
+   ],
+   "offset": [
+    0,
+    0.86,
+    -0.04
+   ],
+   "color": [
+    152,
+    168,
+    134
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Belly",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_shell",
+   "size": [
+    0.8,
+    0.16,
+    0.62
+   ],
+   "offset": [
+    0,
+    0.5,
+    0
+   ],
+   "color": [
+    66,
+    80,
+    62
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Ridge 1",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_shell",
+   "size": [
+    0.84,
+    0.1,
+    0.1
+   ],
+   "offset": [
+    0,
+    0.96,
+    -0.22
+   ],
+   "color": [
+    138,
+    158,
+    120
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Ridge 2",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_shell",
+   "size": [
+    0.74,
+    0.1,
+    0.1
+   ],
+   "offset": [
+    0,
+    0.92,
+    0.02
+   ],
+   "color": [
+    138,
+    158,
+    120
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Ridge 3",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_shell",
+   "size": [
+    0.64,
+    0.1,
+    0.1
+   ],
+   "offset": [
+    0,
+    0.88,
+    0.26
+   ],
+   "color": [
+    138,
+    158,
+    120
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Head",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.42,
+    0.26,
+    0.3
+   ],
+   "offset": [
+    0,
+    0.56,
+    0.46
+   ],
+   "color": [
+    66,
+    80,
+    62
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Brow",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.44,
+    0.07,
+    0.12
+   ],
+   "offset": [
+    0,
+    0.7,
+    0.44
+   ],
+   "color": [
+    80,
+    96,
+    74
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Eye R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.06,
+    0.05,
+    0.03
+   ],
+   "offset": [
+    -0.11,
+    0.58,
+    0.61
+   ],
+   "color": [
+    255,
+    150,
+    96
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": [
+    120,
+    60,
+    30
+   ]
+  },
+  {
+   "label": "Eye L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.06,
+    0.05,
+    0.03
+   ],
+   "offset": [
+    0.11,
+    0.58,
+    0.61
+   ],
+   "color": [
+    255,
+    150,
+    96
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": [
+    120,
+    60,
+    30
+   ]
+  },
+  {
+   "label": "Eye small R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.04,
+    0.03,
+    0.03
+   ],
+   "offset": [
+    -0.19,
+    0.66,
+    0.6
+   ],
+   "color": [
+    255,
+    150,
+    96
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": [
+    100,
+    50,
+    26
+   ]
+  },
+  {
+   "label": "Eye small L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.04,
+    0.03,
+    0.03
+   ],
+   "offset": [
+    0.19,
+    0.66,
+    0.6
+   ],
+   "color": [
+    255,
+    150,
+    96
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": [
+    100,
+    50,
+    26
+   ]
+  },
+  {
+   "label": "Mandible R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.1,
+    0.1,
+    0.22
+   ],
+   "offset": [
+    -0.1,
+    0.44,
+    0.62
+   ],
+   "color": [
+    72,
+    86,
+    68
+   ],
+   "rotation": [
+    0.20944,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Mandible L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.1,
+    0.1,
+    0.22
+   ],
+   "offset": [
+    0.1,
+    0.44,
+    0.62
+   ],
+   "color": [
+    72,
+    86,
+    68
+   ],
+   "rotation": [
+    0.20944,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Leg -1-1 upper",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_legs",
+   "size": [
+    0.1,
+    0.3,
+    0.1
+   ],
+   "offset": [
+    -0.44,
+    0.52,
+    -0.3
+   ],
+   "color": [
+    66,
+    80,
+    62
+   ],
+   "rotation": [
+    -0.41888,
+    0,
+    -0.45379
+   ]
+  },
+  {
+   "label": "Leg -1-1 foot",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_legs",
+   "size": [
+    0.12,
+    0.22,
+    0.12
+   ],
+   "offset": [
+    -0.62,
+    0.24,
+    -0.44
+   ],
+   "color": [
+    52,
+    64,
+    50
+   ],
+   "rotation": [
+    -0.17453,
+    0,
+    -0.59341
+   ]
+  },
+  {
+   "label": "Leg -11 upper",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_legs",
+   "size": [
+    0.1,
+    0.3,
+    0.1
+   ],
+   "offset": [
+    -0.44,
+    0.52,
+    0.3
+   ],
+   "color": [
+    66,
+    80,
+    62
+   ],
+   "rotation": [
+    0.41888,
+    0,
+    -0.45379
+   ]
+  },
+  {
+   "label": "Leg -11 foot",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_legs",
+   "size": [
+    0.12,
+    0.22,
+    0.12
+   ],
+   "offset": [
+    -0.62,
+    0.24,
+    0.44
+   ],
+   "color": [
+    52,
+    64,
+    50
+   ],
+   "rotation": [
+    0.17453,
+    0,
+    -0.59341
+   ]
+  },
+  {
+   "label": "Leg 1-1 upper",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_legs",
+   "size": [
+    0.1,
+    0.3,
+    0.1
+   ],
+   "offset": [
+    0.44,
+    0.52,
+    -0.3
+   ],
+   "color": [
+    66,
+    80,
+    62
+   ],
+   "rotation": [
+    -0.41888,
+    0,
+    0.45379
+   ]
+  },
+  {
+   "label": "Leg 1-1 foot",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_legs",
+   "size": [
+    0.12,
+    0.22,
+    0.12
+   ],
+   "offset": [
+    0.62,
+    0.24,
+    -0.44
+   ],
+   "color": [
+    52,
+    64,
+    50
+   ],
+   "rotation": [
+    -0.17453,
+    0,
+    0.59341
+   ]
+  },
+  {
+   "label": "Leg 11 upper",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_legs",
+   "size": [
+    0.1,
+    0.3,
+    0.1
+   ],
+   "offset": [
+    0.44,
+    0.52,
+    0.3
+   ],
+   "color": [
+    66,
+    80,
+    62
+   ],
+   "rotation": [
+    0.41888,
+    0,
+    0.45379
+   ]
+  },
+  {
+   "label": "Leg 11 foot",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_legs",
+   "size": [
+    0.12,
+    0.22,
+    0.12
+   ],
+   "offset": [
+    0.62,
+    0.24,
+    0.44
+   ],
+   "color": [
+    52,
+    64,
+    50
+   ],
+   "rotation": [
+    0.17453,
+    0,
+    0.59341
+   ]
+  },
+  {
+   "label": "Moss tuft R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_shell",
+   "size": [
+    0.16,
+    0.1,
+    0.16
+   ],
+   "offset": [
+    0.3,
+    1.0,
+    0.1
+   ],
+   "color": [
+    150,
+    172,
+    124
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Moss tuft L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_shell",
+   "size": [
+    0.13,
+    0.08,
+    0.13
+   ],
+   "offset": [
+    -0.26,
+    0.98,
+    -0.14
+   ],
+   "color": [
+    140,
+    164,
+    116
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,547 @@
+{
+ "packed": 1,
+ "kind": "mesh",
+ "title": "The Brass Seamer",
+ "npc": {
+  "name": "",
+  "size": 1,
+  "pose": "standing",
+  "lift": 0,
+  "facing": 0,
+  "look": {
+   "skin": "skin_0_4",
+   "eyes": "eyes_0_0",
+   "eyebrows": "eyebrows_1_0",
+   "shoes": "shoes_0_0",
+   "body": "body_0_1",
+   "legs": "legs_0_0",
+   "head": "head_1_0",
+   "hat": null,
+   "back": null
+  }
+ },
+ "groups": [
+  {
+   "id": "g_body",
+   "name": "Body",
+   "open": true
+  },
+  {
+   "id": "g_limbs",
+   "name": "Limbs",
+   "open": true
+  },
+  {
+   "id": "g_head",
+   "name": "Head",
+   "open": true
+  }
+ ],
+ "blocks": [],
+ "parts": [
+  {
+   "label": "hip",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.35,
+    0.24,
+    0.74
+   ],
+   "offset": [
+    0,
+    0.18,
+    0
+   ],
+   "color": [
+    62,
+    70,
+    64
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "bootA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.34,
+    0.72,
+    0.38
+   ],
+   "offset": [
+    -0.42,
+    0.5,
+    0.12
+   ],
+   "color": [
+    62,
+    70,
+    64
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "bootB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.34,
+    0.72,
+    0.38
+   ],
+   "offset": [
+    0.42,
+    0.5,
+    -0.05
+   ],
+   "color": [
+    62,
+    70,
+    64
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "cape",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.8,
+    1.6,
+    0.2
+   ],
+   "offset": [
+    0,
+    1.25,
+    -0.36
+   ],
+   "color": [
+    135,
+    60,
+    62
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "torso",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.48,
+    0.95,
+    0.74
+   ],
+   "offset": [
+    0,
+    1.22,
+    0
+   ],
+   "color": [
+    102,
+    94,
+    75
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "plate",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.06,
+    0.62,
+    0.12
+   ],
+   "offset": [
+    0,
+    1.18,
+    0.41
+   ],
+   "color": [
+    185,
+    155,
+    105
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "collar",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.82,
+    0.22,
+    0.86
+   ],
+   "offset": [
+    0,
+    1.62,
+    0.02
+   ],
+   "color": [
+    62,
+    70,
+    64
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "shoulders",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.4,
+    0.56,
+    0.74
+   ],
+   "offset": [
+    0,
+    1.92,
+    0
+   ],
+   "color": [
+    62,
+    70,
+    64
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "pauldron",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.14,
+    0.46,
+    0.12
+   ],
+   "offset": [
+    0,
+    2.04,
+    0.4
+   ],
+   "color": [
+    185,
+    155,
+    105
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "head",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    1.17,
+    0.76,
+    0.72
+   ],
+   "offset": [
+    0,
+    2.52,
+    0
+   ],
+   "color": [
+    217,
+    204,
+    176
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "visor",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.86,
+    0.26,
+    0.1
+   ],
+   "offset": [
+    0,
+    2.36,
+    0.4
+   ],
+   "color": [
+    43,
+    47,
+    44
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "eyes",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.2,
+    0.14,
+    0.08
+   ],
+   "offset": [
+    -0.24,
+    2.58,
+    0.42
+   ],
+   "color": [
+    247,
+    196,
+    128
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "glow": [
+    255,
+    255,
+    198
+   ]
+  },
+  {
+   "label": "hornA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.24,
+    0.62,
+    0.28
+   ],
+   "offset": [
+    -0.42,
+    3.12,
+    0
+   ],
+   "color": [
+    185,
+    155,
+    105
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.34
+   ]
+  },
+  {
+   "label": "hornB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.24,
+    0.62,
+    0.28
+   ],
+   "offset": [
+    0.42,
+    3.12,
+    0
+   ],
+   "color": [
+    185,
+    155,
+    105
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.34
+   ]
+  },
+  {
+   "label": "claw",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.26,
+    1.3,
+    0.26
+   ],
+   "offset": [
+    0.95,
+    1.3,
+    0.32
+   ],
+   "color": [
+    185,
+    155,
+    105
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "blade",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.16,
+    1.6,
+    0.16
+   ],
+   "offset": [
+    -0.95,
+    1.1,
+    0.05
+   ],
+   "color": [
+    231,
+    227,
+    207
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "eyesOther",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.2,
+    0.14,
+    0.08
+   ],
+   "offset": [
+    0.24,
+    2.58,
+    0.42
+   ],
+   "color": [
+    247,
+    196,
+    128
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "glow": [
+    255,
+    255,
+    198
+   ]
+  },
+  {
+   "label": "rivet",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.18,
+    0.18,
+    0.08
+   ],
+   "offset": [
+    -0.61,
+    1.97,
+    0.46
+   ],
+   "color": [
+    208,
+    173,
+    117
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "rivet",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.18,
+    0.18,
+    0.08
+   ],
+   "offset": [
+    0.61,
+    1.97,
+    0.46
+   ],
+   "color": [
+    208,
+    173,
+    117
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1395 @@
+{
+ "packed": 1,
+ "kind": "mesh",
+ "title": "IV \u00b7 The Bellbeast",
+ "npc": {
+  "name": "",
+  "size": 1,
+  "pose": "standing",
+  "lift": 0,
+  "facing": 0,
+  "look": {
+   "skin": "skin_0_4",
+   "eyes": "eyes_0_0",
+   "eyebrows": "eyebrows_1_0",
+   "shoes": "shoes_0_0",
+   "body": "body_0_1",
+   "legs": "legs_0_0",
+   "head": "head_1_0",
+   "hat": null,
+   "back": null
+  }
+ },
+ "groups": [
+  {
+   "id": "g_chains",
+   "name": "Chains",
+   "open": true
+  }
+ ],
+ "blocks": [],
+ "parts": [
+  {
+   "label": "Bell rim",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.92,
+    0.22,
+    1.36
+   ],
+   "offset": [
+    0,
+    0.66,
+    0
+   ],
+   "color": [
+    192,
+    162,
+    119
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Bell lip",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.72,
+    0.16,
+    1.2
+   ],
+   "offset": [
+    0,
+    0.84,
+    0
+   ],
+   "color": [
+    164,
+    134,
+    96
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Bell waist",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.5,
+    0.42,
+    1.08
+   ],
+   "offset": [
+    0,
+    1.1,
+    0
+   ],
+   "color": [
+    146,
+    116,
+    76
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Bell body",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.66,
+    0.46,
+    1.2
+   ],
+   "offset": [
+    0,
+    1.52,
+    0
+   ],
+   "color": [
+    158,
+    128,
+    86
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Bell shoulder",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.34,
+    0.34,
+    1.0
+   ],
+   "offset": [
+    0,
+    1.9,
+    0
+   ],
+   "color": [
+    176,
+    146,
+    102
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Bell dome",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.92,
+    0.26,
+    0.76
+   ],
+   "offset": [
+    0,
+    2.16,
+    0
+   ],
+   "color": [
+    188,
+    158,
+    112
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Bell crown",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.44,
+    0.24,
+    0.2
+   ],
+   "offset": [
+    0,
+    2.36,
+    -0.02
+   ],
+   "color": [
+    168,
+    137,
+    98
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Bell loop",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.22,
+    0.24,
+    0.1
+   ],
+   "offset": [
+    0,
+    2.54,
+    -0.02
+   ],
+   "color": [
+    168,
+    137,
+    98
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Bell band",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.7,
+    0.06,
+    1.24
+   ],
+   "offset": [
+    0,
+    1.3,
+    0
+   ],
+   "color": [
+    120,
+    94,
+    60
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Neck",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.5,
+    0.5,
+    0.7
+   ],
+   "offset": [
+    0,
+    2.2,
+    0.62
+   ],
+   "color": [
+    60,
+    76,
+    64
+   ],
+   "rotation": [
+    -0.24435,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Head",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.8,
+    0.66,
+    0.78
+   ],
+   "offset": [
+    0,
+    2.26,
+    1.06
+   ],
+   "color": [
+    84,
+    99,
+    84
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Brow",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.84,
+    0.12,
+    0.22
+   ],
+   "offset": [
+    0,
+    2.54,
+    1.28
+   ],
+   "color": [
+    98,
+    114,
+    96
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Snout",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.5,
+    0.4,
+    0.52
+   ],
+   "offset": [
+    0,
+    2.1,
+    1.56
+   ],
+   "color": [
+    62,
+    78,
+    66
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Upper jaw",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.54,
+    0.1,
+    0.5
+   ],
+   "offset": [
+    0,
+    1.98,
+    1.56
+   ],
+   "color": [
+    74,
+    90,
+    76
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Jaw",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.52,
+    0.16,
+    0.46
+   ],
+   "offset": [
+    0,
+    1.78,
+    1.48
+   ],
+   "color": [
+    46,
+    60,
+    50
+   ],
+   "rotation": [
+    -0.24435,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Eye R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.12,
+    0.09,
+    0.05
+   ],
+   "offset": [
+    -0.2,
+    2.34,
+    1.44
+   ],
+   "color": [
+    232,
+    186,
+    110
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": [
+    126,
+    88,
+    32
+   ]
+  },
+  {
+   "label": "Eye L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.12,
+    0.09,
+    0.05
+   ],
+   "offset": [
+    0.2,
+    2.34,
+    1.44
+   ],
+   "color": [
+    232,
+    186,
+    110
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": [
+    126,
+    88,
+    32
+   ]
+  },
+  {
+   "label": "Nostril R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.06,
+    0.05,
+    0.03
+   ],
+   "offset": [
+    -0.12,
+    2.16,
+    1.83
+   ],
+   "color": [
+    40,
+    52,
+    42
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Nostril L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.06,
+    0.05,
+    0.03
+   ],
+   "offset": [
+    0.12,
+    2.16,
+    1.83
+   ],
+   "color": [
+    40,
+    52,
+    42
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Horn R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.13,
+    0.36,
+    0.13
+   ],
+   "offset": [
+    -0.32,
+    2.56,
+    1.02
+   ],
+   "color": [
+    216,
+    198,
+    170
+   ],
+   "rotation": [
+    -0.34907,
+    0,
+    0.27925
+   ]
+  },
+  {
+   "label": "Horn L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.13,
+    0.36,
+    0.13
+   ],
+   "offset": [
+    0.32,
+    2.56,
+    1.02
+   ],
+   "color": [
+    216,
+    198,
+    170
+   ],
+   "rotation": [
+    -0.34907,
+    0,
+    -0.27925
+   ]
+  },
+  {
+   "label": "Tooth 1",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "offset": [
+    -0.18,
+    1.9,
+    1.7
+   ],
+   "color": [
+    230,
+    220,
+    198
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Tooth 2",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "offset": [
+    0.18,
+    1.9,
+    1.7
+   ],
+   "color": [
+    230,
+    220,
+    198
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Tooth 3",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "offset": [
+    -0.06,
+    1.9,
+    1.7
+   ],
+   "color": [
+    230,
+    220,
+    198
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Tooth 4",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.06,
+    0.14,
+    0.06
+   ],
+   "offset": [
+    0.06,
+    1.9,
+    1.7
+   ],
+   "color": [
+    230,
+    220,
+    198
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Shoulder R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.34,
+    0.3,
+    0.34
+   ],
+   "offset": [
+    0.72,
+    1.86,
+    0.42
+   ],
+   "color": [
+    72,
+    88,
+    74
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Shoulder L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.34,
+    0.3,
+    0.34
+   ],
+   "offset": [
+    -0.72,
+    1.86,
+    0.42
+   ],
+   "color": [
+    72,
+    88,
+    74
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Arm R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.26,
+    0.72,
+    0.26
+   ],
+   "offset": [
+    0.9,
+    1.42,
+    0.52
+   ],
+   "color": [
+    64,
+    80,
+    68
+   ],
+   "rotation": [
+    -0.27925,
+    0,
+    -0.20944
+   ]
+  },
+  {
+   "label": "Arm L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.26,
+    0.72,
+    0.26
+   ],
+   "offset": [
+    -0.9,
+    1.42,
+    0.52
+   ],
+   "color": [
+    64,
+    80,
+    68
+   ],
+   "rotation": [
+    -0.27925,
+    0,
+    0.20944
+   ]
+  },
+  {
+   "label": "Paw R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.3,
+    0.24,
+    0.34
+   ],
+   "offset": [
+    1.02,
+    0.94,
+    0.66
+   ],
+   "color": [
+    56,
+    72,
+    60
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Paw L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.3,
+    0.24,
+    0.34
+   ],
+   "offset": [
+    -1.02,
+    0.94,
+    0.66
+   ],
+   "color": [
+    56,
+    72,
+    60
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Claw 1 R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.07,
+    0.1,
+    0.22
+   ],
+   "offset": [
+    0.94,
+    0.8,
+    0.86
+   ],
+   "color": [
+    222,
+    212,
+    190
+   ],
+   "rotation": [
+    0.41888,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Claw 1 L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.07,
+    0.1,
+    0.22
+   ],
+   "offset": [
+    -0.94,
+    0.8,
+    0.86
+   ],
+   "color": [
+    222,
+    212,
+    190
+   ],
+   "rotation": [
+    0.41888,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Claw 2 R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.07,
+    0.1,
+    0.22
+   ],
+   "offset": [
+    1.04,
+    0.8,
+    0.84
+   ],
+   "color": [
+    222,
+    212,
+    190
+   ],
+   "rotation": [
+    0.41888,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Claw 2 L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.07,
+    0.1,
+    0.22
+   ],
+   "offset": [
+    -1.04,
+    0.8,
+    0.84
+   ],
+   "color": [
+    222,
+    212,
+    190
+   ],
+   "rotation": [
+    0.41888,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Claw 3 R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.07,
+    0.1,
+    0.2
+   ],
+   "offset": [
+    1.12,
+    0.82,
+    0.76
+   ],
+   "color": [
+    222,
+    212,
+    190
+   ],
+   "rotation": [
+    0.34907,
+    0,
+    -0.24435
+   ]
+  },
+  {
+   "label": "Claw 3 L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.07,
+    0.1,
+    0.2
+   ],
+   "offset": [
+    -1.12,
+    0.82,
+    0.76
+   ],
+   "color": [
+    222,
+    212,
+    190
+   ],
+   "rotation": [
+    0.34907,
+    0,
+    0.24435
+   ]
+  },
+  {
+   "label": "Leg 1 thigh",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.44,
+    0.2
+   ],
+   "offset": [
+    -0.86,
+    0.68,
+    0.42
+   ],
+   "color": [
+    64,
+    80,
+    68
+   ],
+   "rotation": [
+    0.0,
+    0,
+    0.27925
+   ]
+  },
+  {
+   "label": "Leg 1 shin",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.17,
+    0.4,
+    0.17
+   ],
+   "offset": [
+    -1.06,
+    0.34,
+    0.483
+   ],
+   "color": [
+    48,
+    62,
+    52
+   ],
+   "rotation": [
+    0.0,
+    0,
+    -0.17453
+   ]
+  },
+  {
+   "label": "Leg 1 foot",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.12,
+    0.3
+   ],
+   "offset": [
+    -1.14,
+    0.06,
+    0.567
+   ],
+   "color": [
+    124,
+    118,
+    102
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Leg 2 thigh",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.44,
+    0.2
+   ],
+   "offset": [
+    0.86,
+    0.68,
+    0.42
+   ],
+   "color": [
+    64,
+    80,
+    68
+   ],
+   "rotation": [
+    0.0,
+    0,
+    -0.27925
+   ]
+  },
+  {
+   "label": "Leg 2 shin",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.17,
+    0.4,
+    0.17
+   ],
+   "offset": [
+    1.06,
+    0.34,
+    0.483
+   ],
+   "color": [
+    48,
+    62,
+    52
+   ],
+   "rotation": [
+    0.0,
+    0,
+    0.17453
+   ]
+  },
+  {
+   "label": "Leg 2 foot",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.12,
+    0.3
+   ],
+   "offset": [
+    1.14,
+    0.06,
+    0.567
+   ],
+   "color": [
+    124,
+    118,
+    102
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Leg 3 thigh",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.44,
+    0.2
+   ],
+   "offset": [
+    -0.86,
+    0.68,
+    -0.52
+   ],
+   "color": [
+    64,
+    80,
+    68
+   ],
+   "rotation": [
+    0.0,
+    0,
+    0.27925
+   ]
+  },
+  {
+   "label": "Leg 3 shin",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.17,
+    0.4,
+    0.17
+   ],
+   "offset": [
+    -1.06,
+    0.34,
+    -0.598
+   ],
+   "color": [
+    48,
+    62,
+    52
+   ],
+   "rotation": [
+    0.0,
+    0,
+    -0.17453
+   ]
+  },
+  {
+   "label": "Leg 3 foot",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.12,
+    0.3
+   ],
+   "offset": [
+    -1.14,
+    0.06,
+    -0.702
+   ],
+   "color": [
+    124,
+    118,
+    102
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Leg 4 thigh",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.44,
+    0.2
+   ],
+   "offset": [
+    0.86,
+    0.68,
+    -0.52
+   ],
+   "color": [
+    64,
+    80,
+    68
+   ],
+   "rotation": [
+    0.0,
+    0,
+    -0.27925
+   ]
+  },
+  {
+   "label": "Leg 4 shin",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.17,
+    0.4,
+    0.17
+   ],
+   "offset": [
+    1.06,
+    0.34,
+    -0.598
+   ],
+   "color": [
+    48,
+    62,
+    52
+   ],
+   "rotation": [
+    0.0,
+    0,
+    0.17453
+   ]
+  },
+  {
+   "label": "Leg 4 foot",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.12,
+    0.3
+   ],
+   "offset": [
+    1.14,
+    0.06,
+    -0.702
+   ],
+   "color": [
+    124,
+    118,
+    102
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Clapper chain",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_chains",
+   "size": [
+    0.06,
+    0.34,
+    0.06
+   ],
+   "offset": [
+    0.66,
+    0.92,
+    0.52
+   ],
+   "color": [
+    126,
+    120,
+    104
+   ],
+   "rotation": [
+    0.17453,
+    0,
+    -0.17453
+   ]
+  },
+  {
+   "label": "Clapper knot",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_chains",
+   "size": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "offset": [
+    0.74,
+    0.68,
+    0.62
+   ],
+   "color": [
+    198,
+    158,
+    104
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Clapper",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_chains",
+   "size": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "offset": [
+    0.76,
+    0.34,
+    0.66
+   ],
+   "color": [
+    184,
+    146,
+    94
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

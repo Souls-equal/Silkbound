@@ -1,0 +1,521 @@
+{
+ "packed": 1,
+ "kind": "mesh",
+ "title": "The Glasswright",
+ "npc": {
+  "name": "",
+  "size": 1,
+  "pose": "standing",
+  "lift": 0,
+  "facing": 0,
+  "look": {
+   "skin": "skin_0_4",
+   "eyes": "eyes_0_0",
+   "eyebrows": "eyebrows_1_0",
+   "shoes": "shoes_0_0",
+   "body": "body_0_1",
+   "legs": "legs_0_0",
+   "head": "head_1_0",
+   "hat": null,
+   "back": null
+  }
+ },
+ "groups": [
+  {
+   "id": "g_body",
+   "name": "Body",
+   "open": true
+  },
+  {
+   "id": "g_head",
+   "name": "Head",
+   "open": true
+  },
+  {
+   "id": "g_limbs",
+   "name": "Limbs",
+   "open": true
+  }
+ ],
+ "blocks": [],
+ "parts": [
+  {
+   "label": "cape",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.45,
+    1.7,
+    0.55
+   ],
+   "offset": [
+    0,
+    1.02,
+    -0.18
+   ],
+   "color": [
+    55,
+    68,
+    74
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "torso",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.22,
+    1.15,
+    0.74
+   ],
+   "offset": [
+    0,
+    1.36,
+    0.02
+   ],
+   "color": [
+    82,
+    113,
+    122
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "plate",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.84,
+    0.9,
+    0.12
+   ],
+   "offset": [
+    0,
+    1.37,
+    0.42
+   ],
+   "color": [
+    155,
+    198,
+    195
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "collar",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.58,
+    0.2,
+    0.78
+   ],
+   "offset": [
+    0,
+    1.87,
+    0.02
+   ],
+   "color": [
+    52,
+    72,
+    80
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "head",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    1.12,
+    0.72,
+    0.65
+   ],
+   "offset": [
+    0,
+    2.36,
+    0.02
+   ],
+   "color": [
+    219,
+    223,
+    207
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "eyes",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.19,
+    0.12,
+    0.08
+   ],
+   "offset": [
+    -0.23,
+    2.37,
+    0.39
+   ],
+   "color": [
+    127,
+    223,
+    214
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "glow": [
+    197,
+    255,
+    255
+   ]
+  },
+  {
+   "label": "crownA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.22,
+    0.62,
+    0.21
+   ],
+   "offset": [
+    -0.38,
+    2.92,
+    0
+   ],
+   "color": [
+    155,
+    198,
+    195
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.35
+   ]
+  },
+  {
+   "label": "crownB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.22,
+    0.62,
+    0.21
+   ],
+   "offset": [
+    0.38,
+    2.92,
+    0
+   ],
+   "color": [
+    155,
+    198,
+    195
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.35
+   ]
+  },
+  {
+   "label": "bootA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.25,
+    0.82,
+    0.26
+   ],
+   "offset": [
+    -0.42,
+    0.5,
+    0.08
+   ],
+   "color": [
+    41,
+    60,
+    66
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "bootB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.25,
+    0.82,
+    0.26
+   ],
+   "offset": [
+    0.42,
+    0.5,
+    -0.08
+   ],
+   "color": [
+    41,
+    60,
+    66
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "armA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.2,
+    1,
+    0.2
+   ],
+   "offset": [
+    -0.85,
+    1.49,
+    0.12
+   ],
+   "color": [
+    82,
+    113,
+    122
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.22
+   ]
+  },
+  {
+   "label": "armB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.2,
+    1,
+    0.2
+   ],
+   "offset": [
+    0.85,
+    1.49,
+    0.12
+   ],
+   "color": [
+    82,
+    113,
+    122
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.22
+   ]
+  },
+  {
+   "label": "shard",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.16,
+    1.28,
+    0.16
+   ],
+   "offset": [
+    -1.18,
+    1.02,
+    0.2
+   ],
+   "color": [
+    155,
+    198,
+    195
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.25
+   ]
+  },
+  {
+   "label": "stripe",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.13,
+    0.72,
+    0.08
+   ],
+   "offset": [
+    0,
+    1.42,
+    0.5
+   ],
+   "color": [
+    219,
+    223,
+    207
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "crest",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.15,
+    0.54,
+    0.16
+   ],
+   "offset": [
+    0,
+    2.97,
+    -0.06
+   ],
+   "color": [
+    120,
+    172,
+    174
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "hornA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.13,
+    0.48,
+    0.14
+   ],
+   "offset": [
+    -0.61,
+    2.87,
+    0.1
+   ],
+   "color": [
+    188,
+    236,
+    228
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.28
+   ]
+  },
+  {
+   "label": "hornB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.13,
+    0.48,
+    0.14
+   ],
+   "offset": [
+    0.61,
+    2.87,
+    0.1
+   ],
+   "color": [
+    188,
+    236,
+    228
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.28
+   ]
+  },
+  {
+   "label": "eyesOther",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.19,
+    0.12,
+    0.08
+   ],
+   "offset": [
+    0.23,
+    2.37,
+    0.39
+   ],
+   "color": [
+    127,
+    223,
+    214
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "glow": [
+    197,
+    255,
+    255
+   ]
+  }
+ ]
+}

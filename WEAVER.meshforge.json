@@ -1,0 +1,1171 @@
+{
+ "packed": 1,
+ "kind": "mesh",
+ "title": "The Weaver",
+ "npc": {
+  "name": "",
+  "size": 1,
+  "pose": "standing",
+  "lift": 0,
+  "facing": 0,
+  "look": {
+   "skin": "skin_0_4",
+   "eyes": "eyes_0_0",
+   "eyebrows": "eyebrows_1_0",
+   "shoes": "shoes_0_0",
+   "body": "body_0_1",
+   "legs": "legs_0_0",
+   "head": "head_1_0",
+   "hat": null,
+   "back": null
+  }
+ },
+ "groups": [
+  {
+   "id": "g_robe",
+   "name": "Robe",
+   "open": true
+  },
+  {
+   "id": "g_arms",
+   "name": "Arms",
+   "open": true
+  },
+  {
+   "id": "g_threads",
+   "name": "Threads",
+   "open": true
+  }
+ ],
+ "blocks": [],
+ "parts": [
+  {
+   "label": "Head",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.348,
+    0.3712,
+    0.348
+   ],
+   "offset": [
+    0,
+    2.0648,
+    0
+   ],
+   "color": [
+    70,
+    50,
+    62
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Neck",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.16,
+    0.1,
+    0.16
+   ],
+   "offset": [
+    0,
+    1.856,
+    0
+   ],
+   "color": [
+    70,
+    46,
+    60
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Chest",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.52,
+    0.34,
+    0.32
+   ],
+   "offset": [
+    0,
+    1.6356,
+    0
+   ],
+   "color": [
+    70,
+    46,
+    60
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Chest ridge",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.0936,
+    0.357,
+    0.3392
+   ],
+   "offset": [
+    0,
+    1.6356,
+    0
+   ],
+   "color": [
+    88,
+    64,
+    78
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Abdomen",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.42,
+    0.22,
+    0.28
+   ],
+   "offset": [
+    0,
+    1.3688,
+    0
+   ],
+   "color": [
+    70,
+    46,
+    60
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Hips",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.46,
+    0.16,
+    0.3
+   ],
+   "offset": [
+    0,
+    1.2064,
+    0
+   ],
+   "color": [
+    58,
+    38,
+    50
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Upper arm R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.16,
+    0.3,
+    0.18
+   ],
+   "offset": [
+    0.33,
+    1.508,
+    0
+   ],
+   "color": [
+    58,
+    38,
+    50
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Upper arm L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.16,
+    0.3,
+    0.18
+   ],
+   "offset": [
+    -0.33,
+    1.508,
+    0
+   ],
+   "color": [
+    58,
+    38,
+    50
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Elbow R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.17,
+    0.09,
+    0.19
+   ],
+   "offset": [
+    0.33,
+    1.2992,
+    0
+   ],
+   "color": [
+    70,
+    46,
+    60
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Elbow L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.17,
+    0.09,
+    0.19
+   ],
+   "offset": [
+    -0.33,
+    1.2992,
+    0
+   ],
+   "color": [
+    70,
+    46,
+    60
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Forearm R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.15,
+    0.26,
+    0.17
+   ],
+   "offset": [
+    0.33,
+    1.1136,
+    0
+   ],
+   "color": [
+    42,
+    22,
+    34
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Forearm L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.15,
+    0.26,
+    0.17
+   ],
+   "offset": [
+    -0.33,
+    1.1136,
+    0
+   ],
+   "color": [
+    42,
+    22,
+    34
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Hand R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.16,
+    0.15,
+    0.17
+   ],
+   "offset": [
+    0.33,
+    0.8932,
+    0.01
+   ],
+   "color": [
+    188,
+    170,
+    150
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Hand L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.16,
+    0.15,
+    0.17
+   ],
+   "offset": [
+    -0.33,
+    0.8932,
+    0.01
+   ],
+   "color": [
+    188,
+    170,
+    150
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Thigh R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.34,
+    0.23
+   ],
+   "offset": [
+    0.145,
+    0.986,
+    0
+   ],
+   "color": [
+    58,
+    38,
+    50
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Thigh L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.34,
+    0.23
+   ],
+   "offset": [
+    -0.145,
+    0.986,
+    0
+   ],
+   "color": [
+    58,
+    38,
+    50
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Knee R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.21,
+    0.09,
+    0.24
+   ],
+   "offset": [
+    0.145,
+    0.7424,
+    0.01
+   ],
+   "color": [
+    70,
+    46,
+    60
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Knee L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.21,
+    0.09,
+    0.24
+   ],
+   "offset": [
+    -0.145,
+    0.7424,
+    0.01
+   ],
+   "color": [
+    70,
+    46,
+    60
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Shin R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.18,
+    0.44,
+    0.21
+   ],
+   "offset": [
+    0.145,
+    0.4408,
+    0
+   ],
+   "color": [
+    58,
+    38,
+    50
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Shin L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.18,
+    0.44,
+    0.21
+   ],
+   "offset": [
+    -0.145,
+    0.4408,
+    0
+   ],
+   "color": [
+    58,
+    38,
+    50
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Foot R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.16,
+    0.3
+   ],
+   "offset": [
+    0.145,
+    0.0928,
+    0.04
+   ],
+   "color": [
+    26,
+    22,
+    24
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Foot L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.2,
+    0.16,
+    0.3
+   ],
+   "offset": [
+    -0.145,
+    0.0928,
+    0.04
+   ],
+   "color": [
+    26,
+    22,
+    24
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Robe",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_robe",
+   "size": [
+    0.56,
+    1.06,
+    0.34
+   ],
+   "offset": [
+    0,
+    1.06,
+    -0.02
+   ],
+   "color": [
+    70,
+    46,
+    60
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Robe collar",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_robe",
+   "size": [
+    0.62,
+    0.12,
+    0.4
+   ],
+   "offset": [
+    0,
+    1.56,
+    -0.02
+   ],
+   "color": [
+    92,
+    60,
+    76
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Robe hem",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_robe",
+   "size": [
+    0.66,
+    0.14,
+    0.44
+   ],
+   "offset": [
+    0,
+    0.46,
+    0
+   ],
+   "color": [
+    48,
+    32,
+    42
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Faceless mask",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.3,
+    0.34,
+    0.3
+   ],
+   "offset": [
+    0,
+    1.92,
+    0.04
+   ],
+   "color": [
+    58,
+    42,
+    52
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Thread eye R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.06,
+    0.03,
+    0.03
+   ],
+   "offset": [
+    -0.08,
+    1.94,
+    0.2
+   ],
+   "color": [
+    255,
+    214,
+    140
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": [
+    255,
+    214,
+    140
+   ]
+  },
+  {
+   "label": "Thread eye L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.06,
+    0.03,
+    0.03
+   ],
+   "offset": [
+    0.08,
+    1.94,
+    0.2
+   ],
+   "color": [
+    255,
+    214,
+    140
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "glow": [
+    255,
+    214,
+    140
+   ]
+  },
+  {
+   "label": "Cowl",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.44,
+    0.26,
+    0.42
+   ],
+   "offset": [
+    0,
+    2.02,
+    -0.02
+   ],
+   "color": [
+    70,
+    48,
+    62
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Mid arm R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_arms",
+   "size": [
+    0.11,
+    0.36,
+    0.12
+   ],
+   "offset": [
+    0.34,
+    1.22,
+    0.1
+   ],
+   "color": [
+    92,
+    60,
+    76
+   ],
+   "rotation": [
+    0.17453,
+    0,
+    -0.24435
+   ]
+  },
+  {
+   "label": "Mid arm L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_arms",
+   "size": [
+    0.11,
+    0.36,
+    0.12
+   ],
+   "offset": [
+    -0.34,
+    1.22,
+    0.1
+   ],
+   "color": [
+    92,
+    60,
+    76
+   ],
+   "rotation": [
+    0.17453,
+    0,
+    0.24435
+   ]
+  },
+  {
+   "label": "Mid hand R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_arms",
+   "size": [
+    0.09,
+    0.11,
+    0.09
+   ],
+   "offset": [
+    0.4,
+    1.02,
+    0.14
+   ],
+   "color": [
+    60,
+    42,
+    52
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Mid hand L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_arms",
+   "size": [
+    0.09,
+    0.11,
+    0.09
+   ],
+   "offset": [
+    -0.4,
+    1.02,
+    0.14
+   ],
+   "color": [
+    60,
+    42,
+    52
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Low arm R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_arms",
+   "size": [
+    0.1,
+    0.32,
+    0.11
+   ],
+   "offset": [
+    0.3,
+    0.94,
+    0.16
+   ],
+   "color": [
+    78,
+    50,
+    66
+   ],
+   "rotation": [
+    0.27925,
+    0,
+    -0.17453
+   ]
+  },
+  {
+   "label": "Low arm L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_arms",
+   "size": [
+    0.1,
+    0.32,
+    0.11
+   ],
+   "offset": [
+    -0.3,
+    0.94,
+    0.16
+   ],
+   "color": [
+    78,
+    50,
+    66
+   ],
+   "rotation": [
+    0.27925,
+    0,
+    0.17453
+   ]
+  },
+  {
+   "label": "Low hand R",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_arms",
+   "size": [
+    0.08,
+    0.1,
+    0.08
+   ],
+   "offset": [
+    0.34,
+    0.76,
+    0.2
+   ],
+   "color": [
+    60,
+    42,
+    52
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Low hand L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_arms",
+   "size": [
+    0.08,
+    0.1,
+    0.08
+   ],
+   "offset": [
+    -0.34,
+    0.76,
+    0.2
+   ],
+   "color": [
+    60,
+    42,
+    52
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Thread 1",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_threads",
+   "size": [
+    0.02,
+    0.42,
+    0.02
+   ],
+   "offset": [
+    0.33,
+    0.6,
+    0.2
+   ],
+   "color": [
+    241,
+    238,
+    221
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Thread 2",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_threads",
+   "size": [
+    0.02,
+    0.52,
+    0.02
+   ],
+   "offset": [
+    -0.33,
+    0.6,
+    0.2
+   ],
+   "color": [
+    241,
+    238,
+    221
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Thread 3",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_threads",
+   "size": [
+    0.02,
+    0.62,
+    0.02
+   ],
+   "offset": [
+    0.4,
+    0.86,
+    0.16
+   ],
+   "color": [
+    241,
+    238,
+    221
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Thread 4",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_threads",
+   "size": [
+    0.02,
+    0.42,
+    0.02
+   ],
+   "offset": [
+    -0.4,
+    0.86,
+    0.16
+   ],
+   "color": [
+    241,
+    238,
+    221
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Thread 5",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_threads",
+   "size": [
+    0.02,
+    0.52,
+    0.02
+   ],
+   "offset": [
+    0.34,
+    1.2,
+    0.1
+   ],
+   "color": [
+    241,
+    238,
+    221
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "label": "Thread 6",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_threads",
+   "size": [
+    0.02,
+    0.62,
+    0.02
+   ],
+   "offset": [
+    -0.34,
+    1.2,
+    0.1
+   ],
+   "color": [
+    241,
+    238,
+    221
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

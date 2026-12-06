@@ -1,0 +1,651 @@
+{
+ "packed": 1,
+ "kind": "mesh",
+ "title": "The Tether Widow",
+ "npc": {
+  "name": "",
+  "size": 1,
+  "pose": "standing",
+  "lift": 0,
+  "facing": 0,
+  "look": {
+   "skin": "skin_0_4",
+   "eyes": "eyes_0_0",
+   "eyebrows": "eyebrows_1_0",
+   "shoes": "shoes_0_0",
+   "body": "body_0_1",
+   "legs": "legs_0_0",
+   "head": "head_1_0",
+   "hat": null,
+   "back": null
+  }
+ },
+ "groups": [
+  {
+   "id": "g_body",
+   "name": "Body",
+   "open": true
+  },
+  {
+   "id": "g_head",
+   "name": "Head",
+   "open": true
+  },
+  {
+   "id": "g_limbs",
+   "name": "Limbs",
+   "open": true
+  }
+ ],
+ "blocks": [],
+ "parts": [
+  {
+   "label": "abdomen",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.85,
+    1.25,
+    0.58
+   ],
+   "offset": [
+    0,
+    1.65,
+    -0.2
+   ],
+   "color": [
+    68,
+    45,
+    58
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "torso",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.22,
+    1.42,
+    0.68
+   ],
+   "offset": [
+    0,
+    1.9,
+    0.02
+   ],
+   "color": [
+    88,
+    57,
+    71
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "plate",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.05,
+    0.91,
+    0.12
+   ],
+   "offset": [
+    0,
+    1.92,
+    0.37
+   ],
+   "color": [
+    133,
+    88,
+    105
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "collar",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.48,
+    0.18,
+    0.72
+   ],
+   "offset": [
+    0,
+    2.53,
+    0
+   ],
+   "color": [
+    174,
+    136,
+    126
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "head",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    1.2,
+    0.66,
+    0.62
+   ],
+   "offset": [
+    0,
+    3.02,
+    0.02
+   ],
+   "color": [
+    228,
+    216,
+    199
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "jaw",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    1.04,
+    0.17,
+    0.15
+   ],
+   "offset": [
+    0,
+    2.72,
+    0.3
+   ],
+   "color": [
+    184,
+    147,
+    135
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "eyes",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.17,
+    0.1,
+    0.08
+   ],
+   "offset": [
+    -0.28,
+    3.03,
+    0.37
+   ],
+   "color": [
+    237,
+    118,
+    95
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "glow": [
+    255,
+    188,
+    165
+   ]
+  },
+  {
+   "label": "hornA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.14,
+    0.5,
+    0.17
+   ],
+   "offset": [
+    -0.42,
+    3.57,
+    0
+   ],
+   "color": [
+    238,
+    224,
+    209
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "label": "hornB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.14,
+    0.5,
+    0.17
+   ],
+   "offset": [
+    0.42,
+    3.57,
+    0
+   ],
+   "color": [
+    238,
+    224,
+    209
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "label": "armA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.18,
+    1.12,
+    0.2
+   ],
+   "offset": [
+    -0.78,
+    2,
+    0.16
+   ],
+   "color": [
+    215,
+    187,
+    169
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.25
+   ]
+  },
+  {
+   "label": "armB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.18,
+    1.12,
+    0.2
+   ],
+   "offset": [
+    0.78,
+    2,
+    0.16
+   ],
+   "color": [
+    215,
+    187,
+    169
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.25
+   ]
+  },
+  {
+   "label": "band",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.72,
+    0.1,
+    0.1
+   ],
+   "offset": [
+    0,
+    1.49,
+    0.39
+   ],
+   "color": [
+    208,
+    170,
+    155
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "fangA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.11,
+    0.23,
+    0.1
+   ],
+   "offset": [
+    -0.22,
+    2.79,
+    0.39
+   ],
+   "color": [
+    212,
+    180,
+    168
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.18
+   ]
+  },
+  {
+   "label": "fangB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.11,
+    0.23,
+    0.1
+   ],
+   "offset": [
+    0.22,
+    2.79,
+    0.39
+   ],
+   "color": [
+    212,
+    180,
+    168
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.18
+   ]
+  },
+  {
+   "label": "leg0U",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.15,
+    0.9841,
+    0.17
+   ],
+   "offset": [
+    -0.92,
+    1.69,
+    -0.27
+   ],
+   "color": [
+    68,
+    47,
+    59
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.6557
+   ]
+  },
+  {
+   "label": "leg0L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.15,
+    1.2587,
+    0.17
+   ],
+   "offset": [
+    -1.41,
+    0.7,
+    -0.27
+   ],
+   "color": [
+    180,
+    138,
+    130
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.30668
+   ]
+  },
+  {
+   "label": "leg1U",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.15,
+    0.9652,
+    0.17
+   ],
+   "offset": [
+    -1.15,
+    1.49,
+    -0.1
+   ],
+   "color": [
+    68,
+    47,
+    59
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.97705
+   ]
+  },
+  {
+   "label": "leg1L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.15,
+    1.3208,
+    0.17
+   ],
+   "offset": [
+    -1.9,
+    0.66,
+    -0.1
+   ],
+   "color": [
+    180,
+    138,
+    130
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.5586
+   ]
+  },
+  {
+   "label": "leg0U",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.15,
+    0.9841,
+    0.17
+   ],
+   "offset": [
+    0.92,
+    1.69,
+    -0.27
+   ],
+   "color": [
+    68,
+    47,
+    59
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.6557
+   ]
+  },
+  {
+   "label": "leg0L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.15,
+    1.2587,
+    0.17
+   ],
+   "offset": [
+    1.41,
+    0.7,
+    -0.27
+   ],
+   "color": [
+    180,
+    138,
+    130
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.30668
+   ]
+  },
+  {
+   "label": "leg1U",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.15,
+    0.9652,
+    0.17
+   ],
+   "offset": [
+    1.15,
+    1.49,
+    -0.1
+   ],
+   "color": [
+    68,
+    47,
+    59
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.97705
+   ]
+  },
+  {
+   "label": "leg1L",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_limbs",
+   "size": [
+    0.15,
+    1.3208,
+    0.17
+   ],
+   "offset": [
+    1.9,
+    0.66,
+    -0.1
+   ],
+   "color": [
+    180,
+    138,
+    130
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.5586
+   ]
+  },
+  {
+   "label": "eyesOther",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.17,
+    0.1,
+    0.08
+   ],
+   "offset": [
+    0.28,
+    3.03,
+    0.37
+   ],
+   "color": [
+    237,
+    118,
+    95
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "glow": [
+    255,
+    188,
+    165
+   ]
+  }
+ ]
+}

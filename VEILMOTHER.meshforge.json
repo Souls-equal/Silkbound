@@ -1,0 +1,464 @@
+{
+ "packed": 1,
+ "kind": "mesh",
+ "title": "Veilmother",
+ "npc": {
+  "name": "",
+  "size": 1,
+  "pose": "standing",
+  "lift": 0,
+  "facing": 0,
+  "look": {
+   "skin": "skin_0_4",
+   "eyes": "eyes_0_0",
+   "eyebrows": "eyebrows_1_0",
+   "shoes": "shoes_0_0",
+   "body": "body_0_1",
+   "legs": "legs_0_0",
+   "head": "head_1_0",
+   "hat": null,
+   "back": null
+  }
+ },
+ "groups": [
+  {
+   "id": "g_body",
+   "name": "Body",
+   "open": true
+  },
+  {
+   "id": "g_head",
+   "name": "Head",
+   "open": true
+  }
+ ],
+ "blocks": [],
+ "parts": [
+  {
+   "label": "abdomen",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    2.65,
+    1.75,
+    0.95
+   ],
+   "offset": [
+    0,
+    1.85,
+    -0.24
+   ],
+   "color": [
+    64,
+    92,
+    60
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "belly",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    1.95,
+    1.22,
+    0.32
+   ],
+   "offset": [
+    0,
+    1.61,
+    0.28
+   ],
+   "color": [
+    170,
+    179,
+    153
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "head",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    1.35,
+    0.95,
+    0.7
+   ],
+   "offset": [
+    0,
+    2.67,
+    0.08
+   ],
+   "color": [
+    212,
+    217,
+    202
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "jaw",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.98,
+    0.24,
+    0.18
+   ],
+   "offset": [
+    0,
+    2.19,
+    0.4
+   ],
+   "color": [
+    192,
+    200,
+    182
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "eye",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.21,
+    0.14,
+    0.1
+   ],
+   "offset": [
+    -0.28,
+    2.71,
+    0.47
+   ],
+   "color": [
+    235,
+    84,
+    78
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "glow": [
+    255,
+    154,
+    148
+   ]
+  },
+  {
+   "label": "eye",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.21,
+    0.14,
+    0.1
+   ],
+   "offset": [
+    0.28,
+    2.71,
+    0.47
+   ],
+   "color": [
+    235,
+    84,
+    78
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "glow": [
+    255,
+    154,
+    148
+   ]
+  },
+  {
+   "label": "hornA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.18,
+    0.72,
+    0.2
+   ],
+   "offset": [
+    -0.46,
+    3.25,
+    0
+   ],
+   "color": [
+    216,
+    223,
+    207
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.3
+   ]
+  },
+  {
+   "label": "hornB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_head",
+   "size": [
+    0.18,
+    0.72,
+    0.2
+   ],
+   "offset": [
+    0.46,
+    3.25,
+    0
+   ],
+   "color": [
+    216,
+    223,
+    207
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  {
+   "label": "fangA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.13,
+    0.37,
+    0.12
+   ],
+   "offset": [
+    -0.36,
+    2.1,
+    0.47
+   ],
+   "color": [
+    213,
+    221,
+    205
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.18
+   ]
+  },
+  {
+   "label": "fangB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.13,
+    0.37,
+    0.12
+   ],
+   "offset": [
+    0.36,
+    2.1,
+    0.47
+   ],
+   "color": [
+    213,
+    221,
+    205
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.18
+   ]
+  },
+  {
+   "label": "spineA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.22,
+    0.55,
+    0.23
+   ],
+   "offset": [
+    -0.75,
+    2.87,
+    -0.22
+   ],
+   "color": [
+    102,
+    129,
+    91
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.34
+   ]
+  },
+  {
+   "label": "spineB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.24,
+    0.68,
+    0.24
+   ],
+   "offset": [
+    0,
+    2.93,
+    -0.28
+   ],
+   "color": [
+    102,
+    129,
+    91
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "spineC",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.22,
+    0.55,
+    0.23
+   ],
+   "offset": [
+    0.75,
+    2.87,
+    -0.22
+   ],
+   "color": [
+    102,
+    129,
+    91
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.34
+   ]
+  },
+  {
+   "label": "abdomenMark",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.22,
+    0.76,
+    0.09
+   ],
+   "offset": [
+    0,
+    1.64,
+    0.46
+   ],
+   "color": [
+    216,
+    223,
+    207
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "rivetA",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.16,
+    0.18,
+    0.09
+   ],
+   "offset": [
+    -0.72,
+    1.21,
+    0.44
+   ],
+   "color": [
+    214,
+    223,
+    200
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "label": "rivetB",
+   "parent": "world",
+   "kind": "box",
+   "group": "g_body",
+   "size": [
+    0.16,
+    0.18,
+    0.09
+   ],
+   "offset": [
+    0.72,
+    1.21,
+    0.44
+   ],
+   "color": [
+    214,
+    223,
+    200
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  }
+ ]
+}

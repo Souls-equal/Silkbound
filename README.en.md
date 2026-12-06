@@ -20,11 +20,11 @@ A Bloxd.io game repository containing the existing World Code, readable sources,
 
 ## Starting points and cautions
 
-- The [historical version notes](docs/LISEZMOI_VERSIONS.md) identify [`HOLLOWREACH_CAMPAIGN_51_WORLD_CODE.js`](world-code/HOLLOWREACH_CAMPAIGN_51_WORLD_CODE.js) as the campaign version to paste, and [`HOLLOWREACH_CAMPAIGN_51_PICKS.js`](src/HOLLOWREACH_CAMPAIGN_51_PICKS.js) as its readable version. [Build 27](world-code/HOLLOWREACH_CAMPAIGN_27_WORLD_CODE.js) is retained as a full-game reference, not as a drop-in replacement for build 51.
+- **Owner-confirmed development baseline:** [`HOLLOWREACH_CAMPAIGN_27_WORLD_CODE.js`](world-code/HOLLOWREACH_CAMPAIGN_27_WORLD_CODE.js). It is byte-for-byte identical to the code supplied by the user. According to the owner, later versions, including build 51, did not work: they are kept only as historical references and must not replace build 27 as the baseline. The exact causes have not been established here; selecting this baseline is not an in-game test.
 - Lobby, forge and crate scripts are separate, often standalone experiments. **Do not paste them one after another assuming they will combine:** their callbacks and state may overwrite one another. Check integration and experiment in a disposable world.
 - [`assets/texture-pack/HOLLOWREACH_FINAL_TEXTURE_PACK/`](assets/texture-pack/HOLLOWREACH_FINAL_TEXTURE_PACK/) preserves the pack's internal structure. Archives are kept for reference; the local checks do not require them.
 - Existing documents are historical: their paths, commands, build names and test results may refer to missing files or to versions from before the reorganization. In particular, `docs/BUILD.md` describes tools and test suites **not present in this repository**; it cannot currently be used to rebuild or certify the builds. `tools/patch_campaign35.py` also requires a missing build 28. Do not assume those old commands have been validated.
-- `src/rooms/` and `code-blocks/chapter-1/` describe an experimental architecture, not a proven integration into campaign 51. The `modules` and `launchers` files have different roles.
+- `src/rooms/` and `code-blocks/chapter-1/` describe an experimental architecture, not a proven integration into campaign 27. The `modules` and `launchers` files have different roles.
 
 ## Local checks
 

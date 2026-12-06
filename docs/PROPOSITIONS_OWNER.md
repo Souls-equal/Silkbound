@@ -1,5 +1,7 @@
 # Hollowreach — propositions à valider par l'owner
 
+Français | [English](PROPOSALS_OWNER_EN.md)
+
 **Statut : propositions, pas un cahier des charges approuvé ni des fonctionnalités livrées.** Le rangement du dépôt ne modifie pas les mécaniques du jeu. Les anciennes notes rapportent parfois des essais ou décisions contradictoires ; leur ancienneté et leur applicabilité au build actuel restent à confirmer. Les tests mentionnés dans ces notes ne sont pas tous présents dans ce dépôt. Aucun test en monde Bloxd n'a été effectué lors de ce travail.
 
 ## Base commune proposée

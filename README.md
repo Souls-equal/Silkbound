@@ -1,5 +1,7 @@
 # Hollowreach / Silkbound
 
+Français | [English](README.en.md)
+
 Jeu Bloxd.io : ce dépôt conserve les World Codes, sources lisibles, blocs, ressources et documents de conception existants. Il ne s'agit pas d'une application Node à lancer : les scripts de jeu sont destinés à être collés dans un monde Bloxd.
 
 ## Où trouver quoi ?

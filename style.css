@@ -1,0 +1,123 @@
+/* BOSS-RUSH PACK: hides the native health and shield stat-bar group while this pack is enabled. */
+.BottomScreenStatBarList {
+  visibility: hidden !important;
+}
+/* C1 compatibility: simple native-importer-supported class. This C1 HUD uses styled-text icons only for its masks. Applies to other server-text icons outside this game; disable the pack when leaving. */
+.TextFromServerFontawesomeIcon {
+  color: transparent !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%23f5eee1%22%20stroke%3D%22%23d8cbb6%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20d%3D%22M17%2014%20Q19%2011%2025%2017%20L32%208%20L39%2017%20Q45%2011%2047%2014%20L49%2026%20Q53%2031%2052%2039%20Q51%2053%2032%2060%20Q13%2053%2012%2039%20Q11%2031%2015%2026%20Z%22%2F%3E%3Cpath%20fill%3D%22%23292d2b%22%20d%3D%22M19%2034%20Q23%2030%2027%2035%20Q29%2041%2024%2043%20Q19%2043%2019%2038%20Z%20M45%2034%20Q41%2030%2037%2035%20Q35%2041%2040%2043%20Q45%2043%2045%2038%20Z%22%2F%3E%3Cpath%20d%3D%22M27%2051%20Q32%2054%2037%2051%22%20fill%3D%22none%22%20stroke%3D%22%23c1b5a2%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Hollowreach: visual-only B/shop and Aura XP cleanup.
+   HotBarItem also covers native inventory shortcut tiles in other modes.
+   Existing masks, weapon textures and other styles remain unchanged. */
+.AuraBarWrapper {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.AuraBar {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.AuraBarBackground {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.AuraBarLabel {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.HotBarItem {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Scope remains global while this pack is enabled. Disable after leaving to restore vanilla HUD. */
+
+/* Import as the only active Hollowreach pack. All terrain/item images are 64px RGBA. */
+
+/*07: native key bindings retained. No speculative positioning selectors. */
+
+/* HOLLOWREACH12 EXPERIMENT. Compound selectors must survive native folder import.
+   Failure mode: standard button stack remains. Keyboard bindings never removed.
+   The thin mint sidebar outline is a SIMPLE-CLASS pack-loaded marker.
+   Disable this pack outside the disposable Hollowreach world. */
+.RightInfoDiv {
+  outline: 1px solid #85c9bd !important;
+  border-radius: 14px !important;
+  background-color: rgba(15,22,22,0.88) !important;
+  padding: 12px 14px !important;
+  max-width: 240px !important;
+}
+.CustomIcons {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  transform: none !important;
+}
+.LeftCentre {
+  transform: none !important;
+}
+.CustomIcon {
+  box-sizing: border-box !important;
+  border: 1px solid rgba(204,193,166,0.55) !important;
+  border-radius: 12px !important;
+  background-color: rgba(18,25,25,0.91) !important;
+  color: #f1e9d8 !important;
+  min-height: 42px !important;
+  padding: 7px 10px !important;
+  gap: 8px !important;
+}
+.CustomIconDescription {
+  color: #e3dfd0 !important;
+  font-size: 12px !important;
+  max-width: 170px !important;
+}
+/* Keyboard-only W/S/Q, plus inactive E; actual bindings remain registered. */
+.CustomIcon:has(.fa-gear) {
+  display: none !important;
+}
+/* The actual native buttons, not painted replacement controls. */
+.CustomIcon:has(.fa-star) {
+  position: fixed !important;
+  left: auto !important;
+  right: 20px !important;
+  top: 58vh !important;
+  bottom: auto !important;
+  width: 210px !important;
+  z-index: 40 !important;
+}
+.CustomIcon:has(.fa-bullseye) {
+  position: fixed !important;
+  left: auto !important;
+  right: 20px !important;
+  top: calc(58vh + 54px) !important;
+  bottom: auto !important;
+  width: 210px !important;
+  z-index: 40 !important;
+}
+.CustomIcon:has(.fa-list) {
+  position: fixed !important;
+  top: auto !important;
+  bottom: 24vh !important;
+  left: 50vw !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: max-content !important;
+  max-width: 320px !important;
+  border-radius: 20px !important;
+  border-color: #c8bd9d !important;
+  z-index: 45 !important;
+}
+.MiddleTextTop {
+  border-radius: 14px !important;
+  background-color: rgba(15,22,22,0.83) !important;
+}

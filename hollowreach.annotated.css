@@ -1,0 +1,639 @@
+/* ============================================================================
+   Hollowreach — Hollowreach.css
+   ----------------------------------------------------------------------------
+   Written against the REAL shop DOM captured from a live world on 2026-11-06,
+   not against guesses. Every class below was seen in that capture or in the
+   client's own stylesheets (v98qt8.main / .19.shop / .9 / .11 chunk css).
+
+   WHAT THE CAPTURE SETTLED
+     · a card is  .ShopItem ShopItemNoInput  and nothing else. Buyability and
+       selection are extra classes on the SAME element, so a card cannot be
+       targeted by state in a pack — see the note in section 3.
+     · the cost row is  ShopItemNoInputCost > BuyItemCostAndIcon > BuyItemCost,
+       and its label ("SEALED" / "SET" / "OPEN") is ShopItem.buyButtonText.
+       There is no .ItemCostButton on these cards, because they carry no cost.
+     · the icon well is  ShopItemLeft > ShopBlock > ItemWrapper > BlockItem*.
+     · the dialogue panel is  DialogueAnchor > Dialogue > DialogueSpeaker +
+       DialogueLine.  This is what the `dialogue` client option draws.
+     · the crosshair prompt is  CrosshairText > TextFromServer > IndividualText
+       and it is positioned BY THE CLIENT at left:50%/top:50%, i.e. to the
+       right of the crosshair. We only style its text.
+     · hotbar slot = .HotBarItem (buttons) or .InvenItem (items); the chosen
+       one adds .SelectedItem / .Selected respectively.
+
+   HOW TO EDIT THIS FILE
+     * one class per selector. The pack compiler keeps the LAST class token and
+       discards the rest, so `.A .B` and `.A.B` both become `.B` applied
+       globally. Writing `.ShopItemNoInputSelected .ShopItemHeaderTitle` does
+       NOT style the selected title — it restyles every title everywhere.
+     * no :hover / :active / :not(). The compiler flattens the condition onto
+       the base key, permanently.
+     * !important everywhere: the client's own rules are often more specific,
+       and several are inline in the markup.
+     * do not set display, position, flex-direction or transform on anything
+       that already uses them for layout unless you have checked the default.
+   ========================================================================== */
+
+/* ============================================================ 1. page shell */
+/* the outermost node in the live DOM, and the font everything inherits */
+.WholeAppWrapper {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif !important;
+  color: #f2f3f5 !important;
+}
+
+/* ================================================================ 2. the shop */
+
+/* the panel behind the cards. the client's flat #394980 is what made the shop
+   look like a different game from the rest of the world. */
+.ShopBody {
+  background: radial-gradient(52rem 26rem at 50% -12%, #23303c 0%, rgba(16,20,26,0) 62%),
+              radial-gradient(38rem 22rem at 6% 108%, rgba(143,47,44,.30) 0%, rgba(143,47,44,0) 66%),
+              radial-gradient(40rem 24rem at 96% 104%, rgba(58,86,112,.26) 0%, rgba(58,86,112,0) 70%),
+              linear-gradient(180deg, #0c1015 0%, #080a0e 48%, #05070a 100%) !important;
+  color: #f2f3f5 !important;
+}
+
+/* the scrolling well. must stay transparent — it sits on top of ShopBody. */
+.ShopItemsWrapper {
+  background: transparent !important;
+}
+
+/* client default is padding:5.5rem 0 1rem, which pushed the whole board down */
+.ShopItemsInner {
+  padding: 2.5rem 0 1.5rem !important;
+}
+
+/*  THE GRID IS SHARED WITH EVERY OTHER SHOP MENU IN THE GAME.
+    This is not only the Steward's board: the World Builder palette (//DIST,
+    //WAND, //STACK…) is a shop menu too, and its cards carry text fields.
+    Forcing `repeat(3, 1fr)` therefore squeezed those fields until they spilled
+    out of their cards — the bug reported as "worldbuilder menu flows out".
+    There is no per-category class, so one rule has to suit both. `auto-fill`
+    with a 20rem floor does: three columns of exactly 20rem at the client's own
+    62rem ceiling (so the board still reads as the design's three-up), and
+    fewer columns on a narrow window instead of crushed cards. */
+/*  `minmax(11rem, 1fr)` SETS A FLOOR THE PANEL CANNOT HONOUR.
+    The shop panel is roughly 880px wide and the rail takes ~215px, so the card area is
+    about 640px. Three 11rem (176px) tracks plus two 1rem gaps is 592px and fits — but
+    the moment the rail widens, or the window narrows, the floor is larger than the
+    container: the tracks stay at their minimum, the grid overflows to the right, and the
+    cards are clipped by the scroll well. That is the "menus" in the screenshots, cut off
+    mid-word with the scrollbar floating over the last card.
+    `min(11rem, 100%)` cannot exceed the container, so the floor collapses instead of
+    overflowing, and auto-fill then fits as many columns as genuinely fit. Two or three
+    across depending on the window — never a clipped card.                             */
+/*  AND A CEILING, so the cards stop growing with the window.
+    `1fr` divides whatever space is left, so on a wide screen three cards became three
+    450px slabs with a stretched picture in them — the "dimensions weird" screenshot. A
+    max-width turns that leftover space back into margin instead of card.             */
+.ShopItems {
+  display: grid !important;
+  max-width: 68rem !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)) !important;
+  grid-gap: .9rem !important;
+  max-width: 100% !important;
+  padding: .9rem !important;
+  box-sizing: border-box !important;
+}
+
+.ShopCategoryDescription {
+  background-color: rgba(58,86,112,.18) !important;
+  background-image: linear-gradient(90deg, rgba(143,47,44,.30), rgba(143,47,44,0) 70%) !important;
+  border: 1px solid rgba(232,181,60,.20) !important;
+  border-radius: 2px !important;
+  color: #ddcba4 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  font-size: .85rem !important;
+  font-weight: 700 !important;
+}
+
+/* ------------------------------------------------------------- 3. one card */
+/*  THE CARD, ASSEMBLED THE WAY STEWARD.html ASSEMBLES ITS OWN.
+    The design's card (186x308) is four bands, top to bottom:
+        art band      49% of the height, full bleed, #070a0d, object centred
+        title         uppercase, 800, tracked, warm white
+        description   small, grey, clamped, directly under the title
+        plate         full width, pinned to the bottom, gold when it is the one
+    Everything below is those four bands, addressed through the classes the
+    client actually emits. Measured, not guessed: the client's ShopItem is a ROW
+    with a 5rem block column, and every one of these rules was checked in a real
+    render (tools/build_shop_preview.py renders the real markup).
+
+    The `order` properties turn the row into the design's stack: the badge chip,
+    which the client puts first, is moved down between the art and the title so
+    it reads as a tier line rather than a sticker over the picture.           */
+.ShopItem {
+  display: flex !important;
+  min-width: 0 !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  background: #0b0e12 !important;
+  border: 1px solid #212730 !important;
+  border-radius: 2px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  /*  HEIGHT: AUTO IS THE FIX FOR "THE MENU FLOWS OUT".
+      The client gives a card a fixed height, sized for its own ROW layout. A
+      pack that stacks the card (art on top, text under it) needs more vertical
+      room than that, and anything the card cannot hold simply spills past its
+      edge — which is exactly what the World Builder palette was doing with its
+      text fields and EXECUTE buttons. Letting the card grow to fit its own
+      content fixes every menu that shares the class, at any card width, with no
+      need to know which menu it is. */
+  height: auto !important;
+  overflow: hidden !important;
+  box-shadow: 0 16px 28px -14px #000, inset 0 0 0 1px rgba(255,255,255,.02) !important;
+}
+
+/* asleep: nothing can be bought for this one yet — flat, dim, no glow */
+.ShopItemNoInput {
+  background: #090c10 !important;
+  border-color: #191e25 !important;
+  box-shadow: 0 10px 20px -14px #000 !important;
+}
+
+/*  ready to buy. THE ONLY STATE HOOK A PACK HAS — the ring is how a player
+    reads "this one is live", so it earns the design's steel keyline. */
+.ShopItemNoInputCanBuy {
+  border-color: #3b444f !important;
+  box-shadow: 0 0 0 1px #3b444f, 0 16px 28px -14px #000,
+              inset 0 0 24px -16px rgba(126,170,224,.55) !important;
+}
+
+/* the chosen quantity: the design's gold plate with an inner bloom */
+.ShopItemNoInputSelected {
+  border-color: #ffd23f !important;
+  box-shadow: 0 0 0 1px #ffd23f, 0 0 0 3px rgba(143,47,44,.55), 0 0 34px -10px rgba(232,181,60,.75),
+              0 16px 28px -14px #000, inset 0 0 26px -14px rgba(255,210,63,.55) !important;
+}
+
+/*  THE ART BAND. Full bleed, fixed height so every card in a row lines up and
+    the object sits on the design's dark plate rather than on the card colour. */
+.ShopItemLeft {
+  order: 1 !important;
+  width: 100% !important;
+  /*  THE BAND IS SIZED FOR A SHORT WINDOW, NOT A TALL ONE.
+      The test window was 1200x567. At a 7rem band plus title, two description lines and a
+      29px plate, one card was ~16rem and three rows needed ~830px: only two rows fitted, so
+      the board looked like it was falling off the bottom. 5.2rem gets a whole card under
+      12rem without shrinking the art below the point where it reads.                  */
+  height: 5.2rem !important;
+  min-height: 5.2rem !important;
+  padding: .3rem !important;
+  margin: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: radial-gradient(62% 58% at 50% 84%, rgba(232,181,60,.13) 0%, rgba(232,181,60,0) 72%),
+              radial-gradient(70% 62% at 50% 10%, rgba(124,156,187,.16) 0%, rgba(124,156,187,0) 74%),
+              #080a0f !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(232,181,60,.16) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 -22px 30px -26px rgba(232,181,60,.45) !important;
+}
+/*  THE OBJECT HAS TO FILL THE BAND.
+    The client sizes this box for its own row layout — a 5rem column at the left
+    of a wide card. Once the card is stacked, that 5rem is a small cube floating
+    in a 200px-wide band, and the design's art band is nearly full of object.
+    `ItemWrapper` and `BlockItem` inside are percentage-sized against this box,
+    so widening the box scales the whole isometric cube with it, and the band's
+    fixed height keeps it from growing past the artwork line. */
+/*  THE ART WELL MUST BE SQUARE, BECAUSE THE SPRITE IS STRETCHED TO FILL IT.
+    The client's flat sprite is `.TwoDImageIcon { background-size: 100% 100% }` inside
+    `.ItemTwoD { width:130%; height:130% }` inside `.ItemWrapper { width:100%; height:100% }`.
+    So the texture is drawn to the exact aspect of this box — 100% 100%, not contain. While
+    this box was 62% wide by 100% tall inside a 7rem band it was about 200x112, and every
+    square item texture came out squashed sideways. A square box makes the stretch
+    uniform, which is the same thing as no stretch at all.                            */
+.ShopBlock {
+  width: 4.4rem !important;
+  height: 4.4rem !important;
+  background: radial-gradient(68% 62% at 50% 42%, rgba(124,156,187,.16), rgba(0,0,0,0) 74%) !important;
+  border-radius: 2px !important;
+}
+
+/*  THE TIER CHIP IS HIDDEN.
+    The client's badge is a green "new" gradient with a triangular notch cut out
+    of its right edge, drawn with an ::after — and `::after` and `clip-path` are
+    both outside the pack compiler's property allowlist, so the notch cannot be
+    taken off. Moved into the text stack it read as a broken grey tab. The
+    design has no badge at all: its four crates are told apart by the hue of the
+    object. So the chip goes, and the tier is carried by the description, which
+    already opens with it ("UNCOMMON · 2000 coins · thread 30-80").          */
+.ShopBadgeContainer {
+  display: none !important;
+}
+
+/*  THE TEXT FIELD IN A COMMAND CARD.
+    World Builder cards are the only ones with an input. The client draws it as
+    bare white text on the card, which read as a stray word sitting on the
+    artwork. This gives it the design's inset field look. Position and size are
+    the client's business — only the surface is styled, so it cannot push the
+    field out of its card. */
+.ShopItemUserInput {
+  background: #05070a !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 1px !important;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.6) !important;
+  padding: .3rem .5rem !important;
+  margin: .1rem 0 !important;
+}
+.ShopItemUserInputText {
+  color: #cbd2da !important;
+  font-size: .78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-align: center !important;
+}
+
+/*  THE TEXT STACK. `stretch` so the plate below can be full width; the type is
+    centred by inheritance, because the client puts the actual string in a
+    .IndividualText child and an explicit start on it beats any parent rule. */
+.ShopItemRight {
+  order: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  flex-grow: 1 !important;
+  width: 100% !important;
+  padding: .5rem .6rem .6rem !important;
+  text-align: center !important;
+  background: linear-gradient(180deg, #12161b, #090c10 60%, #06080b) !important;
+}
+.ShopItemHeader {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  padding: .35rem .55rem .45rem !important;
+  width: 100% !important;
+  gap: .25rem !important;
+  text-align: center !important;
+  /*  THE TEXT FIELD IS CENTRED IN THE SPACE IT HAS.
+      On the counter chooser there is ONE card per row, so the panel stretches it and the art
+      band sits at the top with a tall empty field beneath it — and the title, top-aligned,
+      read as a caption that had slipped down the card. Growing this box to take whatever
+      height is left, and centring its children in it, puts the words in the middle of their
+      own field instead of under the artwork. Cells in a grid are unaffected: they all take
+      the tallest row and every card centres the same way, so the row still lines up. */
+  flex: 1 1 auto !important;
+  justify-content: center !important;
+}
+.ShopItemHeaderTitle {
+  color: #f6e9c9 !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  white-space: normal !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .09em !important;
+  text-transform: uppercase !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.95) !important;
+}
+.ShopItemHeaderDescription {
+  color: #a9b7ae !important;
+  overflow-wrap: break-word !important;
+  white-space: normal !important;
+  font-size: .76rem !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .01em !important;
+  text-align: center !important;
+}
+
+/*  THE PLATE ROW. `margin-top:auto` is what pins it to the bottom of the card,
+    so a card with a two-line description and a card with a four-line
+    description still have their plates on the same line — the design's cards
+    are all one height and this is how it gets there. */
+/*  THE FOURTH BAND. The client puts this row first and nothing gave it an
+    `order`, so on the live board every card read  OPEN COUNTER / picture / title —
+    the design's plate is the BOTTOM band, and a card whose label sits above its
+    own artwork looks like a button that lost its card. `ShopItemLeft` is order 1
+    and `ShopItemRight` is order 3, so the plate is 4. This is also why the live
+    board in the screenshots did not match the design even though the preview did:
+    the preview is a different (narrower) render, and I had read the plate
+    position off the markup order rather than off the real thing.               */
+.ShopItemNoInputCost {
+  order: 4 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding-top: .5rem !important;
+}
+
+/*  THE COST CHIP — THIS IS THE CARD'S PLATE, NOT A PILL.
+    The client paints `.BuyItemCostAndIcon` grey hsla(0,0%,64%,.4) with no
+    border and lets it hug its text, so "SEALED" sat in the corner as a small
+    grey lozenge. The design's counterpart is a full-width 29px button with a
+    bevel, a lit top edge and an 8.5px tracked label. One class, one look — the
+    pack compiler keys on the last class in a selector, so there is no such
+    thing as a per-state plate; the *card* changes colour instead. */
+.BuyItemCostAndIcon {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 1.55rem !important;
+  padding: 0 .4rem !important;
+  background: linear-gradient(180deg, #39424e, #232b34 52%, #171d24) !important;
+  border: 1px solid rgba(255,255,255,.11) !important;
+  border-radius: 1px !important;
+  box-shadow: inset 0 1px 0 rgba(243,230,198,.30), inset 0 -2px 0 rgba(0,0,0,.55),
+              inset 0 0 12px -6px rgba(143,47,44,.55), 0 3px 10px rgba(0,0,0,.45) !important;
+}
+.BuyItemCost {
+  color: #e4ecf3 !important;
+  overflow-wrap: break-word !important;
+  font-size: .62rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .17em !important;
+  text-transform: uppercase !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.85) !important;
+}
+
+/* for real priced items (cost set): the design's gold buy button, in every
+   state, because a pack cannot tell states apart. */
+.ItemCostButton {
+  align-self: center !important;
+  width: 100% !important;
+  min-height: 2.15rem !important;
+  background: linear-gradient(180deg, #ffe071, #f3c930 46%, #cf9208) !important;
+  border: 1px solid #3a2a12 !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55),
+              inset 0 -3px 0 rgba(122,74,6,.55),
+              0 2px 6px rgba(0,0,0,.45) !important;
+  color: #1b1400 !important;
+  font-weight: 800 !important;
+  letter-spacing: .10em !important;
+  text-transform: uppercase !important;
+  font-size: .95rem !important;
+}
+
+/* the green "bought" bar. Client rule hides it with opacity:0 until the game
+   shows it, so styling it never leaves a permanent strip. */
+.ShopOnBoughtInfo {
+  background-color: rgba(14,9,10,.95) !important;
+  box-shadow: 0 -12px 26px -18px #000, inset 0 1px 0 rgba(194,69,61,.55) !important;
+  color: #ffd887 !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  padding: .7rem !important;
+}
+
+.ShopItemEnchantInfo {
+  background-color: #0d1117 !important;
+  border: 1px solid #232a33 !important;
+  border-radius: 2px !important;
+  color: #e8ecf1 !important;
+}
+
+/* ================================================================ 4. the rail */
+.MenuSideBar {
+  background: linear-gradient(180deg, rgba(26,15,16,.99) 0%, rgba(10,11,14,.99) 34%, rgba(4,5,7,.99) 100%) !important;
+  border-right: 1px solid rgba(232,181,60,.14) !important;
+}
+/*  THE RAIL IS CONTENT-SIZED. It is a flex item with no width of its own, so
+    anything that makes the labels longer makes the whole board narrower:
+    a .10em tracking here pushed it from 218px to 327px and shrank every card
+    from 307px to 163px. Tracked tightly instead, and measured. */
+/*  THE WHITE TICKS ON THE RIGHT OF EVERY ROW.
+    The client draws `.MenuSideBar .MenuSideBarBody .MenuSideBarBodyTab { border-right:
+    .3rem solid #cfcfcf }` on every tab, and `#ffb914` on the active one. On the client's
+    blue rail that reads as a tab indicator; on ours it was a row of white dashes down the
+    middle of the board. Same geometry, our palette.                                   */
+.MenuSideBarBodyTab {
+  border-right: .25rem solid rgba(255,255,255,.07) !important;
+  color: #c8ced6 !important;
+  font-weight: 800 !important;
+  letter-spacing: .045em !important;
+  text-transform: uppercase !important;
+  font-size: .93rem !important;
+  padding: .34rem .8rem !important;
+}
+.ActiveMenuSideBarBodyTab {
+  background-color: rgba(232,181,60,.10) !important;
+  background-image: linear-gradient(90deg, rgba(143,47,44,.26), rgba(143,47,44,0) 54%) !important;
+  border-right-color: #c8a24a !important;
+  color: #ffd887 !important;
+  box-shadow: inset 3px 0 0 #c2453d !important;
+}
+.MenuSideBarSectionTitle {
+  color: #6f8496 !important;
+  letter-spacing: .20em !important;
+  font-weight: 800 !important;
+}
+/*  NO .MenuSideBarFooter RULE.
+    It was here for two turns and it was a guess: the class appears in no stylesheet
+    the client loads and in no recorded DOM. A rule like that is worse than nothing —
+    it looks like work and silently matches nothing. The rail's footer is covered by
+    .ShopCurrencyDiv, which is a real class.                                          */
+.ShopCurrencyDiv {
+  background: rgba(255,255,255,.025) !important;
+  border: 1px solid #171d24 !important;
+  border-radius: 2px !important;
+  padding: .3rem .5rem !important;
+  margin: .15rem .5rem !important;
+}
+.ShopCurrencyDetails {
+  color: #ffd23f !important;
+  font-weight: 800 !important;
+  letter-spacing: .05em !important;
+}
+.ShopCurrencyAmtIcon {
+  color: #ffd23f !important;
+}
+.ShopCurrencySubtext {
+  color: #767d87 !important;
+  font-size: .8rem !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+}
+
+/* =========================================================== 5. the dialogue */
+/*  NEW, and the reason the Steward is now talkable rather than only clickable.
+    The `dialogue` client option draws:
+        DialogueAnchor > Dialogue(DialogueAnimateIn) > DialogueSpeaker + DialogueLine
+    Client default is a blue-grey plate (rgba(38,52,93,.85)) with a #ffb914
+    speaker. This is the Steward's own voice plate: near-black, gold spine. */
+.Dialogue {
+  background: linear-gradient(180deg, #0d1117, #070a0d) !important;
+  border: 1px solid #212730 !important;
+  border-left: 3px solid #c2453d !important;
+  border-radius: 3px !important;
+  box-shadow: 0 18px 34px -18px #000, inset 0 1px 0 rgba(232,181,60,.22) !important;
+  color: #efe6d2 !important;
+  padding: .7em 1em .8em !important;
+}
+.DialogueSpeaker {
+  color: #f0c14b !important;
+  font-weight: 800 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+.DialogueLine {
+  color: #efe6d2 !important;
+  font-weight: 600 !important;
+  letter-spacing: .01em !important;
+}
+
+/* ================================================================= 6. the HUD */
+/* these are not the shop, but they are on screen at the same time, and a shop
+   that is dark and gold next to a stock blue hotbar reads as two games. */
+
+/* the crosshair: a small gold mark instead of a white plus */
+.Crosshair {
+  color: #ffd23f !important;
+  opacity: .9 !important;
+}
+
+/*  THE TOP BANNER — the guide line ("1/4 · FIND THE STEWARD").
+    `.MiddleTextTop` is the client's own plate for a message pinned under the top
+    edge (`.MiddleTextTopContainer` is absolute, top:0, centred). It is a shared
+    class — other worlds use it for round messages — so this is a surface treatment,
+    not a redesign: dark plate, oxblood spine, parchment type, gold tracking.
+    `.MiddleTextUpper` is deliberately NOT touched: that is the 3rem full-width
+    countdown line, and shrinking it would break every arena that draws one.      */
+.MiddleTextTop {
+  /*  NO `position` HERE — this file's own rule says so, and it was being broken.
+      The client's `.MiddleTextTopContainer` is the absolutely-positioned, centred node; giving
+      the inner node `position: relative` makes it a positioned element in its own right, which
+      changes both its stacking and its containing block. That is a hit-testing risk on a node
+      that is written to at exactly the moment the shop board opens (the guide line), which is
+      the moment the clicks were reported dead. A surface treatment never needed it. */
+  background: linear-gradient(180deg, rgba(14,18,24,.96), rgba(8,10,14,.96)) !important;
+  border: 1px solid rgba(232,181,60,.28) !important;
+  border-left: 3px solid #c2453d !important;
+  border-radius: 2px !important;
+  box-shadow: 0 14px 28px -18px #000, inset 0 1px 0 rgba(243,230,198,.14) !important;
+  color: #f6e9c9 !important;
+  font-weight: 800 !important;
+  letter-spacing: .10em !important;
+  text-transform: uppercase !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.9) !important;
+}
+
+/*  THE E BOX.
+    Two engine-drawn nodes, and the client's own rules were read out of chunk 9 and
+    main.css rather than guessed:
+        .CrosshairText.InteractPrompt { display:flex; align-items:center; gap:.4em }
+          .KeyboardButtonRepresentation    the key itself, a rounded plate
+          .TextFromServerKeyBinding        the label we supply
+    The key glyph is the client's to draw (E on desktop, the interact bind, nothing at
+    all on a touchscreen) — a pack can only style the plate it sits on, so that is all
+    this does. It is a shared class: every key hint in the game gets the same plate,
+    which is the point — a gold-and-steel key everywhere reads as one game.        */
+.CrosshairText {
+  font-weight: 800 !important;
+  letter-spacing: .10em !important;
+  text-shadow: 0 1px 0 rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.6) !important;
+}
+.KeyboardButtonRepresentation {
+  background-color: #1b2735 !important;
+  border: .1em solid #4b5d70 !important;
+  box-shadow: 0 .2em 0 #0a1017, inset 0 .12em 0 rgba(232,181,60,.28) !important;
+  color: #f6e9c9 !important;
+  font-weight: 800 !important;
+}
+.TextFromServerKeyBinding {
+  color: #f0c14b !important;
+  font-weight: 800 !important;
+  letter-spacing: .05em !important;
+  text-shadow: 0 1px 0 rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.6) !important;
+}
+
+/* the readout under the crosshair (coins · crates · per purchase) */
+.MiddleText {
+  font-weight: 800 !important;
+  letter-spacing: .12em !important;
+  line-height: 1.25 !important;
+  text-shadow: 0 1px 0 rgba(0,0,0,.85), 0 0 14px rgba(0,0,0,.55) !important;
+}
+.HudTextPanel {
+  background-color: rgba(8,10,14,.72) !important;
+  border: 1px solid #212730 !important;
+  border-radius: 2px !important;
+}
+
+/* the name of the held item, floating above the hotbar */
+.SelectedItemName {
+  color: #e9edf2 !important;
+  font-weight: 800 !important;
+  letter-spacing: .09em !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,.95) !important;
+}
+
+/* hotbar slots. Client default is #394980 with a #303a59 border. */
+.HotBarItem {
+  background-color: rgba(12,15,20,.84) !important;
+  border: .14rem solid #33414d !important;
+  border-radius: .3rem !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+/* the chosen slot. The live class pair is .HotBarItem.SelectedItem for the
+   two button slots and .InvenItem.Selected inside the item strip. */
+.SelectedItem {
+  background-color: rgba(28,22,6,.92) !important;
+  border-color: #ffd23f !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 .5rem rgba(255,210,63,.45) !important;
+}
+
+/* every inventory slot, wherever it appears */
+.InvenItem {
+  background-color: rgba(12,15,20,.84) !important;
+  border: .18rem solid #33414d !important;
+  border-radius: .3rem !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+/*  `.Selected` is not a hotbar class — it is the game's universal "this one is
+    chosen" marker, used on world cards, skyblock cards, pet drops, replay
+    markers. A background here would paint a dark plate over all of them, so
+    this is a RING ONLY: gold is already the game's own selected colour, so the
+    result is consistent everywhere instead of correct in one place. */
+.Selected {
+  border-color: #ffd23f !important;
+  box-shadow: 0 0 0 1px rgba(255,210,63,.55), 0 0 .6rem rgba(255,210,63,.3) !important;
+}
+/*  THE GIANT "999".
+    The client's rule is `font-size:140%`, and inside a shop card the tile column
+    inherits `font-size:4rem` — so an item's count was being drawn at 90px, over
+    the artwork. A percentage is the wrong unit here; this is an absolute size,
+    which is right in the hotbar too (3.5rem slots) and on a card tile. */
+.ItemAmount {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  font-size: .95rem !important;
+  right: .35rem !important;
+  bottom: .2rem !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,.95) !important;
+}
+
+/* the chat entry box, when it is open */
+.ChatInputWrapper {
+  background-color: rgba(8,10,14,.8) !important;
+  border: 1px solid #212730 !important;
+  border-radius: 2px !important;
+}
+
+/* ================================================================= 7. notes */
+/*  Deliberately NOT styled, each because there is no safe single-class hook:
+      .DialogueAnchor   — always present in the DOM even when empty; giving it a
+                          background would draw a permanent empty box.
+      .Chat             — full-height flex column; a background would paint a
+                          large empty panel behind short message lists.
+      .ShopMenuBody     — sits on .MenuBody's own layout; overriding it would
+                          move the board rather than restyle it.
+      .BlockItem*       — the three layers that make the isometric tile. Any
+                          transform or filter here breaks the projection.
+      :hover / :active  — flattened by the compiler onto the base class.
+*/

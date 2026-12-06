@@ -1,0 +1,402 @@
+[
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#8c8c8c",
+  "amount": 0,
+  "b": 0.55,
+  "warm": 0.0,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#898887",
+  "amount": 0,
+  "b": 0.537,
+  "warm": 0.03888888888888888,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#a4a19e",
+  "amount": 0,
+  "b": 0.643,
+  "warm": 0.07777777777777777,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#9e9a96",
+  "amount": 0,
+  "b": 0.621,
+  "warm": 0.11666666666666665,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#bcb5af",
+  "amount": 0,
+  "b": 0.737,
+  "warm": 0.15555555555555553,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#b4aca4",
+  "amount": 0,
+  "b": 0.705,
+  "warm": 0.19444444444444445,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#d4c9bd",
+  "amount": 0,
+  "b": 0.83,
+  "warm": 0.2333333333333333,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#c9bdb1",
+  "amount": 0,
+  "b": 0.789,
+  "warm": 0.2722222222222222,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#ebdbca",
+  "amount": 0,
+  "b": 0.923,
+  "warm": 0.31111111111111106,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#dfcdbc",
+  "amount": 0,
+  "b": 0.873,
+  "warm": 0.35,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#736556",
+  "amount": 0,
+  "b": 0.45,
+  "warm": 0.55,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#877562",
+  "amount": 0,
+  "b": 0.529,
+  "warm": 0.6142857142857143,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#9b846c",
+  "amount": 0,
+  "b": 0.607,
+  "warm": 0.6785714285714286,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#af9274",
+  "amount": 0,
+  "b": 0.686,
+  "warm": 0.7428571428571429,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#c3a07c",
+  "amount": 0,
+  "b": 0.764,
+  "warm": 0.8071428571428572,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#d7ae83",
+  "amount": 0,
+  "b": 0.843,
+  "warm": 0.8714285714285714,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#ebbb88",
+  "amount": 0,
+  "b": 0.921,
+  "warm": 0.9357142857142857,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#ffc78c",
+  "amount": 0,
+  "b": 1.0,
+  "warm": 1.0,
+  "phase": ""
+ },
+ {
+  "image": "aether_minnow",
+  "tint": "#ffc78c",
+  "amount": 0,
+  "b": 1.0,
+  "warm": 1.0,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#b88f65",
+  "amount": 0,
+  "b": 0.72,
+  "warm": 1.0,
+  "phase": ""
+ },
+ {
+  "image": "aether_minnow",
+  "tint": "#ffc78c",
+  "amount": 0,
+  "b": 1.0,
+  "warm": 1.0,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#b88f65",
+  "amount": 0,
+  "b": 0.72,
+  "warm": 1.0,
+  "phase": ""
+ },
+ {
+  "image": "aether_minnow",
+  "tint": "#ffc78c",
+  "amount": 0,
+  "b": 1.0,
+  "warm": 1.0,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#b88f65",
+  "amount": 0,
+  "b": 0.72,
+  "warm": 1.0,
+  "phase": ""
+ },
+ {
+  "image": "aether_minnow",
+  "tint": "#ffc78c",
+  "amount": 0,
+  "b": 1.0,
+  "warm": 1.0,
+  "phase": ""
+ },
+ {
+  "image": "murk_stingray",
+  "tint": "#b88f65",
+  "amount": 0,
+  "b": 0.72,
+  "warm": 1.0,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#735c44",
+  "amount": 0,
+  "b": 0.45,
+  "warm": 0.9,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#e7b989",
+  "amount": 0,
+  "b": 0.904,
+  "warm": 0.9,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#8a7156",
+  "amount": 0,
+  "b": 0.542,
+  "warm": 0.8333333333333334,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#cfa67b",
+  "amount": 0,
+  "b": 0.812,
+  "warm": 0.9,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#a2866a",
+  "amount": 0,
+  "b": 0.633,
+  "warm": 0.7666666666666667,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#b8936d",
+  "amount": 0,
+  "b": 0.721,
+  "warm": 0.9,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#b99c7f",
+  "amount": 0,
+  "b": 0.725,
+  "warm": 0.7,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#a0815f",
+  "amount": 0,
+  "b": 0.629,
+  "warm": 0.9,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#d0b395",
+  "amount": 0,
+  "b": 0.817,
+  "warm": 0.6333333333333333,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#896e52",
+  "amount": 0,
+  "b": 0.537,
+  "warm": 0.9,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#e8cbad",
+  "amount": 0,
+  "b": 0.908,
+  "warm": 0.5666666666666667,
+  "phase": ""
+ },
+ {
+  "image": "alpha_moon_strongfish",
+  "tint": "#725b44",
+  "amount": 0,
+  "b": 0.446,
+  "warm": 0.9,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#ffe3c6",
+  "amount": 0,
+  "b": 1.0,
+  "warm": 0.5,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#ffc78c",
+  "amount": 0,
+  "b": 1.0,
+  "warm": 1.0,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#ffffff",
+  "amount": 1,
+  "b": 1.0,
+  "warm": 0.0,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#ffcf9d",
+  "amount": 1,
+  "b": 1.0,
+  "warm": 0.85,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#ffe0c0",
+  "amount": 1,
+  "b": 1.0,
+  "warm": 0.55,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#ffeedd",
+  "amount": 1,
+  "b": 1.0,
+  "warm": 0.3,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#fff7ee",
+  "amount": 1,
+  "b": 1.0,
+  "warm": 0.15,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#ffffff",
+  "amount": 1,
+  "b": 1.0,
+  "warm": 0.0,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#f2f2f2",
+  "amount": 1,
+  "b": 0.95,
+  "warm": 0.0,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#ffffff",
+  "amount": 1,
+  "b": 1.0,
+  "warm": 0.0,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#f2f2f2",
+  "amount": 1,
+  "b": 0.95,
+  "warm": 0.0,
+  "phase": ""
+ },
+ {
+  "image": "boned_sturgeon",
+  "tint": "#ffffff",
+  "amount": 1,
+  "b": 1.0,
+  "warm": 0.0,
+  "phase": ""
+ }
+]

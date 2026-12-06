@@ -1,0 +1,46 @@
+/* PART E — the small stuff that neither pack owned cleanly.
+   Everything here only ADDS properties to selectors PART A already styles, so
+   PART A's palette stays in charge and there is no second opinion on colour. */
+
+/* centre message: PART A sets the plate, this adds breathing room */
+.MiddleTextTop {
+  padding: 7px 18px !important;
+  border-radius: 3px !important;
+}
+
+/* dialogue: a little more separation between speaker and line */
+.DialogueSpeaker {
+  display: block !important;
+  margin-bottom: 3px !important;
+}
+.DialogueLine {
+  line-height: 1.45 !important;
+}
+
+/* title */
+.Title {
+  font-family: Georgia, "Times New Roman", serif !important;
+  color: #f6e9c9 !important;
+  letter-spacing: 0.08em !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* crosshair: PART A sets the colour, this adds the glow */
+.Crosshair {
+  filter: drop-shadow(0 0 4px rgba(255, 210, 63, 0.65)) !important;
+}
+
+/* chest sparkle: dim it so the stitched frame and accent bar read first */
+.ChestShine {
+  opacity: 0.3 !important;
+}
+
+/* reduced motion: if the importer keeps media queries the cards stop sliding */
+@media (prefers-reduced-motion: reduce) {
+  .CustomIcon {
+    transition: none !important;
+  }
+  .CustomIcon:hover {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,614 @@
+/* HOLLOWREACH PACK v15 \u00b7 VIOLET — one file, import as the only active Hollowreach pack.
+   Base: V2 (the look you accepted) · left rail: the image-55 reference card ·
+   v9 adds the icon box the painted masks have always needed. No :has() anywhere. */
+/* ============================================================================
+   HOLLOWREACH UI — V2 (crate chests, 2 categories)
+   ----------------------------------------------------------------------------
+   What this file is:
+     · PART 1  your existing Hollowreach pack, copied in unchanged (HUD cleanup,
+               bottom stat bar hidden, Aura XP hidden, hotbar tiles hidden,
+               custom icon column, right info panel). Nothing in PART 1 is edited,
+               so your current in-game look does not regress.
+     · PART 2  crate chest skinning, now reduced to TWO chest types:
+                 InvenLeftSideChestStandard  -> Frayed / Even / Fine crates
+                 InvenLeftSideChestIron      -> Flawless crate
+               Moonstone is gone on purpose: we only place "Chest" and
+               "Iron Chest" blocks, so those are the only two the CSS can see.
+     · PART 3  iron-chest passkey UI suppression.
+     · PART 4  small text/HUD touches that PART 1 did not already cover.
+
+   Import rule that matters: keep this as the ONLY active Hollowreach pack,
+   and disable it when you leave the disposable world (PART 1 is global).
+   ============================================================================ */
+
+:root {
+  --hr-ink: #101a1c;
+  --hr-deep: #16262a;
+  --hr-panel: #1d3236;
+  --hr-edge: #2d4a4f;
+  --hr-gold: #d8b45a;
+  --hr-gold-dim: #8f7838;
+  --hr-thread: #a9c9bc;
+  --hr-blood: #a8353a;
+  --hr-slot: #0d1618;
+  --hr-stitch: repeating-linear-gradient(
+    90deg,
+    var(--hr-gold-dim) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* ============================================================================
+   PART 1 — existing Hollowreach pack (unchanged)
+   ============================================================================ */
+
+/* BOSS-RUSH PACK: hides the native health and shield stat-bar group while this pack is enabled. */
+.BottomScreenStatBarList {
+  visibility: hidden !important;
+}
+/* C1 compatibility: simple native-importer-supported class. This C1 HUD uses styled-text icons only for its masks. Applies to other server-text icons outside this game; disable the pack when leaving. */
+.TextFromServerFontawesomeIcon {
+  color: transparent !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%23f5eee1%22%20stroke%3D%22%23d8cbb6%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%20d%3D%22M17%2014%20Q19%2011%2025%2017%20L32%208%20L39%2017%20Q45%2011%2047%2014%20L49%2026%20Q53%2031%2052%2039%20Q51%2053%2032%2060%20Q13%2053%2012%2039%20Q11%2031%2015%2026%20Z%22%2F%3E%3Cpath%20fill%3D%22%23292d2b%22%20d%3D%22M19%2034%20Q23%2030%2027%2035%20Q29%2041%2024%2043%20Q19%2043%2019%2038%20Z%20M45%2034%20Q41%2030%2037%2035%20Q35%2041%2040%2043%20Q45%2043%2045%2038%20Z%22%2F%3E%3Cpath%20d%3D%22M27%2051%20Q32%2054%2037%2051%22%20fill%3D%22none%22%20stroke%3D%22%23c1b5a2%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Hollowreach: visual-only B/shop and Aura XP cleanup.
+   HotBarItem also covers native inventory shortcut tiles in other modes.
+   Existing masks, weapon textures and other styles remain unchanged. */
+.AuraBarWrapper {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.AuraBar {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.AuraBarBackground {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.AuraBarLabel {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.HotBarItem {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Scope remains global while this pack is enabled. Disable after leaving to restore vanilla HUD. */
+
+/* Import as the only active Hollowreach pack. All terrain/item images are 64px RGBA. */
+
+/*07: native key bindings retained. No speculative positioning selectors. */
+
+/* HOLLOWREACH12 EXPERIMENT. Compound selectors must survive native folder import.
+   Failure mode: standard button stack remains. Keyboard bindings never removed.
+   The thin mint sidebar outline is a SIMPLE-CLASS pack-loaded marker.
+   Disable this pack outside the disposable Hollowreach world. */
+.RightInfoDiv {
+  outline: 1px solid #85c9bd !important;
+  border-radius: 14px !important;
+  background-color: rgba(15, 22, 22, 0.88) !important;
+  padding: 12px 14px !important;
+  max-width: 240px !important;
+}
+/* ============================================================================
+   LEFT RAIL — the reference card, rebuilt on the real DOM            (V8)
+   ----------------------------------------------------------------------------
+   Proportions measured off uploads/image-55.png, not guessed:
+       card 268 x 62 · icon 34 px bare, no plate · accent bar 5 px, 9 px outside
+       key badge 26 px square, 2 px amber border · gap 10 px
+   Real hooks (client bundle + shipped stylesheet):
+       .CustomIcon
+         .UiItemIcon                     the icon slot
+           .ScaleOnHover                 glyph wrapper
+           .IconKeyboardButtonHelper     key hint, absolute
+         .CustomIconDescription          one text node -> title + subtitle
+   No :has() anywhere: the client renders the icon through its own component, so the
+   glyph class your old rules keyed on (.fa-gear / .fa-star / ...) is not something
+   you can rely on being there. Class-only selectors, always.
+   ============================================================================ */
+.LeftCentre {
+  transform: none !important; /* load-bearing: a transformed ancestor breaks position:fixed children */
+}
+.CustomIcons {
+  position: fixed !important;
+  left: 18px !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  z-index: 45 !important;
+  pointer-events: none !important;
+}
+.CustomIcon {
+  pointer-events: auto !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 14px !important;
+  width: 268px !important;
+  height: 62px !important;
+  min-height: 62px !important;
+  max-height: 62px !important;
+  padding: 0 56px 0 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(103deg, #0d0b18 0%, #171229 46%, #241d3f 100%) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  transition: border-color 130ms ease, filter 130ms ease !important;
+}
+.CustomIcon:hover {
+  border-color: rgba(155,123,255,.55) !important;
+  filter: brightness(1.12) !important;
+}
+.CustomIcon::before {            /* the amber bar, sitting outside the card */
+  content: "" !important;
+  position: absolute !important;
+  left: -9px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 5px !important;
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #c3b0ff 0%, #9b7bff 46%, #9b7bff 100%) !important;
+  box-shadow: 0 0 10px rgba(155,123,255,.55), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  pointer-events: none !important;
+}
+/* the icon: bare art, no plate */
+.UiItemIcon {
+  position: static !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: #f4f7fa !important;
+  font-size: 27px !important;
+  line-height: 1 !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.60)) !important;
+}
+.UiItemIcon .ScaleOnHover,
+.UiItemIcon > * {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: auto !important;
+  line-height: 1 !important;
+}
+.UiItemIcon img,
+.UiItemIcon svg {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  image-rendering: -webkit-optimize-contrast !important;
+}
+.UiItemIcon i,
+.UiItemIcon .fa {
+  font-size: 27px !important;
+  line-height: 1 !important;
+  font-weight: 900 !important;
+}
+/* the key badge, parked on the card's right edge */
+.IconKeyboardButtonHelper {
+  position: absolute !important;
+  left: auto !important;
+  right: 11px !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  width: 26px !important;
+  height: 26px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 2px solid #9b7bff !important;
+  border-radius: 5px !important;
+  background-color: rgba(9, 14, 20, 0.55) !important;
+  color: #c3b0ff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+}
+/* one text node, two type sizes: line 1 is the title, the rest is the subtitle */
+.CustomIconDescription {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  white-space: pre-line !important;
+  color: #c9b8ff !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.30 !important;
+  text-align: left !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+}
+.CustomIconDescription::first-line {
+  color: #f2f6f9 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.10em !important;
+  text-transform: uppercase !important;
+}
+
+.MiddleTextTop {
+  border-radius: 14px !important;
+  background-color: rgba(15, 22, 22, 0.83) !important;
+}
+
+/* ============================================================================
+   PART 2 — CRATE CHESTS: two categories only
+   ----------------------------------------------------------------------------
+   The chest panel element carries the block type as a modifier class:
+       <div class="InvenLeftSide InvenLeftSideChestStandard">   Frayed / Even / Fine
+       <div class="InvenLeftSide InvenLeftSideChestIron">       Flawless
+   Those two single-class selectors are the whole hook. Written as simple
+   classes on purpose: your HOLLOWREACH12 note says compound selectors are the
+   thing that breaks on native folder import, so every rule below that must
+   survive uses one class only. Descendant selectors are used only for polish
+   that can fail harmlessly (header label, slot wells) — if the importer drops
+   them the chest is still fully themed.
+   ============================================================================ */
+
+/* ---- shared crate panel frame (both categories) ---- */
+.InvenLeftSideChestStandard,
+.InvenLeftSideChestIron {
+  background: linear-gradient(180deg, var(--hr-panel) 0%, var(--hr-deep) 62%, var(--hr-ink) 100%) !important;
+  border: 1px solid var(--hr-edge) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  overflow: hidden !important;
+}
+
+/* stitched seam along the top edge — the "crate" tell */
+.InvenLeftSideChestStandard::after,
+.InvenLeftSideChestIron::after {
+  content: "" !important;
+  display: block !important;
+  height: 3px !important;
+  background: var(--hr-stitch) !important;
+  opacity: 0.75 !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ---- category 1: plain Chest (Frayed / Even / Fine) ---- */
+.InvenLeftSideChestStandard {
+  --InventoryItemColor: #7d6a3f;
+  border-color: #4a3f27 !important;
+}
+.InvenLeftSideChestStandard .InvenLeftSideHeader {
+  color: var(--hr-gold) !important;
+}
+.InvenLeftSideChestStandard::before {
+  content: "HOLLOWREACH CRATE" !important;
+  display: block !important;
+  padding: 10px 14px 8px !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 13px !important;
+  letter-spacing: 0.22em !important;
+  color: var(--hr-gold) !important;
+  text-transform: uppercase !important;
+  background: linear-gradient(180deg, rgba(216, 180, 90, 0.13), transparent) !important;
+  border-bottom: 1px solid rgba(216, 180, 90, 0.18) !important;
+  pointer-events: none !important;
+}
+/* hide the native chest title text (the ::before above replaces it) */
+.InvenLeftSideChestStandard .InvenLeftSideHeader {
+  font-size: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ---- category 2: Iron Chest (Flawless) ---- */
+.InvenLeftSideChestIron {
+  --InventoryItemColor: #9fb0b3;
+  border-color: #3b5155 !important;
+}
+.InvenLeftSideChestIron .InvenLeftSideHeader {
+  color: var(--hr-thread) !important;
+}
+.InvenLeftSideChestIron::before {
+  content: "HOLLOWREACH CRATE · FLAWLESS" !important;
+  display: block !important;
+  padding: 10px 14px 8px !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 13px !important;
+  letter-spacing: 0.22em !important;
+  color: var(--hr-thread) !important;
+  text-transform: uppercase !important;
+  background: linear-gradient(180deg, rgba(169, 201, 188, 0.14), transparent) !important;
+  border-bottom: 1px solid rgba(169, 201, 188, 0.2) !important;
+  pointer-events: none !important;
+}
+.InvenLeftSideChestIron .InvenLeftSideHeader {
+  font-size: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+/* a faint cold sheen so Flawless reads as the premium crate at a glance */
+.InvenLeftSideChestIron .ChestImage {
+  filter: drop-shadow(0 0 6px rgba(169, 201, 188, 0.45)) !important;
+}
+/* optional polish: colder slot wells inside the iron chest only. If the importer
+   drops descendant selectors, the chest still looks right — it just loses this. */
+.InvenLeftSideChestIron .InvenItemUnfilled {
+  box-shadow: inset 0 0 0 1px rgba(159, 176, 179, 0.34) !important;
+}
+.InvenLeftSideChestIron .InvenItem {
+  box-shadow:
+    inset 0 0 0 1px rgba(159, 176, 179, 0.22),
+    inset 0 2px 6px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* ---- slot wells (simple classes: also covers inventory + chest) ---- */
+.InvenItem {
+  border-radius: 6px !important;
+  background: var(--hr-slot) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(216, 180, 90, 0.12),
+    inset 0 2px 6px rgba(0, 0, 0, 0.6) !important;
+}
+.InvenItemUnfilled {
+  border-radius: 6px !important;
+  background: linear-gradient(180deg, rgba(13, 22, 24, 0.92), rgba(9, 15, 16, 0.92)) !important;
+  box-shadow: inset 0 0 0 1px rgba(45, 74, 79, 0.55) !important;
+}
+
+/* ---- item tooltip inside the chest ---- */
+.InvenHoveredItemInfo {
+  background: linear-gradient(180deg, rgba(29, 50, 54, 0.98), rgba(16, 26, 28, 0.98)) !important;
+  border: 1px solid var(--hr-edge) !important;
+  border-radius: 8px !important;
+  color: #e7e3d6 !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5) !important;
+}
+.InvenHoveredItemInfoDescription {
+  color: var(--hr-thread) !important;
+}
+
+/* ============================================================================
+   PART 3 — IRON CHEST PASSKEY UI, SUPPRESSED
+   ----------------------------------------------------------------------------
+   What these rules do: they hide the 4-digit passkey widgets so an iron chest
+   behaves like an ordinary chest on screen. What they do NOT do: change chest
+   ownership, clear a stored passkey, or defeat the Thief rule. Hiding a lock
+   panel is not unlocking the chest — if the server still demands a code you
+   will get a dead keypad or nothing at all, and the fix is in-game:
+       /crate flawless unlock        (re-places the block, which clears the
+                                      stored lock state; refuses while the
+                                      chest still holds loot)
+   Hiding is on by default only for the EDITOR, which is purely cosmetic (it is
+   the "current passkey / change passkey" strip the chest owner sees). The
+   full-screen keypad is left alone by default because hiding a screen the
+   server requires can make the chest impossible to open at all.
+   ============================================================================ */
+
+/* cosmetic editor strip inside the open chest (owner-only) */
+.IronChestPasskeyEditorWrapper {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Belt-and-braces: the editor's inner parts, in case the wrapper is not what
+   the importer keeps. These are all inside the hidden wrapper anyway. */
+.IronChestPasskeyEditor,
+.IronChestPasskeyInputRow,
+.IronChestPasskeyDigitInputWrapper {
+  display: none !important;
+}
+
+/* OPTIONAL — uncomment to also hide the full-screen keypad shown to non-owners.
+   Only do this if you have confirmed /crate flawless unlock leaves the chest
+   openable by everyone; otherwise it makes a locked chest unopenable.
+.IronChestPasskeyInputScreen,
+.IronChestPasskeyInputScreenOuter {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+*/
+
+/* ============================================================================
+   PART 4 — remaining HUD touches (does not touch anything in PART 1)
+   ============================================================================ */
+
+.Title {
+  font-family: Georgia, "Times New Roman", serif !important;
+  color: #efe6cf !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85) !important;
+  letter-spacing: 0.06em !important;
+}
+
+.Crosshair {
+  filter: drop-shadow(0 0 3px rgba(216, 180, 90, 0.6)) !important;
+  opacity: 0.9 !important;
+}
+
+/* chest shine: dim the native sparkle so the stitched frame reads first */
+.ChestShine {
+  opacity: 0.35 !important;
+}
+
+/* ============================================================================
+   V9 — the painted mask art needs a box to draw into
+   ----------------------------------------------------------------------------
+   .TextFromServerFontawesomeIcon sets color: transparent and paints an SVG in the
+   background. If the span has no text of its own it has no width, so the art has
+   nowhere to land. Build 42 renders the mask row as five icon spans with no text,
+   which makes this load-bearing rather than cosmetic: without it the masks vanish.
+   ============================================================================ */
+.TextFromServerFontawesomeIcon {
+  display: inline-block !important;
+  min-width: 1.05em !important;
+  min-height: 1.05em !important;
+  vertical-align: middle !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+/* a little air around the row so five masks do not crowd the panel edge */
+.MiddleTextTop .TextFromServerFontawesomeIcon {
+  margin: 0 1px !important;
+}
+/* the top plate lost its silk bar in 42, so it can sit tighter */
+.MiddleTextTop {
+  padding: 4px 14px !important;
+}
+
+
+/* ============================================================================
+   V17 — PAINTED ICONS, INDEPENDENT OF THE NAME
+   ----------------------------------------------------------------------------
+   The rail is drawn as
+
+       .CustomIcon > .UiItemIcon > .ScaleOnHover > [ <svg class="svg-inline--fa fa-NAME"> | .ItemTwoD ]
+
+   A glyph carries .fa-NAME, so a class rule paints it wherever it turns up. An item name is
+   drawn as that item's sprite and carries no name at all — those are reached by their slot in
+   the rail instead. Between the two, no icon name in the campaign has to be touched, and none
+   of the art depends on a name being spelled the way I expect.
+
+   Colour goes transparent and the art goes in the background, so if a data URI ever fails the
+   glyph is still visible underneath. Only the names painted here lose their colour: anything
+   else the client draws is left exactly as it is.
+   ============================================================================ */
+.CustomIcon .fa-arrow-down,
+.CustomIcon .fa-arrow-right,
+.CustomIcon .fa-arrow-up,
+.CustomIcon .fa-bolt,
+.CustomIcon .fa-book,
+.CustomIcon .fa-book-open,
+.CustomIcon .fa-bullseye,
+.CustomIcon .fa-chevron-down,
+.CustomIcon .fa-chevron-up,
+.CustomIcon .fa-chevrons-right,
+.CustomIcon .fa-coins,
+.CustomIcon .fa-door-closed,
+.CustomIcon .fa-door-open,
+.CustomIcon .fa-flag,
+.CustomIcon .fa-forward,
+.CustomIcon .fa-gear,
+.CustomIcon .fa-hand-fist,
+.CustomIcon .fa-hand-pointer,
+.CustomIcon .fa-heart,
+.CustomIcon .fa-heart-pulse,
+.CustomIcon .fa-list,
+.CustomIcon .fa-map,
+.CustomIcon .fa-map-location-dot,
+.CustomIcon .fa-map-signs,
+.CustomIcon .fa-star,
+.CustomIcon .fa-wand,
+.CustomIcon .fa-wind {
+  color: transparent !important;
+  --fa-primary-color: transparent !important;
+  --fa-secondary-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55)) !important;
+}
+.CustomIcon .fa-cut {
+  color: transparent !important;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M37.5%207.5%2020%2026.5l-3.8%208.6%208.4-4.1L42%2011.5z%22%20fill%3D%22url%28%23a1%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.1%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M20%2026.5l3.2%203.3%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M14.5%2037.5c4%201.2%207.6-.6%209.2-3.4%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%2237.8%22%20cy%3D%227.8%22%20r%3D%221.4%22%20fill%3D%22%23fffdf6%22%2F%3E%3C%2Fsvg%3E") !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55)) !important;
+}
+.CustomIcon .fa-arrow-down { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20transform%3D%22rotate%28180%2024%2024%29%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a8%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M24%209%2038%2025H28v14h-8V25H10z%22%20fill%3D%22url%28%23a8%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-arrow-right { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20transform%3D%22rotate%2890%2024%2024%29%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a9%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M24%209%2038%2025H28v14h-8V25H10z%22%20fill%3D%22url%28%23a9%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-arrow-up { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cg%20transform%3D%22rotate%280%2024%2024%29%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a7%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M24%209%2038%2025H28v14h-8V25H10z%22%20fill%3D%22url%28%23a7%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-bolt { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a79a80%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M28%204%2013%2027h8l-3%2017%2017-24h-9z%22%20fill%3D%22url%28%23a2%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M27%2010%2019%2023%22%20stroke%3D%22%23fffdf6%22%20stroke-width%3D%221.1%22%20opacity%3D%22.55%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-book { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a17%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M9%2010.5c5-2%2010.5-1.6%2015%201.4%204.5-3%2010-3.4%2015-1.4v26c-5-2-10.5-1.6-15%201.4-4.5-3-10-3.4-15-1.4z%22%20fill%3D%22url%28%23a17%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2011.9v26%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M13.5%2018c2.6-.7%205.2-.6%207.5.4M13.5%2023.5c2.6-.7%205.2-.6%207.5.4M13.5%2029c2.6-.7%205.2-.6%207.5.4%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%20fill%3D%22none%22%20opacity%3D%22.55%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-book-open { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a18%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M6%2013c6-2.4%2012-1.8%2018%201.6V39c-6-3.4-12-4-18-1.6z%22%20fill%3D%22url%28%23a18%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M42%2013c-6-2.4-12-1.8-18%201.6V39c6-3.4%2012-4%2018-1.6z%22%20fill%3D%22url%28%23a18%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M11%2020c3.4-1%206.4-.7%209%20.8M11%2026c3.4-1%206.4-.7%209%20.8M37%2020c-3.4-1-6.4-.7-9%20.8M37%2026c-3.4-1-6.4-.7-9%20.8%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%20fill%3D%22none%22%20opacity%3D%22.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-bullseye { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a6%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22url%28%23a6%29%22%20stroke-width%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23a6%29%22%20stroke-width%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%224.2%22%20fill%3D%22%23f4ecdb%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-chevron-down { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20d%3D%22M12%2017%2024%2031%2036%2017%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-chevron-up { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20d%3D%22M12%2031%2024%2017%2036%2031%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-chevrons-right { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20d%3D%22M12%2014%2022%2024%2012%2034%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2014%2034%2024%2024%2034%22%20fill%3D%22none%22%20stroke%3D%22%23e04a5f%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-coins { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a14%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23e8d5a8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a88f5c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2233%22%20rx%3D%2213%22%20ry%3D%225%22%20fill%3D%22url%28%23a14%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%2F%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2225%22%20rx%3D%2213%22%20ry%3D%225%22%20fill%3D%22url%28%23a14%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%2F%3E%3Cellipse%20cx%3D%2224%22%20cy%3D%2217%22%20rx%3D%2213%22%20ry%3D%225%22%20fill%3D%22url%28%23a14%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-door-closed { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20x%3D%2213%22%20y%3D%228%22%20width%3D%2222%22%20height%3D%2232%22%20rx%3D%222%22%20fill%3D%22%23f4ecdb%22%2F%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2225%22%20r%3D%222%22%20fill%3D%22%23241f18%22%2F%3E%3Cpath%20d%3D%22M13%2040h26%22%20fill%3D%22none%22%20stroke%3D%22%23e04a5f%22%20stroke-width%3D%223.0%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-door-open { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a12%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M12%2040V9h17l7%205v26z%22%20fill%3D%22url%28%23a12%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%2040h26%22%20stroke%3D%22%238d8371%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2225%22%20r%3D%221.7%22%20fill%3D%22%23241f18%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-flag { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a11%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M14%2042V7%22%20stroke%3D%22%238d8371%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%208h19l-4%207%204%207H14z%22%20fill%3D%22url%28%23a11%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-forward { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a10%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M11%2012%2023%2024%2011%2036z%22%20fill%3D%22url%28%23a10%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.1%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M25%2012%2037%2024%2025%2036z%22%20fill%3D%22url%28%23a10%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.1%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-gear { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a15%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M24%208l3.4%204.6%205.6-1.4%201.6%205.6%205.4%202-2.2%205.4%203.2%204.8-4.8%203.2.6%205.8-5.8.6-3.4%204.8-4.6-3.4-5.4%202.2-2.2-5.4-5.6-1.4%201.4-5.6L9%2024l4.6-3.4-1.4-5.6%205.6-1.4z%22%20fill%3D%22url%28%23a15%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%225.4%22%20fill%3D%22%23241f18%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-hand-fist { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a1%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M37.5%207.5%2020%2026.5l-3.8%208.6%208.4-4.1L42%2011.5z%22%20fill%3D%22url%28%23a1%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.1%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M20%2026.5l3.2%203.3%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M14.5%2037.5c4%201.2%207.6-.6%209.2-3.4%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%2237.8%22%20cy%3D%227.8%22%20r%3D%221.4%22%20fill%3D%22%23fffdf6%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-hand-pointer { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20d%3D%22M20%2036V16a3.2%203.2%200%20016.4%200v14%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M26.4%2026v-4a3.2%203.2%200%20016.4%200v4%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M32.8%2026v-2a3.2%203.2%200%20016.4%200v10c0%206-4.6%2010-11%2010h-4c-5%200-8-3-10-7l-1-3a3%203%200%20015-2l3%203%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%223.0%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-heart { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a3%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f0d9c8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b08a78%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M24%2039S9%2030%209%2020.5C9%2014.7%2013.4%2011%2018.3%2011c3%200%205%201.6%205.7%202.6.7-1%202.7-2.6%205.7-2.6C34.6%2011%2039%2014.7%2039%2020.5%2039%2030%2024%2039%2024%2039z%22%20fill%3D%22url%28%23a3%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M18%2018c2-2%205-2%206%20.6%22%20stroke%3D%22%23fffdf6%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%20opacity%3D%22.8%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-heart-pulse { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20d%3D%22M24%2039C14%2031%208%2026%208%2019A8%208%200%200124%2014%208%208%200%200140%2019c0%207-6%2012-16%2020z%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%2024h6l3-6%204%2012%203-6h8%22%20fill%3D%22none%22%20stroke%3D%22%23e04a5f%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-list { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a4%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M16%2026V13a2.6%202.6%200%201%201%205.2%200v9M21.2%2022V10.6a2.6%202.6%200%201%201%205.2%200V22M26.4%2022V12.6a2.6%202.6%200%201%201%205.2%200V24%22%20fill%3D%22none%22%20stroke%3D%22url%28%23a4%29%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M16%2026v-4.4a2.6%202.6%200%200%200-5.2%200V30c0%206%204.6%2010%2010.6%2010h3.2C32%2040%2036%2035.6%2036%2029.6V22%22%20fill%3D%22none%22%20stroke%3D%22url%28%23a4%29%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-map { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a16%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M8%2012.5%2018.5%209l11%203.5L40%209v26.5L29.5%2039l-11-3.5L8%2039z%22%20fill%3D%22url%28%23a16%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18.5%209v26.5M29.5%2012.5V39%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M13%2028.5c3-6%207%202%2010-2.5s6-2%208.5-5%22%20stroke%3D%22%23b4534f%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%223%202.4%22%20opacity%3D%22.9%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-map-location-dot { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20d%3D%22M8%2012.5%2018.5%209l11%203.5L40%209v26.5L29.5%2039l-11-3.5L8%2039z%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2015a5%205%200%20015%205c0%204-5%208-5%208s-5-4-5-8a5%205%200%20015-5z%22%20fill%3D%22%23e04a5f%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-map-signs { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20d%3D%22M24%206v36%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%223.0%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%2010h20l5%204-5%204H10z%22%20fill%3D%22%23f4ecdb%22%2F%3E%3Cpath%20d%3D%22M38%2026H18l-5%204%205%204h20z%22%20fill%3D%22%23e04a5f%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-star { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a5%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%2215%22%20y%3D%229%22%20width%3D%2218%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22url%28%23a5%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M15%2015h18M15%2021h18M15%2027h18M15%2033h18%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%222.6%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M33%2024c5%202%206%207%202%2010%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-wand { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20d%3D%22M9%2039%2031%2017%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M31%2017%2036%2012%22%20fill%3D%22none%22%20stroke%3D%22%23e04a5f%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%2012%2013%2015M36%2032l3%203M20%207l1.5%203.5L25%2012l-3.5%201.5L20%2017l-1.5-3.5L15%2012l3.5-1.5z%22%20fill%3D%22none%22%20stroke%3D%22%23e04a5f%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+.CustomIcon .fa-wind { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20d%3D%22M7%2017h22a5%205%200%2010-5-5%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M7%2025h27a5%205%200%2011-5%205%22%20fill%3D%22none%22%20stroke%3D%22%23b9ab8e%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M7%2033h13%22%20fill%3D%22none%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important; }
+
+/* item sprites: no class to key on, so paint by the slot the code puts them in */
+.CustomIcon:nth-child(2) .UiItemIcon {
+  background: no-repeat center / 92% url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a16%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M8%2012.5%2018.5%209l11%203.5L40%209v26.5L29.5%2039l-11-3.5L8%2039z%22%20fill%3D%22url%28%23a16%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18.5%209v26.5M29.5%2012.5V39%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M13%2028.5c3-6%207%202%2010-2.5s6-2%208.5-5%22%20stroke%3D%22%23b4534f%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%223%202.4%22%20opacity%3D%22.9%22%2F%3E%3C%2Fsvg%3E") !important;
+}
+.CustomIcon:nth-child(2) .ItemTwoD,
+.CustomIcon:nth-child(2) .ItemTwoD img,
+.CustomIcon:nth-child(2) .ItemTwoD canvas { opacity: 0 !important; }
+.CustomIcon:nth-child(3) .UiItemIcon {
+  background: no-repeat center / 92% url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a17%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M9%2010.5c5-2%2010.5-1.6%2015%201.4%204.5-3%2010-3.4%2015-1.4v26c-5-2-10.5-1.6-15%201.4-4.5-3-10-3.4-15-1.4z%22%20fill%3D%22url%28%23a17%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M24%2011.9v26%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M13.5%2018c2.6-.7%205.2-.6%207.5.4M13.5%2023.5c2.6-.7%205.2-.6%207.5.4M13.5%2029c2.6-.7%205.2-.6%207.5.4%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%20fill%3D%22none%22%20opacity%3D%22.55%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important;
+}
+.CustomIcon:nth-child(3) .ItemTwoD,
+.CustomIcon:nth-child(3) .ItemTwoD img,
+.CustomIcon:nth-child(3) .ItemTwoD canvas { opacity: 0 !important; }
+.CustomIcon:nth-child(7) .UiItemIcon {
+  background: no-repeat center / 92% url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a16%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M8%2012.5%2018.5%209l11%203.5L40%209v26.5L29.5%2039l-11-3.5L8%2039z%22%20fill%3D%22url%28%23a16%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.3%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18.5%209v26.5M29.5%2012.5V39%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M13%2028.5c3-6%207%202%2010-2.5s6-2%208.5-5%22%20stroke%3D%22%23b4534f%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%223%202.4%22%20opacity%3D%22.9%22%2F%3E%3C%2Fsvg%3E") !important;
+}
+.CustomIcon:nth-child(7) .ItemTwoD,
+.CustomIcon:nth-child(7) .ItemTwoD img,
+.CustomIcon:nth-child(7) .ItemTwoD canvas { opacity: 0 !important; }
+.CustomIcon:nth-child(8) .UiItemIcon {
+  background: no-repeat center / 92% url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a5%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%2215%22%20y%3D%229%22%20width%3D%2218%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22url%28%23a5%29%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M15%2015h18M15%2021h18M15%2027h18M15%2033h18%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%222.6%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M33%2024c5%202%206%207%202%2010%22%20stroke%3D%22%23f4ecdb%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important;
+}
+.CustomIcon:nth-child(8) .ItemTwoD,
+.CustomIcon:nth-child(8) .ItemTwoD img,
+.CustomIcon:nth-child(8) .ItemTwoD canvas { opacity: 0 !important; }
+.CustomIcon:nth-child(9) .UiItemIcon {
+  background: no-repeat center / 92% url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22a6%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fffdf6%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23f4ecdb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238d8371%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22url%28%23a6%29%22%20stroke-width%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2210.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23a6%29%22%20stroke-width%3D%222.6%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%224.2%22%20fill%3D%22%23f4ecdb%22%20stroke%3D%22%23241f18%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E") !important;
+}
+.CustomIcon:nth-child(9) .ItemTwoD,
+.CustomIcon:nth-child(9) .ItemTwoD img,
+.CustomIcon:nth-child(9) .ItemTwoD canvas { opacity: 0 !important; }
+
+.CustomIcon .ItemTwoD img,
+.CustomIcon .ItemTwoD canvas {
+  width: 100% !important; height: 100% !important; object-fit: contain !important;
+}
+
+/* ============================ END · pack v15 ================================ */

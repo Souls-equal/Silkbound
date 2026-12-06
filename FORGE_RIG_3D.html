@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Hollowreach · forge rig, 3D</title>
+<style>
+  html,body{margin:0;height:100%;background:#05070a;color:#e8e2d2;overflow:hidden;
+            font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+  #stage{position:fixed;inset:0;overflow:hidden;perspective:2000px;perspective-origin:57% 47%;
+         background:radial-gradient(120% 90% at 60% 10%,#111a24 0%,#080b10 60%,#04060a 100%)}
+  #world{position:absolute;left:57%;top:50%;width:0;height:0;transform-style:preserve-3d;
+         transition:transform .55s cubic-bezier(.22,.7,.24,1)}
+  .n{position:absolute;left:0;top:0;transform-style:preserve-3d}
+  .f{position:absolute;left:0;top:0;box-sizing:border-box;
+     transform-origin:50% 50%}
+
+  /* ---------- the board ---------- */
+  #page{background:#0a0e13;overflow:hidden;transition:filter .16s;filter:brightness(1.14);
+        box-shadow:0 0 120px rgba(90,140,190,.10)}
+  #page.flash{filter:brightness(1.5) saturate(1.12)}
+  #pinner{position:absolute;left:0;top:0;width:1440px;height:880px;transform-origin:0 0}
+  #pinner .p{position:absolute;box-sizing:border-box}
+  #pinner .t{position:absolute;white-space:nowrap;letter-spacing:.02em;line-height:1}
+
+  /* ---------- tiles ---------- */
+  .tile{display:flex;align-items:center;justify-content:center;text-align:center;
+        color:#e6ba65;font-size:40px;font-weight:800;letter-spacing:.04em;
+        border:2px solid #5b6d85;background:#26374a;cursor:pointer;
+        box-shadow:inset 0 0 22px rgba(130,180,240,.16);
+        transition:background .14s,color .14s,border-color .14s,box-shadow .14s}
+  .tile.hot{border-color:#e6ba65;background:#324459;color:#ffd489}
+  .tile.on{border-color:#ffd489;background:#e6ba65;color:#141a22;
+           box-shadow:0 0 30px rgba(230,186,101,.55),inset 0 0 22px rgba(255,255,255,.25)}
+
+  /* ---------- signs ---------- */
+  .tilef{display:flex;flex-direction:column;align-items:center;justify-content:center;
+         background:linear-gradient(180deg,#233345,#182533);color:#dfe8f2;
+         font-size:24px;font-weight:800;color:#9db2c8;
+         box-shadow:inset 0 0 0 2px #45596f;cursor:pointer;
+         transition:background .14s,color .14s,box-shadow .14s}
+  .tilef .w{font-size:9.5px;font-weight:700;letter-spacing:.14em;color:#87a0b8;margin-top:2px}
+  .tilef.hot{box-shadow:inset 0 0 0 2px #e6ba65;color:#ffd489}
+  .tilef.on{background:linear-gradient(180deg,#e6ba65,#c79a45);color:#141a22;
+            box-shadow:inset 0 0 0 2px #ffd489}
+  .tilef.on .w{color:#3a2c10}
+  .sign{display:flex;flex-direction:column;align-items:center;justify-content:center;
+        text-align:center;padding:5px 4px;color:#e8eef6;font-size:14px;font-weight:700;
+        line-height:1.12;letter-spacing:.04em;background:#1d2a38;cursor:pointer;
+        box-shadow:inset 0 0 0 2px #647a94;transition:background .14s,color .14s,box-shadow .14s}
+  .sign .k{font-size:11px;font-weight:700;letter-spacing:.16em;color:#e6ba65;margin-bottom:3px}
+  .sign.hot{background:#2a3c50;box-shadow:inset 0 0 0 2px #e6ba65}
+  .sign.on{background:#e6ba65;color:#141a22;box-shadow:inset 0 0 0 2px #ffd489}
+  .sign.on .k{color:#3a2c10}
+
+  /* ---------- ui ---------- */
+  .panel{position:fixed;top:14px;left:14px;width:318px;background:rgba(8,12,17,.92);
+         border:1px solid #222c38;border-radius:9px;padding:13px 14px}
+  .panel h1{margin:0 0 1px;font-size:12px;letter-spacing:.18em;color:#e6ba65}
+  .panel .sub{color:#6f7a88;font-size:10px;letter-spacing:.05em;margin-bottom:11px}
+  .lbl{display:block;color:#5f6a78;font-size:9px;letter-spacing:.16em;margin:0 0 5px}
+  .row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+  button{background:#131a23;color:#c6cfda;border:1px solid #26303c;border-radius:5px;
+         padding:5px 8px;font:inherit;font-size:10px;letter-spacing:.06em;cursor:pointer}
+  button:hover{border-color:#3d4b5b;color:#fff}
+  button.on{background:#e6ba65;border-color:#e6ba65;color:#141a22;font-weight:700}
+  ol.stn{list-style:none;margin:0;padding:0}
+  ol.stn li{display:flex;gap:7px;align-items:baseline;padding:3px 5px;border-radius:4px;
+            cursor:pointer;border:1px solid transparent}
+  ol.stn li:hover{background:#0f1720;border-color:#202b37}
+  ol.stn li.on{background:#151d26;border-color:#3a4757}
+  ol.stn b{color:#e6ba65;font-size:10px;width:15px;font-weight:700}
+  ol.stn span{color:#c3ccd7;font-size:11px;letter-spacing:.05em}
+  ol.stn i{color:#5f6a78;font-size:9.5px;font-style:normal;margin-left:auto}
+
+  #code{position:fixed;left:14px;bottom:14px;width:318px;background:rgba(8,12,17,.92);
+        border:1px solid #222c38;border-radius:9px;padding:11px 13px}
+  #code .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  #code .nm{color:#e6ba65;font-size:11px;letter-spacing:.14em;font-weight:700}
+  #code .fl{color:#5f6a78;font-size:9.5px}
+  #code .src{display:block;background:#0c1218;border:1px solid #1c2631;border-radius:5px;
+             padding:7px 8px;color:#9fd8c8;font-size:11.5px;word-break:break-all}
+  #code .meta{margin-top:7px;font-size:10px;line-height:1.6;color:#7d8896}
+  #code .meta b{color:#c3ccd7;font-weight:600}
+  #code .meta em{color:#e6ba65;font-style:normal}
+
+  #legend{position:fixed;right:14px;top:14px;width:246px;background:rgba(8,12,17,.92);
+          border:1px solid #222c38;border-radius:9px;padding:12px 13px;font-size:10.5px;
+          line-height:1.7;color:#7d8896}
+  #legend h2{margin:0 0 7px;font-size:10px;letter-spacing:.16em;color:#c3ccd7;font-weight:700}
+  #legend b{color:#e6ba65;font-weight:600}
+  #hint{position:fixed;right:14px;bottom:14px;color:#4f5967;font-size:10px;text-align:right;
+        letter-spacing:.05em}
+</style>
+
+<div id="stage"><div id="world"></div></div>
+
+<div class="panel">
+  <h1>HOLLOWREACH · FORGE RIG</h1>
+  <div class="sub">9 code blocks · the layout at true block scale</div>
+  <span class="lbl">VIEW</span>
+  <div class="row" id="views">
+    <button data-v="plan" class="on">plan</button>
+    <button data-v="front">front</button>
+    <button data-v="side">side</button>
+    <button data-v="top">top</button>
+    <button data-v="eye">eye level</button>
+  </div>
+  <span class="lbl">BOARD SCREEN</span>
+  <div class="row" id="screens">
+    <button data-s="w" class="on">weave</button>
+    <button data-s="a">attributes</button>
+  </div>
+  <span class="lbl">STATIONS — click one to press it</span>
+  <ol class="stn" id="stn"></ol>
+</div>
+
+<div id="code">
+  <div class="hd"><span class="nm" id="cname">01 · BUILD</span><span class="fl" id="cfile">01_build.js</span></div>
+  <code class="src" id="csrc">HRF(myId,"build")</code>
+  <div class="meta" id="cmeta"></div>
+</div>
+
+<div id="legend">
+  <h2>WHAT YOU ARE LOOKING AT</h2>
+  the <b>page</b> is the mesh board — 9 × 5.5 blocks, raised by <b>sit()</b> 4.5 blocks in
+  front of the mark.<br>
+  the <b>nine tiles</b> are the station blocks: flush in the ground at the page's foot,
+  one block apart along <b>ER</b>.<br>
+  the <b>signs</b> stand one block in front of each tile — a code block has no face.<br>
+  <b>.rig</b> prints these coordinates for wherever you stand.
+</div>
+
+<div id="hint">drag to orbit · wheel to zoom · click a tile</div>
+
+<script>
+/* ============================================================ the board face
+   dumped from tools/menu/build_menu.py — the same plates and labels the kernel
+   builds, in the mock's own design pixels (1440 x 880). */
+const FACE = {"":[[8,12,18,0,0,1440,826,0],[15,30,28,1262,18,176,26,0],[131,209,193,1272,25,7,7,0],[41,54,64,-2,84,249,474,0],[18,25,33,0,86,245,470,0],[13,19,26,0,86,245,36,0],[10,15,20,8,132,229,62,3],[10,15,20,8,202,229,62,4],[10,15,20,8,272,229,62,5],[198,208,218,22,142,20,16,0],[198,208,218,16,136,7,9,0],[198,208,218,41,136,7,9,0],[198,208,218,22,216,9,20,0],[198,208,218,36,216,9,20,0],[198,208,218,18,240,27,6,0],[198,208,218,30,290,5,24,0],[198,208,218,41,292,5,8,0],[41,54,64,256,84,881,744,0],[18,25,33,258,86,877,740,0],[10,15,20,258,86,877,38,0],[222,180,88,264,92,186,26,1],[10,15,20,456,92,186,26,2],[21,29,38,270,136,853,74,0],[198,208,218,278,145,56,56,0],[15,30,28,1000,152,114,22,0],[41,54,64,1146,84,296,272,0],[18,25,33,1148,86,292,268,0],[13,19,26,1148,86,292,36,0],[10,15,20,1156,132,276,68,0],[230,186,101,1164,140,30,30,0],[10,15,20,1352,154,64,24,8],[10,15,20,1156,208,276,68,0],[149,115,61,1164,216,30,30,0],[10,15,20,1352,230,64,24,9],[41,54,64,1146,364,296,464,0],[18,25,33,1148,366,292,460,0],[13,19,26,1148,366,292,36,0],[10,15,20,1156,412,276,56,0],[230,186,101,1164,423,32,32,0],[10,15,20,1156,476,276,56,0],[185,156,232,1164,487,32,32,0],[41,54,64,1160,544,268,2,0]],"w":[[8,12,18,0,0,1440,826,0],[15,30,28,1262,18,176,26,0],[131,209,193,1272,25,7,7,0],[41,54,64,-2,84,249,474,0],[18,25,33,0,86,245,470,0],[13,19,26,0,86,245,36,0],[10,15,20,8,132,229,62,3],[10,15,20,8,202,229,62,4],[10,15,20,8,272,229,62,5],[198,208,218,22,142,20,16,0],[198,208,218,16,136,7,9,0],[198,208,218,41,136,7,9,0],[198,208,218,22,216,9,20,0],[198,208,218,36,216,9,20,0],[198,208,218,18,240,27,6,0],[198,208,218,30,290,5,24,0],[198,208,218,41,292,5,8,0],[41,54,64,256,84,881,744,0],[18,25,33,258,86,877,740,0],[10,15,20,258,86,877,38,0],[222,180,88,264,92,186,26,1],[10,15,20,456,92,186,26,2],[21,29,38,270,136,853,74,0],[198,208,218,278,145,56,56,0],[15,30,28,1000,152,114,22,0],[10,15,20,300,252,20,20,30],[10,15,20,508,252,20,20,31],[10,15,20,716,252,20,20,32],[10,15,20,924,252,20,20,33],[21,29,38,270,330,372,250,0],[21,29,38,754,330,369,250,0],[149,115,61,650,442,34,18,0],[198,208,218,432,396,56,56,0],[198,208,218,914,396,56,56,0],[10,15,20,270,596,277,58,0],[10,15,20,558,596,277,58,0],[10,15,20,846,596,277,58,0],[40,34,24,270,664,853,44,0],[230,186,101,270,718,176,32,6],[10,15,20,456,718,176,32,7],[41,54,64,1146,84,296,272,0],[18,25,33,1148,86,292,268,0],[13,19,26,1148,86,292,36,0],[10,15,20,1156,132,276,68,0],[230,186,101,1164,140,30,30,0],[10,15,20,1352,154,64,24,8],[10,15,20,1156,208,276,68,0],[149,115,61,1164,216,30,30,0],[10,15,20,1352,230,64,24,9],[41,54,64,1146,364,296,464,0],[18,25,33,1148,366,292,460,0],[13,19,26,1148,366,292,36,0],[10,15,20,1156,412,276,56,0],[230,186,101,1164,423,32,32,0],[10,15,20,1156,476,276,56,0],[185,156,232,1164,487,32,32,0],[41,54,64,1160,544,268,2,0]],"a":[[8,12,18,0,0,1440,826,0],[15,30,28,1262,18,176,26,0],[131,209,193,1272,25,7,7,0],[41,54,64,-2,84,249,474,0],[18,25,33,0,86,245,470,0],[13,19,26,0,86,245,36,0],[10,15,20,8,132,229,62,3],[10,15,20,8,202,229,62,4],[10,15,20,8,272,229,62,5],[198,208,218,22,142,20,16,0],[198,208,218,16,136,7,9,0],[198,208,218,41,136,7,9,0],[198,208,218,22,216,9,20,0],[198,208,218,36,216,9,20,0],[198,208,218,18,240,27,6,0],[198,208,218,30,290,5,24,0],[198,208,218,41,292,5,8,0],[41,54,64,256,84,881,744,0],[18,25,33,258,86,877,740,0],[10,15,20,258,86,877,38,0],[222,180,88,264,92,186,26,1],[10,15,20,456,92,186,26,2],[21,29,38,270,136,853,74,0],[198,208,218,278,145,56,56,0],[15,30,28,1000,152,114,22,0],[18,25,33,270,252,420,538,0],[18,25,33,700,252,423,538,0],[15,30,28,566,262,112,20,0],[41,54,64,284,310,392,2,0],[10,15,20,284,342,392,58,0],[10,15,20,284,408,392,58,0],[10,15,20,284,474,392,58,0],[10,15,20,712,292,399,29,10],[10,15,20,712,325,399,29,11],[10,15,20,712,358,399,29,12],[10,15,20,712,391,399,29,13],[10,15,20,712,424,399,29,14],[10,15,20,712,457,399,29,15],[10,15,20,712,534,96,28,16],[10,15,20,813,534,96,28,17],[10,15,20,914,534,96,28,18],[10,15,20,1015,534,96,28,19],[230,186,101,712,626,172,34,20],[41,54,64,1146,84,296,272,0],[18,25,33,1148,86,292,268,0],[13,19,26,1148,86,292,36,0],[10,15,20,1156,132,276,68,0],[230,186,101,1164,140,30,30,0],[10,15,20,1352,154,64,24,8],[10,15,20,1156,208,276,68,0],[149,115,61,1164,216,30,30,0],[10,15,20,1352,230,64,24,9],[41,54,64,1146,364,296,464,0],[18,25,33,1148,366,292,460,0],[13,19,26,1148,366,292,36,0],[10,15,20,1156,412,276,56,0],[230,186,101,1164,423,32,32,0],[10,15,20,1156,476,276,56,0],[185,156,232,1164,487,32,32,0],[41,54,64,1160,544,268,2,0]]};
+const TEXT = {"":[[2,11,9,"#e6ba65","l","Sanctuary services \u00b7 04"],[2,38,20,"#ece7db","l","The Forge"],[2,66,10,"#9ba5a8","l","Every stitch preserves the history of the piece. Nothing is replaced."],[1352,31,9,"#83d1c1","c","THE SMITH IS READY"],[12,104,11,"#ece7db","l","Your gear"],[233,104,9,"#9ba5a8","r","3 ITEMS"],[64,152,10,"#ece7db","l",""],[64,170,8,"#9ba5a8","l",""],[225,170,8,"#e6ba65","r",""],[64,222,10,"#ece7db","l",""],[64,240,8,"#9ba5a8","l",""],[225,240,8,"#e6ba65","r",""],[64,292,10,"#ece7db","l",""],[64,310,8,"#9ba5a8","l",""],[225,310,8,"#e6ba65","r",""],[12,344,8,"#94a0a5","l","Choose a piece to inspect its weave,"],[12,358,8,"#94a0a5","l","attributes, and available catalysts."],[357,105,9,"#1b2026","c","01 \u00b7 WEAVE"],[549,105,9,"#9ba5a8","c","02 \u00b7 ATTRIBUTES"],[346,160,13,"#ece7db","l",""],[346,184,9,"#9ba5a8","l",""],[1057,163,9,"#83d1c1","c",""],[1160,104,10,"#ece7db","l","Stitch catalysts"],[1428,104,8,"#9ba5a8","r","ONE USE EACH"],[1179,155,11,"#1b2026","c","\u2726"],[1204,152,9,"#ece7db","l","First Stitch"],[1204,168,8,"#9ba5a8","l","+1 slot \u00b7 one bonus"],[1204,184,8,"#e6ba65","l","\u00d71"],[1384,166,8,"#e6ba65","c","STAGE"],[1179,231,11,"#1b2026","c","\u2573"],[1204,228,9,"#ece7db","l","Last Stitch"],[1204,244,8,"#9ba5a8","l","+1 step above cap"],[1204,260,8,"#e6ba65","l","\u00d71"],[1384,242,8,"#e6ba65","c","STAGE"],[1160,292,8,"#94a0a5","l","First Stitch: available after natural"],[1160,306,8,"#94a0a5","l","slots are filled. Last Stitch: only"],[1160,320,8,"#94a0a5","l","consumed for an above-cap application."],[1160,384,10,"#ece7db","l","Smith's ledger"],[1428,384,8,"#9ba5a8","r","DRAFT RULES"],[1180,439,11,"#1b2026","c","\u2160"],[1204,432,9,"#ece7db","l","Chapter I \u00b7 Tether Shard"],[1204,448,8,"#9ba5a8","l","Boss material \u00b7 proposed forge cost"],[1424,440,12,"#e6ba65","r",""],[1180,503,11,"#1b2026","c","\u2161"],[1204,496,9,"#ece7db","l","Chapter II \u00b7 Veil Heart"],[1204,512,8,"#9ba5a8","l","Boss material \u00b7 proposed forge cost"],[1424,504,12,"#b99ce8","r",""],[1160,560,8,"#9ba5a8","l","T1 cap  Frayed   \u00b7   T2 cap  Even"],[1160,576,8,"#9ba5a8","l","T3 cap  Fine    \u00b7   launch ceiling  T3"],[1160,606,8,"#94a0a5","l","All quantities here are illustrative draft"],[1160,620,8,"#94a0a5","l","values, not a final economy approval."]],"w":[[2,11,9,"#e6ba65","l","Sanctuary services \u00b7 04"],[2,38,20,"#ece7db","l","The Forge"],[2,66,10,"#9ba5a8","l","Every stitch preserves the history of the piece. Nothing is replaced."],[1352,31,9,"#83d1c1","c","THE SMITH IS READY"],[12,104,11,"#ece7db","l","Your gear"],[233,104,9,"#9ba5a8","r","3 ITEMS"],[64,152,10,"#ece7db","l",""],[64,170,8,"#9ba5a8","l",""],[225,170,8,"#e6ba65","r",""],[64,222,10,"#ece7db","l",""],[64,240,8,"#9ba5a8","l",""],[225,240,8,"#e6ba65","r",""],[64,292,10,"#ece7db","l",""],[64,310,8,"#9ba5a8","l",""],[225,310,8,"#e6ba65","r",""],[12,344,8,"#94a0a5","l","Choose a piece to inspect its weave,"],[12,358,8,"#94a0a5","l","attributes, and available catalysts."],[357,105,9,"#1b2026","c","01 \u00b7 WEAVE"],[549,105,9,"#9ba5a8","c","02 \u00b7 ATTRIBUTES"],[346,160,13,"#ece7db","l",""],[346,184,9,"#9ba5a8","l",""],[1057,163,9,"#83d1c1","c",""],[310,286,8,"#9ba5a8","c","T0"],[518,286,8,"#9ba5a8","c","T1"],[726,286,8,"#9ba5a8","c","T2"],[934,286,8,"#9ba5a8","c","T3"],[667,451,9,"#e6ba65","c","\u2192"],[456,376,8,"#9ba5a8","c","CURRENT WEAVE"],[938,376,8,"#9ba5a8","c","NEXT STITCH"],[456,474,10,"#ece7db","c",""],[938,474,10,"#e6ba65","c",""],[456,496,10,"#ece7db","c",""],[938,496,10,"#9ba5a8","c",""],[456,520,8,"#9ba5a8","c",""],[938,520,8,"#9ba5a8","c",""],[280,613,8,"#9ba5a8","l","Tether Shards"],[280,634,11,"#ece7db","l",""],[537,632,8,"#94a0a5","r",""],[568,613,8,"#9ba5a8","l","Veil Hearts"],[568,634,11,"#ece7db","l",""],[825,632,8,"#94a0a5","r",""],[856,613,8,"#9ba5a8","l","Recipe status"],[856,634,11,"#ece7db","l",""],[1113,632,8,"#94a0a5","r",""],[284,678,8,"#d5c18e","l","PROPOSED  Shard recipes are draft values; T0 \u2192 T1 is not set."],[284,694,8,"#94a0a5","l",""],[358,734,9,"#1b2026","c",""],[544,734,9,"#9ba5a8","c","Recipe notes"],[700,768,8,"#94a0a5","c","Guaranteed weave \u00b7 no failure roll \u00b7 current two-chapter cap: T3"],[1160,104,10,"#ece7db","l","Stitch catalysts"],[1428,104,8,"#9ba5a8","r","ONE USE EACH"],[1179,155,11,"#1b2026","c","\u2726"],[1204,152,9,"#ece7db","l","First Stitch"],[1204,168,8,"#9ba5a8","l","+1 slot \u00b7 one bonus"],[1204,184,8,"#e6ba65","l","\u00d71"],[1384,166,8,"#e6ba65","c","STAGE"],[1179,231,11,"#1b2026","c","\u2573"],[1204,228,9,"#ece7db","l","Last Stitch"],[1204,244,8,"#9ba5a8","l","+1 step above cap"],[1204,260,8,"#e6ba65","l","\u00d71"],[1384,242,8,"#e6ba65","c","STAGE"],[1160,292,8,"#94a0a5","l","First Stitch: available after natural"],[1160,306,8,"#94a0a5","l","slots are filled. Last Stitch: only"],[1160,320,8,"#94a0a5","l","consumed for an above-cap application."],[1160,384,10,"#ece7db","l","Smith's ledger"],[1428,384,8,"#9ba5a8","r","DRAFT RULES"],[1180,439,11,"#1b2026","c","\u2160"],[1204,432,9,"#ece7db","l","Chapter I \u00b7 Tether Shard"],[1204,448,8,"#9ba5a8","l","Boss material \u00b7 proposed forge cost"],[1424,440,12,"#e6ba65","r",""],[1180,503,11,"#1b2026","c","\u2161"],[1204,496,9,"#ece7db","l","Chapter II \u00b7 Veil Heart"],[1204,512,8,"#9ba5a8","l","Boss material \u00b7 proposed forge cost"],[1424,504,12,"#b99ce8","r",""],[1160,560,8,"#9ba5a8","l","T1 cap  Frayed   \u00b7   T2 cap  Even"],[1160,576,8,"#9ba5a8","l","T3 cap  Fine    \u00b7   launch ceiling  T3"],[1160,606,8,"#94a0a5","l","All quantities here are illustrative draft"],[1160,620,8,"#94a0a5","l","values, not a final economy approval."]],"a":[[2,11,9,"#e6ba65","l","Sanctuary services \u00b7 04"],[2,38,20,"#ece7db","l","The Forge"],[2,66,10,"#9ba5a8","l","Every stitch preserves the history of the piece. Nothing is replaced."],[1352,31,9,"#83d1c1","c","THE SMITH IS READY"],[12,104,11,"#ece7db","l","Your gear"],[233,104,9,"#9ba5a8","r","3 ITEMS"],[64,152,10,"#ece7db","l",""],[64,170,8,"#9ba5a8","l",""],[225,170,8,"#e6ba65","r",""],[64,222,10,"#ece7db","l",""],[64,240,8,"#9ba5a8","l",""],[225,240,8,"#e6ba65","r",""],[64,292,10,"#ece7db","l",""],[64,310,8,"#9ba5a8","l",""],[225,310,8,"#e6ba65","r",""],[12,344,8,"#94a0a5","l","Choose a piece to inspect its weave,"],[12,358,8,"#94a0a5","l","attributes, and available catalysts."],[357,105,9,"#1b2026","c","01 \u00b7 WEAVE"],[549,105,9,"#9ba5a8","c","02 \u00b7 ATTRIBUTES"],[346,160,13,"#ece7db","l",""],[346,184,9,"#9ba5a8","l",""],[1057,163,9,"#83d1c1","c",""],[284,272,11,"#ece7db","l",""],[622,272,8,"#83d1c1","c",""],[284,296,8,"#9ba5a8","l",""],[284,326,9,"#9ba5a8","l",""],[300,360,9,"#ece7db","l",""],[300,378,8,"#9ba5a8","l",""],[664,368,8,"#e6ba65","r",""],[300,426,9,"#ece7db","l",""],[300,444,8,"#9ba5a8","l",""],[664,434,8,"#e6ba65","r",""],[300,492,9,"#ece7db","l",""],[300,510,8,"#9ba5a8","l",""],[664,500,8,"#e6ba65","r",""],[284,566,8,"#94a0a5","l","A piece keeps every bound trait when woven."],[284,582,8,"#94a0a5","l","First Stitch opens only one bonus slot, ever."],[714,272,11,"#ece7db","l","Choose an attribute"],[724,303,9,"#ece7db","l","Lined"],[724,336,9,"#ece7db","l","Vented"],[724,369,9,"#ece7db","l","Lightened"],[724,402,9,"#ece7db","l","Reinforced"],[724,435,9,"#ece7db","l","Grained"],[724,468,9,"#ece7db","l","Biased"],[714,516,9,"#ece7db","l","Quality \u00b7 normal cap"],[1099,516,9,"#e6ba65","r",""],[760,548,8,"#9ba5a8","c","FRAYED"],[861,548,8,"#9ba5a8","c","EVEN"],[962,548,8,"#9ba5a8","c","FINE"],[1063,548,8,"#9ba5a8","c","FLAWLESS"],[714,578,8,"#94a0a5","l",""],[714,594,8,"#94a0a5","l",""],[798,643,9,"#1b2026","c",""],[1160,104,10,"#ece7db","l","Stitch catalysts"],[1428,104,8,"#9ba5a8","r","ONE USE EACH"],[1179,155,11,"#1b2026","c","\u2726"],[1204,152,9,"#ece7db","l","First Stitch"],[1204,168,8,"#9ba5a8","l","+1 slot \u00b7 one bonus"],[1204,184,8,"#e6ba65","l","\u00d71"],[1384,166,8,"#e6ba65","c","STAGE"],[1179,231,11,"#1b2026","c","\u2573"],[1204,228,9,"#ece7db","l","Last Stitch"],[1204,244,8,"#9ba5a8","l","+1 step above cap"],[1204,260,8,"#e6ba65","l","\u00d71"],[1384,242,8,"#e6ba65","c","STAGE"],[1160,292,8,"#94a0a5","l","First Stitch: available after natural"],[1160,306,8,"#94a0a5","l","slots are filled. Last Stitch: only"],[1160,320,8,"#94a0a5","l","consumed for an above-cap application."],[1160,384,10,"#ece7db","l","Smith's ledger"],[1428,384,8,"#9ba5a8","r","DRAFT RULES"],[1180,439,11,"#1b2026","c","\u2160"],[1204,432,9,"#ece7db","l","Chapter I \u00b7 Tether Shard"],[1204,448,8,"#9ba5a8","l","Boss material \u00b7 proposed forge cost"],[1424,440,12,"#e6ba65","r",""],[1180,503,11,"#1b2026","c","\u2161"],[1204,496,9,"#ece7db","l","Chapter II \u00b7 Veil Heart"],[1204,512,8,"#9ba5a8","l","Boss material \u00b7 proposed forge cost"],[1424,504,12,"#b99ce8","r",""],[1160,560,8,"#9ba5a8","l","T1 cap  Frayed   \u00b7   T2 cap  Even"],[1160,576,8,"#9ba5a8","l","T3 cap  Fine    \u00b7   launch ceiling  T3"],[1160,606,8,"#94a0a5","l","All quantities here are illustrative draft"],[1160,620,8,"#94a0a5","l","values, not a final economy approval."]]};
+
+const B = 200;                    // css px per block
+const F = (9 * B) / 1440;         // design px -> css px
+
+/* ============================================================ stations */
+const STN = [
+  {n:"01", name:"BUILD",  word:"build", file:"01_build.js",     sign:["Press to","BUILD THE FORGE"],
+   code:'HRF(myId,"build")',  does:'sit(pi) — raises the page in front of you; a second player gets <em>The forge is occupied.</em>'},
+  {n:"02", name:"WEAVE",  word:"w",     file:"02_tab_weave.js",  sign:["Press to","WEAVE SCREEN"],
+   code:'HRF(myId,"w")',      does:'key 1 — the weave screen'},
+  {n:"03", name:"ATTRS",  word:"a",     file:"03_tab_attrs.js",  sign:["Press to","ATTRIBUTES SCREEN"],
+   code:'HRF(myId,"a")',      does:'key 2 — the attributes screen'},
+  {n:"04", name:"FIRST",  word:"first", file:"04_first.js",      sign:["Press to","STAGE FIRST STITCH"],
+   code:'HRF(myId,"first")',  does:'key 8 — stage the First Stitch'},
+  {n:"05", name:"LAST",   word:"last",  file:"05_last.js",       sign:["Press to","STAGE LAST STITCH"],
+   code:'HRF(myId,"last")',   does:'key 9 — stage the Last Stitch'},
+  {n:"06", name:"WEAVE",  word:"weave", file:"06_weave.js",      sign:["Press to","WEAVE"],
+   code:'HRF(myId,"weave")',  does:'key 6 — weave the selected piece'},
+  {n:"07", name:"APPLY",  word:"apply", file:"07_apply.js",      sign:["Press to","APPLY"],
+   code:'HRF(myId,"apply")',  does:'key 20 — commit the staged work'},
+  {n:"08", name:"STAND",  word:"stand", file:"08_stand.js",      sign:["Press to","LEAVE THE FORGE"],
+   code:'HRF(myId,"stand")',  does:'rise(pi) — clears the page, hands movement back'},
+  {n:"09", name:"DIAG",   word:"diag",  file:"09_diag.js",       sign:["Press to","READ THE BOARD"],
+   code:'HRF(myId,"diag")',   does:'the readout — plates · tags · aim · keys · base · sd · grip'}
+];
+
+/* ============================================================ helpers */
+const world = document.getElementById("world");
+const px = (v) => v * B;
+
+function node(parent, tx, ty, tz){
+  const d = document.createElement("div");
+  d.className = "n";
+  d.style.transform = "translate3d(" + tx + "px," + ty + "px," + tz + "px)";
+  parent.appendChild(d);
+  return d;
+}
+function face(parent, w, h, t, col){
+  const d = document.createElement("div");
+  d.className = "f";
+  d.style.width = w + "px"; d.style.height = h + "px";
+  d.style.transform = "translate(-50%,-50%) " + t;
+  d.style.background = col;
+  parent.appendChild(d);
+  return d;
+}
+/* a box in blocks: centre (x, y up, z), size (sx, sy, sz) — y is flipped for css */
+function box(cx, cy, cz, sx, sy, sz, side, top){
+  const g = node(world, px(cx), px(-cy), px(cz));
+  const w = px(sx), h = px(sy), d = px(sz);
+  face(g, w, h, "translateZ(" + d / 2 + "px)", side);
+  face(g, w, h, "translateZ(" + (-d / 2) + "px) rotateY(180deg)", side);
+  face(g, d, h, "rotateY(90deg) translateZ(" + w / 2 + "px)", side);
+  face(g, d, h, "rotateY(-90deg) translateZ(" + w / 2 + "px)", side);
+  face(g, w, d, "rotateX(-90deg) translateZ(" + h / 2 + "px)", side);
+  face(g, w, d, "rotateX(90deg) translateZ(" + h / 2 + "px)", top || side);
+  return g;
+}
+
+/* ============================================================ the ground
+   one plane per block: a single 12-block sheet paints over the rig, because css3d
+   sorts whole elements and the sheet reaches nearer the eye than the signs do. */
+(function floor(){
+  const g = node(world, 0, px(0.02), px(0.5));
+  const R = 6;
+  for (let i = -R; i < R; i++){
+    for (let j = -R; j < R; j++){
+      const d = document.createElement("div");
+      d.className = "f";
+      d.style.width = B + "px"; d.style.height = B + "px";
+      d.style.left = px(i) + "px"; d.style.top = px(j) + "px";
+      d.style.transform = "rotateX(90deg)";
+      const r = Math.hypot(i + .5, j - 1.5) / (R * 1.6);
+      const lit = Math.max(0, 1 - r) * 8 + ((i + j) & 1 ? 4 : 0);
+      d.style.background = "rgb(" + Math.round(14 + lit) + "," + Math.round(21 + lit) +
+                           "," + Math.round(29 + lit * 1.4) + ")";
+      d.style.boxShadow = "inset 0 0 0 1px rgba(120,155,190,.13)";
+      g.appendChild(d);
+    }
+  }
+})();
+
+/* ============================================================ the page */
+const page = (function board(){
+  const g = node(world, 0, px(-2.75), 0);
+  const w = px(9), h = px(5.5), d = px(0.24);
+  face(g, w, h, "translateZ(" + (-d / 2) + "px) rotateY(180deg)", "#0a0e13");
+  face(g, d, h, "rotateY(90deg) translateZ(" + w / 2 + "px)", "#16202b");
+  face(g, d, h, "rotateY(-90deg) translateZ(" + w / 2 + "px)", "#16202b");
+  face(g, w, d, "rotateX(-90deg) translateZ(" + h / 2 + "px)", "#203040");
+  face(g, w, d, "rotateX(90deg) translateZ(" + h / 2 + "px)", "#0d141c");
+  const sc = document.createElement("div");
+  sc.className = "f"; sc.id = "page";
+  sc.style.width = w + "px"; sc.style.height = h + "px";
+  sc.style.transform = "translate(-50%,-50%) translateZ(" + (d / 2) + "px)";
+  sc.style.boxShadow = "inset 0 0 0 3px #2c3d4e, 0 0 90px rgba(90,140,190,.14)";
+  const inner = document.createElement("div");
+  inner.id = "pinner";
+  inner.style.transform = "scale(" + F + ")";
+  sc.appendChild(inner);
+  g.appendChild(sc);
+  return {inner:inner, el:sc};
+})();
+
+function paint(screen){
+  const p = page.inner;
+  p.innerHTML = "";
+  for (const r of (FACE[screen] || [])){
+    const d = document.createElement("div");
+    d.className = "p";
+    d.style.left = r[3] + "px"; d.style.top = r[4] + "px";
+    d.style.width = r[5] + "px"; d.style.height = r[6] + "px";
+    d.style.background = "rgb(" + r[0] + "," + r[1] + "," + r[2] + ")";
+    p.appendChild(d);
+  }
+  for (const r of (TEXT[screen] || [])){
+    const d = document.createElement("div");
+    d.className = "t";
+    d.style.left = r[0] + "px";
+    d.style.top = (r[1] - r[2] * 1.04) + "px";
+    d.style.fontSize = (r[2] * 1.3) + "px";
+    d.style.color = r[3];
+    d.style.fontWeight = r[2] >= 16 ? "800" : "600";
+    d.style.fontFamily = "system-ui,'Segoe UI',Roboto,Arial,sans-serif";
+    if (r[4] === "c") { d.style.transform = "translateX(-50%)"; d.style.textAlign = "center"; }
+    if (r[4] === "r") { d.style.transform = "translateX(-100%)"; }
+    d.textContent = r[5];
+    p.appendChild(d);
+  }
+}
+
+/* ============================================================ the 9 tiles + signs */
+const tiles = [];
+STN.forEach((s, i) => {
+  const u = -4 + i;                                  // exactly the u .rig prints
+  const g = box(u, 0.5, 0.62, 0.94, 1, 0.94, "#1e2b3a", "#2d4055");
+
+  const t = document.createElement("div");
+  t.className = "tile";
+  t.style.width = (px(0.94) - 4) + "px";
+  t.style.height = (px(0.94) - 4) + "px";
+  t.style.transform = "translate(-50%,-50%) rotateX(90deg) translateZ(" + px(0.5) + "px)";
+  t.textContent = s.n;
+  g.appendChild(t);
+
+  const f = document.createElement("div");
+  f.className = "tilef";
+  f.style.width = (px(0.94) - 4) + "px";
+  f.style.height = (px(0.94) - 4) + "px";
+  f.style.transform = "translate(-50%,-50%) translateZ(" + px(0.47) + "px)";
+  f.textContent = s.n;
+  g.appendChild(f);
+
+  const sg = box(u, 0.40, 2.05, 0.92, 0.80, 0.12, "#243343", "#31465c");
+  const sf = document.createElement("div");
+  sf.className = "sign";
+  sf.style.width = px(0.92) + "px";
+  sf.style.height = px(0.80) + "px";
+  sf.style.transform = "translate(-50%,-50%) translateZ(" + (px(0.12) / 2 + 0.5) + "px)";
+  sf.innerHTML = "<span class='k'>" + s.n + "</span><span>" + s.sign[1] + "</span>";
+  sg.appendChild(sf);
+
+  tiles.push({g:g, el:t, side:f, sign:sf, s:s, u:u});
+  for (const el of [t, sf]){
+    el.addEventListener("click", (e) => { e.stopPropagation(); press(i); });
+    el.addEventListener("mouseenter", () => hot(i, true));
+    el.addEventListener("mouseleave", () => hot(i, false));
+  }
+});
+
+function hot(i, on){
+  if (SEL === i) return;
+  tiles[i].el.classList.toggle("hot", on);
+  tiles[i].side.classList.toggle("hot", on);
+  tiles[i].sign.classList.toggle("hot", on);
+}
+
+/* ============================================================ the mark */
+(function mark(){
+  const g = node(world, 0, px(-0.03), px(4.5));
+  const ring = document.createElement("div");
+  ring.className = "f";
+  ring.style.width = px(1.6) + "px"; ring.style.height = px(1.6) + "px";
+  ring.style.transform = "translate(-50%,-50%) rotateX(90deg)";
+  ring.style.borderRadius = "50%";
+  ring.style.border = "3px solid rgba(230,186,101,.9)";
+  ring.style.background = "radial-gradient(circle,rgba(230,186,101,.34) 0%,rgba(230,186,101,.06) 58%,transparent 70%)";
+  g.appendChild(ring);
+
+  const lbl = document.createElement("div");
+  lbl.className = "f";
+  lbl.style.width = px(5) + "px"; lbl.style.height = px(0.6) + "px";
+  lbl.style.transform = "translate(-50%,-50%) rotateX(90deg) translateY(" + px(-1.2) + "px)";
+  lbl.style.color = "#e6ba65"; lbl.style.fontSize = "15px"; lbl.style.letterSpacing = ".18em";
+  lbl.style.textAlign = "center"; lbl.style.fontWeight = "700";
+  lbl.textContent = "YOU · .forge";
+  g.appendChild(lbl);
+
+  /* the 4.5-block measure, drawn flat between the mark and the page's foot */
+  const dg = node(world, 0, px(-0.03), px(3.15));
+  const dim = document.createElement("div");
+  dim.className = "f";
+  dim.style.width = px(3.2) + "px"; dim.style.height = "2px";
+  dim.style.transform = "translate(-50%,-50%) rotateX(90deg)";
+  dim.style.background = "repeating-linear-gradient(90deg,rgba(230,186,101,.8) 0 9px,transparent 9px 18px)";
+  dg.appendChild(dim);
+
+  const dl = document.createElement("div");
+  dl.className = "f";
+  dl.style.width = px(5) + "px"; dl.style.height = px(0.5) + "px";
+  dl.style.transform = "translate(-50%,-50%) rotateX(90deg)";
+  dl.style.color = "#9c8558"; dl.style.fontSize = "12px"; dl.style.letterSpacing = ".16em";
+  dl.style.textAlign = "center"; dl.textContent = "4.5 BLOCKS";
+  dg.appendChild(dl);
+})();
+
+/* ============================================================ camera */
+const CAM = {
+  plan:  {y:-13, e:23, d:1800, p:2000, tx:0.5 * B, ty:-1.92 * B, tz:1.1 * B},
+  front: {y:0,   e:8,  d:2500, p:2000, tx:0.5 * B, ty:-2.60 * B, tz:1.7 * B},
+  side:  {y:-58, e:17, d:1960, p:2000, tx:0.5 * B, ty:-1.55 * B, tz:2.0 * B},
+  top:   {y:0,   e:74, d:1900, p:2000, tx:0.5 * B, ty:0,     tz:2.2 * B},
+  eye:   {y:-12, e:10,  d:2080, p:2000, tx:0.5 * B, ty:-1.85 * B, tz:1.9 * B}
+};
+let cam = Object.assign({}, CAM.plan);
+const stage = document.getElementById("stage");
+
+function apply(){
+  stage.style.perspective = cam.p + "px";
+  stage.style.perspectiveOrigin = "57% 47%";
+  world.style.transform =
+    "translateZ(" + (-cam.d) + "px) rotateX(" + (-cam.e) + "deg) rotateY(" + cam.y + "deg) " +
+    "translate3d(" + (-cam.tx) + "px," + (-cam.ty) + "px," + (-cam.tz) + "px)";
+}
+function view(name){
+  cam = Object.assign({}, CAM[name]);
+  apply();
+  document.querySelectorAll("#views button").forEach((b) =>
+    b.classList.toggle("on", b.dataset.v === name));
+}
+document.querySelectorAll("#views button").forEach((b) =>
+  b.addEventListener("click", () => view(b.dataset.v)));
+
+let drag = null;
+stage.addEventListener("pointerdown", (e) => {
+  if (e.target.closest(".panel,#code,#legend")) return;
+  drag = {x:e.clientX, y:e.clientY, cam:Object.assign({}, cam)};
+  stage.style.cursor = "grabbing";
+});
+addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  cam = Object.assign({}, drag.cam);
+  cam.y = drag.cam.y + (e.clientX - drag.x) * 0.24;
+  cam.e = Math.max(-30, Math.min(86, drag.cam.e - (e.clientY - drag.y) * 0.18));
+  apply();
+});
+addEventListener("pointerup", () => { drag = null; stage.style.cursor = ""; });
+stage.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  cam = Object.assign({}, cam, {d: Math.max(340, Math.min(6400, cam.d * Math.exp(e.deltaY * 0.0011)))});
+  apply();
+}, {passive:false});
+
+/* ============================================================ selection */
+let SEL = 0;
+const list = document.getElementById("stn");
+
+STN.forEach((s, i) => {
+  const li = document.createElement("li");
+  li.innerHTML = "<b>" + s.n + "</b><span>" + s.name + "</span><i>" +
+                 s.does.split(" — ")[0] + "</i>";
+  li.addEventListener("click", () => press(i));
+  li.addEventListener("mouseenter", () => hot(i, true));
+  li.addEventListener("mouseleave", () => hot(i, false));
+  list.appendChild(li);
+});
+
+function press(i){
+  SEL = i;
+  const s = STN[i];
+  tiles.forEach((t, j) => {
+    t.el.classList.toggle("on", j === i);
+    t.side.classList.toggle("on", j === i);
+    t.sign.classList.toggle("on", j === i);
+  });
+  [...list.children].forEach((li, j) => li.classList.toggle("on", j === i));
+  document.getElementById("cname").textContent = s.n + " · " + s.name;
+  document.getElementById("cfile").textContent = "blocks/forge/" + s.file;
+  document.getElementById("csrc").textContent = s.code;
+  document.getElementById("cmeta").innerHTML =
+    "<b>sign</b> " + s.sign[0] + " / " + s.sign[1] +
+    "<br><b>does</b> " + s.does +
+    "<br><b>length</b> " + s.code.length + " chars · limit 16,000";
+  page.el.classList.add("flash");
+  setTimeout(() => page.el.classList.remove("flash"), 170);
+}
+
+document.querySelectorAll("#screens button").forEach((b) =>
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#screens button").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on");
+    paint(b.dataset.s);
+  }));
+
+paint("w");
+apply();
+press(0);
+</script>

@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollowreach · The Exchange Steward</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --gold:#ffd23f; --gold-lo:#b98a10; --gold-hi:#fff2b8;
+    --ok:#31c23a; --bad:#d4552f;
+    --sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    --ease:cubic-bezier(.2,.74,.24,1);
+    --card-w:186px; --card-h:308px; --gap:16px;
+  }
+  html,body{height:100%}
+  body{
+    background:radial-gradient(1500px 860px at 50% -20%,#151a22 0%,#07080b 54%,#030405 100%);
+    font-family:var(--sans);color:#f4f5f7;display:flex;align-items:center;justify-content:center;
+    padding:0;overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ============================================================== shell */
+  /*  The panel is drawn at one fixed size (1120×612) and SCALED to fit the
+      window. It is never re-flowed: re-flowing is what squeezed the grid, cut
+      cards down to one per view and clipped the whole thing on both sides. */
+  .screen{
+    position:relative;width:1120px;height:612px;flex:0 0 auto;overflow:hidden;border-radius:3px;
+    transform-origin:center center;
+    background:
+      radial-gradient(760px 400px at 50% -16%,#1e2531 0%,rgba(13,17,23,0) 64%),
+      linear-gradient(180deg,#0c1015 0%,#080a0e 48%,#05070a 100%);
+    display:grid;grid-template-columns:110px 1fr;grid-template-rows:1fr 30px;
+    box-shadow:0 0 0 1px #1a1f26,0 70px 130px -45px #000,0 0 170px -70px rgba(255,210,63,.14);
+  }
+  .silk{position:absolute;inset:0;z-index:1;opacity:.55;pointer-events:none}
+  .silk path{fill:none;stroke:url(#silkGrad);stroke-width:1;stroke-linecap:round}
+  .beam{position:absolute;left:50%;top:-16%;width:54%;height:78%;z-index:1;pointer-events:none;
+    transform:translateX(-50%);filter:blur(26px);clip-path:polygon(39% 0,61% 0,100% 100%,0 100%);
+    background:linear-gradient(180deg,rgba(255,226,150,.11),rgba(255,226,150,.02) 48%,transparent 78%)}
+  .vig{position:absolute;inset:0;z-index:8;pointer-events:none;
+    background:radial-gradient(122% 96% at 50% 42%,transparent 40%,rgba(0,0,0,.68) 100%)}
+  .grain{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.045;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='150' height='150' filter='url(%23n)'/></svg>")}
+
+  /* ============================================================== rail */
+  .rail{grid-row:1;grid-column:1;position:relative;z-index:9;display:flex;flex-direction:column;
+    padding:14px 0 0;border-right:1px solid #0e1216;
+    background:linear-gradient(180deg,rgba(9,11,14,.97),rgba(4,5,7,.99))}
+  .rail .item{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;
+    letter-spacing:.09em;text-transform:uppercase;color:#98a0ab;padding:9px 12px;
+    border-left:2px solid transparent;white-space:nowrap;transition:background .14s,color .14s}
+  .rail .item svg{width:12px;height:12px;flex:0 0 auto;opacity:.5}
+  .rail .item.head{color:#4b515b;font-size:7.5px;letter-spacing:.17em;padding:0 12px 5px}
+  .rail .item.gap{margin-top:15px}
+  .rail .item.live{cursor:pointer;color:#ccd2db}
+  .rail .item.live:hover{background:#0f1319;color:#fff}
+  .rail .item.live:hover svg{opacity:.85}
+  .rail .item.on{color:#fff;border-left-color:var(--gold);
+    background:linear-gradient(90deg,rgba(255,210,63,.13),rgba(255,210,63,.02) 72%,transparent);
+    box-shadow:0 0 26px -10px rgba(255,210,63,.6)}
+  .rail .item.on svg{opacity:1;color:var(--gold)}
+  .rail .spacer{flex:1}
+
+  .wallet{padding:11px 12px 13px;border-top:1px solid #0e1216;background:#030405}
+  .wallet .ln{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+  .wallet .ln:last-child{margin:0}
+  .wallet .n{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+  .wallet .n.s{font-size:11px;color:#b6bdc6}
+  .wallet .lb{font-size:6.5px;font-weight:800;letter-spacing:.16em;color:#4a505a;margin-left:auto}
+  .glyph{width:13px;height:13px;flex:0 0 auto}
+
+  /* ============================================================== stage */
+  .stage{grid-row:1;grid-column:2;position:relative;z-index:9;display:flex;flex-direction:column;
+    align-items:center;padding:22px 22px 0;min-width:0;overflow:hidden}
+
+  .shead{position:relative;text-align:center;padding-bottom:12px;margin-bottom:4px;flex:0 0 auto}
+  .shead .t{font-size:13px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;
+    text-shadow:0 2px 12px rgba(0,0,0,.95),0 0 34px rgba(255,210,63,.15)}
+  .shead .sub{margin-top:6px;font-size:8.5px;font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:#69707b}
+  .shead .rule{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:230px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,210,63,.42),transparent)}
+
+  /* carousel */
+  .carousel{flex:1;width:100%;min-height:0;display:flex;align-items:center;justify-content:center;
+    position:relative}
+  .cgroup{display:flex;align-items:center;gap:14px;max-width:100%}
+  /* quantity chooser — crates counter only */
+  .qtybar{display:none;align-items:center;gap:10px;justify-content:center;padding:2px 0 0}
+  .qtybar.on{display:flex}
+  .qtybar .lbl{font-size:8px;font-weight:800;letter-spacing:.24em;color:#767d88}
+  .seg{display:flex;border:1px solid #272e37;border-radius:9px;overflow:hidden;background:#0b0f14;
+    box-shadow:0 2px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05)}
+  .seg button{appearance:none;border:0;background:transparent;color:#aab1bb;cursor:pointer;
+    font:800 10px/1 inherit;letter-spacing:.12em;padding:8px 13px;border-right:1px solid #1e242c;
+    transition:background .12s,color .12s}
+  .seg button:last-child{border-right:0}
+  .seg button:hover{background:#161c23;color:#e8ecf1}
+  .seg button.on{background:linear-gradient(180deg,#ffe071,#f3c930 46%,#d9a60f);color:#1b1400;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .seg button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+  /* the badge on a card the purse cannot cover */
+  .need{position:absolute;z-index:4;left:6px;bottom:6px;display:flex;align-items:center;gap:4px;
+    padding:3px 6px 3px 4px;border-radius:5px;background:rgba(18,10,8,.9);
+    border:1px solid #5a2f24;color:#d97350;font-size:7.5px;font-weight:800;letter-spacing:.1em}
+  .need svg{display:block}
+  /* a counter with nothing to do is a MESSAGE, not a card with a dead button */
+  .empty{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;
+    gap:16px;padding:8px 20px 4px;text-align:center}
+  .empty.on{display:flex}
+  .empty .eicon{width:196px;height:160px;opacity:.62;filter:saturate(.4);
+    -webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 52%,#000 42%,transparent 92%);
+    mask-image:radial-gradient(ellipse 62% 58% at 50% 52%,#000 42%,transparent 92%)}
+  .empty .etitle{font-size:14px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#e9edf2}
+  .empty .ebody{font-size:11px;line-height:1.7;color:#9aa1ab;max-width:46ch}
+  /* the escape hatch is a real button, not the browser's default one */
+  .empty .eback{position:relative;display:block;width:200px;height:31px;margin-top:2px;border:0;
+    border-radius:1px;cursor:pointer;font-family:var(--sans);font-size:8.5px;font-weight:800;
+    letter-spacing:.17em;text-transform:uppercase;color:#fff;overflow:hidden;
+    background:linear-gradient(180deg,#6f7f96,#44536a 50%,#374456);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -2px 0 rgba(0,0,0,.5),
+      0 3px 10px rgba(0,0,0,.5),0 0 16px -8px rgba(126,170,224,.55);
+    transition:filter .12s,transform .08s}
+  .empty .eback:hover{filter:brightness(1.16)}
+  .empty .eback:active{transform:translateY(1px)}
+  .empty .eback:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .vfade{position:absolute;top:16px;bottom:18px;width:56px;z-index:5;pointer-events:none;
+    opacity:0;transition:opacity .25s}
+  .vfade.l{left:0;background:linear-gradient(90deg,#0a0d11 12%,rgba(10,13,17,0))}
+  .vfade.r{right:0;background:linear-gradient(270deg,#0a0d11 12%,rgba(10,13,17,0))}
+  .vfade.on{opacity:1}
+  .viewport{position:relative;overflow:hidden;overflow-y:hidden;padding:16px 5px 18px;flex:0 0 auto}
+  .tilt{transform-style:preserve-3d}
+  /*  NO 3D ROTATION ON THE TRACK.
+      A `rotateY` on the row (or on a card) makes the painted geometry disagree
+      with the box the browser hit-tests: the leftmost card silently stops
+      receiving clicks. Depth here comes from the painted scene, the card lift
+      and the shadow — all 2D, so what you see is what you click.              */
+  .track{display:flex;gap:var(--gap);align-items:stretch;
+    transition:transform .38s var(--ease);will-change:transform}
+
+
+  .carrow{flex:0 0 auto;width:30px;height:60px;border:1px solid #202630;border-radius:3px;
+    background:rgba(10,13,17,.9);color:#8d95a1;font-size:19px;line-height:1;cursor:pointer;
+    display:grid;place-items:center;z-index:6;transition:.14s;font-family:var(--sans)}
+  .carrow:hover:not(:disabled){background:#161b22;color:#fff;border-color:#38404b;transform:scale(1.05)}
+  .carrow:disabled{opacity:.22;cursor:default}
+  .carrow.hide{visibility:hidden}
+
+  /* card */
+  .card{position:relative;flex:0 0 var(--card-w);width:var(--card-w);height:var(--card-h);
+    border-radius:2px;overflow:hidden;background:#0b0e12;cursor:pointer;display:flex;flex-direction:column;
+    transform-origin:50% 100%;box-shadow:0 16px 28px -14px #000,0 0 0 1px #212730;
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease);animation:rise .4s var(--ease) backwards}
+  @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .card:nth-child(1){animation-delay:.02s}.card:nth-child(2){animation-delay:.07s}
+  .card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.17s}
+  .card:nth-child(5){animation-delay:.22s}.card:nth-child(6){animation-delay:.27s}
+  /*  The crate counter is the primary one. It gets its own amber frame, a warm
+      tinted panel and an amber button — the other two keep the standard steel,
+      so the difference is hierarchy, not just hue. */
+  /* every counter carries a frame in its own tint; the crate counter's is the
+     warmest and the only one with an outer glow, so it still ranks first */
+  .card.ringed{box-shadow:0 0 0 1px var(--ring),0 16px 28px -14px #000,
+      inset 0 0 24px -14px var(--ring)}
+  .card.ringed.usable:hover{box-shadow:0 0 0 1px var(--ring),0 30px 46px -18px #000,
+      0 0 44px -14px var(--ring),inset 0 0 24px -14px var(--ring)}
+
+  .card.hero{box-shadow:0 0 0 1px rgba(255,160,58,.55),0 0 40px -10px rgba(255,160,58,.5),
+      0 16px 28px -14px #000}
+  .card.hero .meta{background:linear-gradient(180deg,#1b1209,#0e0a06 60%,#080604)}
+  .card.hero .t{color:#ffe4bd}
+  .card.hero .d{color:#c3a482}
+  .card.hero .b{color:#2a1603;
+    background:linear-gradient(180deg,#ffcf86,#f5a53c 50%,#d97f14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.35),
+      0 3px 10px rgba(0,0,0,.5),0 0 20px -6px rgba(255,160,58,.7)}
+  .card.hero.usable:hover{box-shadow:0 0 0 1px rgba(255,160,58,.8),0 0 60px -10px rgba(255,160,58,.62),
+      0 30px 46px -18px #000}
+
+  .card.usable:hover{transform:translateY(-7px);z-index:5;
+    box-shadow:0 30px 46px -18px #000,0 0 0 1px #3b444f,0 0 48px -14px rgba(255,210,63,.3)}
+
+  .card .art{position:relative;flex:0 0 152px;overflow:hidden;background:#070a0d}
+  .card .art svg{display:block;width:100%;height:100%}
+  .card .art::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(114deg,rgba(255,255,255,.09),transparent 34%,transparent 68%,rgba(255,255,255,.035))}
+  .card .meta{flex:1;display:flex;flex-direction:column;padding:10px 11px 11px;text-align:center;
+    background:linear-gradient(180deg,#12161b,#090c10 60%,#06080b);border-top:1px solid rgba(255,255,255,.05)}
+  .card .t{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    line-height:1.2;text-shadow:0 1px 5px rgba(0,0,0,.95)}
+  .card .d{font-size:9.5px;font-weight:600;line-height:1.5;color:#9aa1ab;margin:6px 0 auto;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  /* THREE button states, and they must be readable apart at a glance:
+       usable  = lit, cool steel, bright label, real bevel
+       armed   = gold, the only gold on the screen
+       refused = flat dark grey, dim label, no bevel                            */
+  .card .b{position:relative;display:block;width:100%;height:29px;margin-top:10px;border:0;
+    border-radius:1px;cursor:pointer;font-family:var(--sans);font-size:8.5px;font-weight:800;
+    letter-spacing:.17em;text-transform:uppercase;overflow:hidden;
+    transition:filter .12s,transform .08s,box-shadow .12s,background .12s}
+  .card.usable .b{color:#ffffff;
+    background:linear-gradient(180deg,#6f7f96,#44536a 50%,#374456);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -2px 0 rgba(0,0,0,.5),
+      0 3px 10px rgba(0,0,0,.5),0 0 16px -8px rgba(126,170,224,.55)}
+  .card .b::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;
+    background:linear-gradient(180deg,rgba(255,255,255,.15),transparent)}
+  .card.usable:hover .b{filter:brightness(1.16)}
+  .card .b:active{transform:translateY(1px)}
+  /* the 3-second arm window, visible as a draining gold rule */
+  .card .b .cd{position:absolute;left:2px;right:2px;bottom:2px;height:2px;border-radius:2px;
+    background:#3b2a06;overflow:hidden}
+  .card .b .cd i{display:block;height:100%;background:#fff3c4;transform-origin:left;
+    animation:cdrain 3s linear forwards}
+  @keyframes cdrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+  /* selected */
+  .card.sel{transform:translateY(-8px);z-index:4;
+    box-shadow:0 0 0 2px var(--gold),0 0 0 4px rgba(255,210,63,.12),
+      0 0 42px 0 rgba(255,210,63,.42),0 30px 50px -18px #000}
+  .card.sel .b{color:#1b1400;background:linear-gradient(180deg,#ffe071,#f3c930 46%,#d9a60f);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(105,68,0,.35),0 4px 12px rgba(0,0,0,.5)}
+  .card.sel .corner{opacity:1}
+  .corner{position:absolute;width:10px;height:10px;z-index:5;opacity:0;transition:opacity .18s;
+    border:1.5px solid var(--gold)}
+  .corner.tl{left:3px;top:3px;border-right:0;border-bottom:0}
+  .corner.tr{right:3px;top:3px;border-left:0;border-bottom:0}
+  .corner.bl{left:3px;bottom:3px;border-right:0;border-top:0}
+  .corner.br{right:3px;bottom:3px;border-left:0;border-top:0}
+  .card.sel::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+    background:linear-gradient(104deg,transparent 41%,rgba(255,255,255,.14) 49%,transparent 57%);
+    background-size:300% 100%;animation:sweep 2.9s linear infinite}
+  @keyframes sweep{from{background-position:140% 0}to{background-position:-140% 0}}
+
+  /* refused (not sealed by a lock — refused by policy) */
+  .card.refused{cursor:default}
+  /* a card that is merely unaffordable keeps its own desaturated art (already
+     rendered dead by dimmed()) — do not grey it twice */
+  .card.refused.dimmed .art{filter:none}
+  .card.refused.dimmed .art::after{background:linear-gradient(114deg,rgba(255,255,255,.05),transparent 34%,transparent 68%,rgba(255,255,255,.02))}
+  .card.refused .art{filter:grayscale(.8) brightness(.52)}
+  .card.refused .art::after{background:repeating-linear-gradient(-45deg,rgba(0,0,0,.22) 0 5px,transparent 5px 11px)}
+  .card.refused .t{color:#8a9099}
+  .card.refused .d{color:#686e77}
+  .card.refused .b{color:#666d77;cursor:not-allowed;background:linear-gradient(180deg,#1a1e23,#12161a);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 0 0 1px #1f242b;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -2px 0 rgba(0,0,0,.5)}
+
+  .ribbon{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;
+    justify-content:center;gap:5px;padding:5px 0 8px;font-size:7px;font-weight:800;
+    letter-spacing:.18em;text-transform:uppercase;color:#e6d7ab;
+    background:linear-gradient(180deg,rgba(5,6,8,.96),rgba(5,6,8,.62) 64%,transparent)}
+  .ribbon svg{width:7px;height:7px}
+  .chip{position:absolute;z-index:3;font-size:7px;font-weight:800;letter-spacing:.13em;
+    padding:2.5px 5px;border-radius:1px;font-variant-numeric:tabular-nums;
+    background:rgba(3,4,6,.74);color:#c6ccd4;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+  .chip.tr{right:6px;top:6px}
+  .chip.bl{left:6px;bottom:6px}
+  .chip.br{right:6px;bottom:6px}
+  .chip.gold{background:var(--gold);color:#1b1400;box-shadow:none}
+
+  /* footer strip under the carousel */
+  .cfoot{flex:0 0 auto;display:flex;align-items:center;gap:12px;width:100%;max-width:760px;
+    padding:12px 4px 16px;color:#5f6670;font-size:9px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase}
+  .cfoot .pips{display:flex;gap:4px;flex:1}
+  .cfoot .pips i{height:2px;flex:1;background:#1b212a;border-radius:1px;transition:background .2s}
+  .cfoot .pips i.on{background:var(--gold)}
+  .cfoot .cnt{font-variant-numeric:tabular-nums;color:#7d848e;white-space:nowrap}
+
+  /* ============================================================== bar */
+  .bar{grid-row:2;grid-column:1/-1;position:relative;z-index:10;display:flex;align-items:center;
+    justify-content:center;padding:0 64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#fff;
+    background:linear-gradient(180deg,#35c33c,#279f2e);text-shadow:0 1px 2px rgba(0,52,10,.55);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:background .2s}
+  .bar.warn{background:linear-gradient(180deg,#d65b36,#a53d1c);text-shadow:0 1px 2px rgba(56,8,0,.55)}
+  .bar.info{background:linear-gradient(180deg,#2f7fc4,#1e5f97);text-shadow:0 1px 2px rgba(0,20,50,.55)}
+
+  .x{position:absolute;right:11px;top:11px;width:46px;height:35px;z-index:11;border:0;border-radius:3px;
+    cursor:pointer;display:grid;place-items:center;background:linear-gradient(180deg,#f15744,#c43628);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.33),0 3px 10px rgba(0,0,0,.62);transition:.12s}
+  .x:hover{filter:brightness(1.13)}.x:active{transform:translateY(1px)}
+  .x svg{width:15px;height:15px}
+
+  .lab{position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:10px;color:#4e535c;
+    display:flex;gap:14px;justify-content:center;align-items:baseline}
+  .lab b{color:#828994;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:8.5px}
+  .lab details p{margin-top:8px;max-width:96ch;line-height:1.8;text-align:left}
+  .lab summary{cursor:pointer;color:#6f7680;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;font-size:8.5px;outline:none;list-style:none}
+  .lab summary::-webkit-details-marker{display:none}
+  .lab code{color:#767d87}
+
+  /* No width-based re-flow. The panel scales instead, so the card count per
+     view never changes under the player's cursor. */
+</style>
+</head>
+<body>
+
+<div class="screen">
+  <svg class="silk" viewBox="0 0 1120 612" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="silkGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd23f" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#ffe9a3" stop-opacity=".26"/>
+      <stop offset="72%" stop-color="#8fd8d0" stop-opacity=".17"/>
+      <stop offset="100%" stop-color="#8fd8d0" stop-opacity="0"/></linearGradient></defs>
+    <path d="M-40 120 C240 172 330 74 590 138 S930 232 1170 148"/>
+    <path d="M-40 500 C210 448 400 546 620 496 S940 424 1170 492"/>
+    <path d="M150 -20 C206 170 74 316 164 486 S298 676 256 660"/>
+    <path d="M986 -20 C936 178 1054 268 994 440"/>
+  </svg>
+  <div class="beam"></div>
+
+  <nav class="rail" id="rail"></nav>
+
+  <section class="stage">
+    <div class="shead">
+      <div class="t" id="hdr">CHOOSE A COUNTER</div>
+      <div class="sub" id="sub">THE EXCHANGE STEWARD</div>
+      <div class="rule"></div>
+    </div>
+
+    <div class="qtybar" id="qtybar">
+      <span class="lbl">HOW MANY</span>
+      <div class="seg" id="seg" role="group" aria-label="Crates per purchase"></div>
+      <span class="lbl" id="qtynote" style="letter-spacing:.12em;color:#5f6672"></span>
+    </div>
+    <div class="empty" id="empty">
+      <div class="eicon" id="eicon"></div>
+      <div class="etitle" id="etitle"></div>
+      <div class="ebody" id="ebody"></div>
+      <button class="b eback" id="eback" style="width:200px">BACK TO COUNTERS</button>
+    </div>
+    <div class="carousel">
+      <div class="cgroup">
+        <button class="carrow left hide" id="prev" aria-label="Previous">&#8249;</button>
+        <div class="viewport" id="viewport">
+          <div class="tilt" id="tilt"><div class="track" id="row"></div></div>
+          <div class="vfade l" id="fadeL"></div><div class="vfade r" id="fadeR"></div>
+        </div>
+        <button class="carrow right hide" id="next" aria-label="Next">&#8250;</button>
+      </div>
+    </div>
+
+    <div class="cfoot">
+      <span id="cfootL">THREE COUNTERS</span>
+      <span class="pips" id="pips"></span>
+      <span class="cnt" id="cnt">1–3 / 3</span>
+    </div>
+  </section>
+
+  <div class="wallet">
+    <div class="ln">
+      <svg class="glyph" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5.3" fill="#c99413"/><circle cx="6" cy="5.6" r="4.3" fill="#ffd94f"/><path d="M6 3.3v5.2M4.5 4.7h2.2a.95.95 0 010 1.9H4.7" stroke="#a87a06" stroke-width=".75" fill="none" stroke-linecap="round"/></svg>
+      <span class="n" id="coins">12,480</span><span class="lb">COINS</span>
+    </div>
+    <div class="ln">
+      <svg class="glyph" viewBox="0 0 12 12"><path d="M6 1.6 10 4v4L6 10.4 2 8V4z" fill="none" stroke="#6e7683" stroke-width=".9"/><path d="M2 4l4 2.4L10 4M6 6.4v4" stroke="#6e7683" stroke-width=".7" fill="none" opacity=".7"/></svg>
+      <span class="n s" id="thread">0</span><span class="lb">THREAD</span>
+    </div>
+  </div>
+
+  <div class="bar" id="bar">The Steward keeps three counters. Pick one.</div>
+
+  <button class="x" id="close" aria-label="Close">
+    <svg viewBox="0 0 16 16"><path d="M3.2 3.2l9.6 9.6M12.8 3.2L3.2 12.8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </button>
+
+  <div class="vig"></div><div class="grain"></div>
+</div>
+
+<script>
+/* ============================================================================ data */
+const ITEMS = [
+  { slot:0,  name:'GLASSWRIGHT NEEDLE', kind:'weapon',   tier:3, thread:15, winding:'Crossed', art:'sword',  pal:'blue',   accent:'#7fa9cf' },
+  { slot:1,  name:'SILK SPEAR',         kind:'weapon',   tier:1, thread:5,  winding:'Living',  art:'spear',  pal:'green',  accent:'#a9c47e' },
+  { slot:2,  name:'THREAD',             kind:'material', tier:1, thread:0,  amount:40,         art:'spool',  pal:'linen',  accent:'#d9bd83' },
+  { slot:3,  name:'TETHER SHARD',       kind:'bossmat',  tier:1, thread:0,  amount:2,          art:'shard',  pal:'violet', accent:'#a98ade' },
+  { slot:47, name:'MOTHWING VEST',      kind:'armour',   tier:1, thread:3,  winding:'',        art:'vest',   pal:'moss',   accent:'#8fa89c' }
+];
+const BASE = { weapon:40, armour:28, material:12, bossmat:12, consumable:8 };
+const floor  = it => BASE[it.kind] * it.tier + it.thread * 6;
+const salvOf = it => Math.max(1, Math.floor(it.thread * .5));
+const isGear = it => it.kind === 'weapon' || it.kind === 'armour';
+const sellables = () => ITEMS.filter(it => !S.soldOut[it.slot] && !isGear(it)).length;
+const gearLeft   = () => ITEMS.filter(it => !S.salvaged[it.slot] && isGear(it)).length;
+
+/*  Four crates, four tiers, all buyable at every difficulty. No locks.  */
+const CRATES = [
+  { k:'FRAYED CRATE',   tier:'UNCOMMON', cost:2000,  loot:'thread 30‑80',     back:'1,300',  loss:'700',    pal:'slate' },
+  { k:'EVEN CRATE',     tier:'RARE',     cost:8000,  loot:'thread 100‑250',   back:'5,000',  loss:'3,000',  pal:'frost' },
+  { k:'FINE CRATE',     tier:'FINE',     cost:25000, loot:'thread 300‑700',   back:'16,000', loss:'9,000',  pal:'teth'  },
+  { k:'FLAWLESS CRATE', tier:'FLAWLESS', cost:80000, loot:'thread 800‑2,000', back:'50,000', loss:'30,000', pal:'gold'  }
+];
+
+const S = { coins:12480, thread:0, screen:'counters',
+            soldOut:{}, salvaged:{}, armed:null, armedAt:0, qty:1 };
+const QTYS = [1,5,10,50];
+
+/* Every purchase in this shop is a two-press decision: the first press arms the
+   card, the second press inside 3 s commits. Nothing here is undoable, so
+   nothing here fires on one click. */
+const ARM_MS = 3000;
+function armedNow(key){ return S.armed === key && Date.now() - S.armedAt < ARM_MS; }
+function armOrGo(key, doIt){
+  if (armedNow(key)) { S.armed = null; doIt(); return; }
+  S.armed = key; S.armedAt = Date.now();
+  draw();
+  say('Press again within 3 seconds to confirm.', false);
+  const at = S.armedAt;
+  setTimeout(()=>{ if(S.armed===key && S.armedAt===at){ S.armed=null; draw();
+    say('Confirmation expired. Nothing was spent.', true); } }, ARM_MS + 40);
+}
+
+/* ============================================================================ art */
+let UID = 0;
+const PAL = {
+  blue:  {t:['#cfe0ee','#8fa9c0'],l:['#6c8299','#41556b'],r:['#4c6176','#2c3d4f'],rim:'#dff0ff',glow:'#7fb2e0'},
+  green: {t:['#dfe9c6','#a8bb85'],l:['#8a9c6c','#5b6b46'],r:['#67784d','#3f4c31'],rim:'#f0f8d8',glow:'#a9c47e'},
+  linen: {t:['#f3e3bb','#d3ba86'],l:['#c4aa79','#94815a'],r:['#a48f62','#746542'],rim:'#fff5d8',glow:'#d9bd83'},
+  violet:{t:['#d7c6f5','#a98ade'],l:['#8b6ec0','#5e4a86'],r:['#6f57a0','#452f6b'],rim:'#efe4ff',glow:'#a98ade'},
+  earth: {t:['#b09470','#806848'],l:['#6f5940','#4b3b2b'],r:['#59462f','#35291a'],rim:'#d0b491',glow:'#8a7355'},
+  moss:  {t:['#c3d3c8','#8fa89c'],l:['#71897d','#4d6156'],r:['#5c7268','#3a4a43'],rim:'#e0eee6',glow:'#8fa89c'},
+  wood:  {t:['#dcae65','#b3853f'],l:['#a3742f','#6d4c1c'],r:['#875f26','#553a12'],rim:'#f2d294',glow:'#c39a52'},
+  wood2: {t:['#cdac80','#a68253'],l:['#8a6b3f','#5d4726'],r:['#745834','#483518'],rim:'#e9d2ab',glow:'#a68253'},
+  iron:  {t:['#c6ced6','#97a3ae'],l:['#7d8894','#525b66'],r:['#66707c','#3b434d'],rim:'#e9f1f8',glow:'#93a3b3'},
+  /* crate ramp — one hue ladder, cold to hot, so the four tiers read as ranks */
+  slate: {t:['#c9cdd2','#9aa0a8'],l:['#7f858d','#565c64'],r:['#686e76','#3f444b'],rim:'#e8ebef',glow:'#9aa0a8'},
+  frost: {t:['#d6e6f2','#9db8cc'],l:['#7f9cb4','#546c84'],r:['#68849c','#3f5468'],rim:'#eef8ff',glow:'#9dc0dc'},
+  teth:  {t:['#d7c6f5','#a98ade'],l:['#8b6ec0','#5e4a86'],r:['#6f57a0','#452f6b'],rim:'#efe4ff',glow:'#a98ade'},
+  gold:  {t:['#ffe08a','#e0b13c'],l:['#c9920d','#8a6106'],r:['#a87a08','#6b4a03'],rim:'#fff3c4',glow:'#ffd23f'},
+  /* the crate counter's own colour — warmer and more saturated than the
+     Flawless gold, so the first counter reads as the loudest of the three */
+  amber: {t:['#ffd9a0','#f0a44e'],l:['#c97a1c','#8c4f0b'],r:['#a55f10','#6f3a05'],rim:'#ffeecd',glow:'#ffa03a'}
+};
+
+function defsFor(id,p){return `
+  <linearGradient id="t${id}" x1="0" y1="0" x2=".72" y2="1"><stop offset="0%" stop-color="${p.t[0]}"/><stop offset="100%" stop-color="${p.t[1]}"/></linearGradient>
+  <linearGradient id="l${id}" x1="0" y1="0" x2=".18" y2="1"><stop offset="0%" stop-color="${p.l[0]}"/><stop offset="100%" stop-color="${p.l[1]}"/></linearGradient>
+  <linearGradient id="r${id}" x1="1" y1="0" x2=".1" y2="1"><stop offset="0%" stop-color="${p.r[0]}"/><stop offset="100%" stop-color="${p.r[1]}"/></linearGradient>`;}
+
+function cube(cx,cy,u,h,id){
+  const t=`${cx},${cy} ${cx+u},${cy+u/2} ${cx},${cy+u} ${cx-u},${cy+u/2}`;
+  const l=`${cx-u},${cy+u/2} ${cx},${cy+u} ${cx},${cy+u+h} ${cx-u},${cy+u/2+h}`;
+  const r=`${cx},${cy+u} ${cx+u},${cy+u/2} ${cx+u},${cy+u/2+h} ${cx},${cy+u+h}`;
+  return `<polygon points="${t}" fill="url(#t${id})"/><polygon points="${l}" fill="url(#l${id})"/><polygon points="${r}" fill="url(#r${id})"/>
+    <polygon points="${t}" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width=".8"/>
+    <polygon points="${l}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width=".8"/>
+    <polygon points="${r}" fill="none" stroke="#000" stroke-opacity=".34" stroke-width=".8"/>`;
+}
+
+function crateObj(cx,cy,u,id,band){
+  const h=u*.94;
+  let s=cube(cx,cy,u,h,id);
+  for(let i=1;i<=2;i++){const f=i/3;
+    s+=`<line x1="${cx-u}" y1="${cy+u/2+h*f}" x2="${cx}" y2="${cy+u+h*f}" stroke="#000" stroke-opacity=".3" stroke-width="1"/>`;
+    s+=`<line x1="${cx}" y1="${cy+u+h*f}" x2="${cx+u}" y2="${cy+u/2+h*f}" stroke="#000" stroke-opacity=".3" stroke-width="1"/>`;}
+  s+=`<path d="M${cx} ${cy+u} L${cx+u} ${cy+u/2+h} M${cx} ${cy+u+h} L${cx+u} ${cy+u/2}" stroke="#000" stroke-opacity=".26" stroke-width="1.8"/>`;
+  s+=`<path d="M${cx-u} ${cy+u/2} L${cx} ${cy+u+h}" stroke="#fff" stroke-opacity=".12" stroke-width="1.6"/>`;
+  if(band) s+=`<path d="M${cx-u} ${cy+u/2+h*.36} L${cx} ${cy+u+h*.36} L${cx+u} ${cy+u/2+h*.36}" fill="none" stroke="${band}" stroke-opacity=".85" stroke-width="2.4"/>`;
+  return s;
+}
+
+function object(kind,p,id){
+  if(kind==='crates'){
+    const band = p===PAL.gold?'#ffe9a3':p===PAL.iron?'#c8d1db':null;
+    return crateObj(94,92,30,id,band)+crateObj(56,74,20,id)+crateObj(126,72,19,id);
+  }
+  if(kind==='materials'){
+    /* spool of thread + coins: the counter is materials */
+    return `<g>
+        <ellipse cx="66" cy="60" rx="25" ry="9" fill="url(#t${id})"/>
+        <path d="M41 60 v34 a25 9 0 0 0 50 0 V60" fill="url(#l${id})"/>
+        <path d="M66 60 h25 v34 a25 9 0 0 1 -25 9 z" fill="url(#r${id})" opacity=".55"/>
+        ${[0,1,2].map(i=>`<path d="M41 ${69+i*10} a25 9 0 0 0 50 0" stroke="#fff" stroke-opacity=".14" stroke-width="2.2" fill="none"/>`).join('')}
+        <ellipse cx="66" cy="94" rx="25" ry="9" fill="${p.r[1]}"/>
+        <ellipse cx="66" cy="60" rx="25" ry="9" fill="none" stroke="${p.rim}" stroke-opacity=".5"/>
+        <path d="M91 74 q26 12 6 32" stroke="${p.t[0]}" stroke-width="2.3" fill="none" opacity=".85"/>
+      </g>
+      <g>
+        <ellipse cx="118" cy="112" rx="27" ry="10" fill="#8d6410"/>
+        <ellipse cx="118" cy="108" rx="27" ry="10" fill="#ffd45a"/>
+        <ellipse cx="118" cy="108" rx="19" ry="6.5" fill="#e2ab1e"/>
+        <ellipse cx="118" cy="99" rx="22" ry="8" fill="#8d6410" opacity=".5"/>
+        <ellipse cx="118" cy="95" rx="22" ry="8" fill="#ffe082"/>
+        <ellipse cx="118" cy="95" rx="15" ry="5" fill="#e6b022"/>
+      </g>`;
+  }
+  if(kind==='anvil'){
+    return `<polygon points="52,84 130,84 122,99 60,99" fill="url(#t${id})"/>
+      <polygon points="58,99 124,99 112,114 70,114" fill="url(#l${id})"/>
+      <polygon points="68,114 114,114 114,136 68,136" fill="url(#r${id})"/>
+      <polygon points="52,84 130,84 126,75 56,75" fill="${p.t[0]}"/>
+      <polygon points="126,78 150,65 145,81 132,85" fill="${p.t[1]}"/>
+      <polygon points="56,75 126,75 126,78 56,78" fill="#fff" opacity=".16"/>
+      <polygon points="68,114 114,114 114,118 68,118" fill="#fff" opacity=".1"/>
+      <g>${[[128,50,2.3],[144,66,1.6],[114,38,1.4],[134,82,1.8],[100,56,1.1],[120,32,1]]
+        .map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?'#ffc46a':'#ffe6ad'}"/>`).join('')}</g>
+      <g stroke="#ffd98a" stroke-opacity=".55" stroke-width="1">
+        <path d="M116 60 l6 -9"/><path d="M132 72 l9 -4"/><path d="M102 46 l3 -8"/></g>`;
+  }
+  if(kind==='sword'){
+    return `<g transform="rotate(-27 88 84)">
+      <polygon points="84,26 93,26 95,92 88,100 81,92" fill="url(#t${id})"/>
+      <polygon points="84,26 88,26 88,100 81,92" fill="${p.rim}" opacity=".55"/>
+      <polygon points="93,26 88,26 88,100 95,92" fill="${p.r[1]}" opacity=".75"/>
+      <rect x="63" y="88" width="50" height="9" rx="2.5" fill="#8a7350"/>
+      <rect x="63" y="88" width="50" height="4" rx="2" fill="#ab8f63"/>
+      <rect x="83" y="97" width="10" height="22" rx="4.5" fill="#6d5b3e"/>
+      <circle cx="88" cy="124" r="5" fill="#c9a353"/><circle cx="86.4" cy="122.4" r="1.8" fill="#eacd8c"/>
+    </g>`;
+  }
+  if(kind==='spear'){
+    return `<g transform="rotate(-31 88 84)">
+      <rect x="85" y="30" width="6" height="88" fill="#9c8558"/>
+      <rect x="85" y="30" width="2.4" height="88" fill="#c0a878"/>
+      <polygon points="88,6 100,34 88,44 76,34" fill="url(#t${id})"/>
+      <polygon points="88,6 88,44 76,34" fill="${p.rim}" opacity=".7"/>
+      <polygon points="88,6 100,34 88,44" fill="${p.r[0]}" opacity=".65"/>
+      <rect x="77" y="84" width="22" height="7" rx="2.5" fill="#6f8148"/>
+    </g>`;
+  }
+  if(kind==='spool'){
+    return `<ellipse cx="90" cy="46" rx="33" ry="12" fill="url(#t${id})"/>
+      <path d="M57 46 v46 a33 12 0 0 0 66 0 V46" fill="url(#l${id})"/>
+      <path d="M90 46 h33 v46 a33 12 0 0 1 -33 12 z" fill="url(#r${id})" opacity=".6"/>
+      ${[0,1,2,3].map(i=>`<path d="M57 ${57+i*10} a33 12 0 0 0 66 0" stroke="#fff" stroke-opacity=".15" stroke-width="2.4" fill="none"/>`).join('')}
+      <ellipse cx="90" cy="92" rx="33" ry="12" fill="${p.r[1]}"/>
+      <ellipse cx="90" cy="46" rx="33" ry="12" fill="none" stroke="${p.rim}" stroke-opacity=".55"/>
+      <path d="M123 58 q30 14 8 38" stroke="${p.t[0]}" stroke-width="2.6" fill="none" opacity=".9"/>
+      <path d="M123 58 q18 9 15 23" stroke="#fff" stroke-width="1" fill="none" opacity=".32"/>`;
+  }
+  if(kind==='shard'){
+    return `<polygon points="90,24 128,64 108,126 72,126 52,64" fill="url(#r${id})"/>
+      <polygon points="90,24 128,64 108,126 90,96" fill="url(#t${id})"/>
+      <polygon points="90,24 90,96 72,126 52,64" fill="url(#l${id})"/>
+      <polygon points="90,24 106,62 90,94 74,62" fill="${p.rim}" opacity=".45"/>
+      <polygon points="90,24 128,64 90,56" fill="#fff" opacity=".3"/>
+      <path d="M90 24 L90 126" stroke="#fff" stroke-opacity=".12" stroke-width=".8"/>`;
+  }
+  if(kind==='vest'){
+    return `<polygon points="60,48 80,38 100,38 120,48 126,90 108,98 104,128 76,128 72,98 54,90" fill="url(#l${id})"/>
+      <polygon points="80,38 100,38 100,66 80,66" fill="${p.r[1]}" opacity=".9"/>
+      <polygon points="60,48 80,38 80,66 66,74" fill="url(#t${id})"/>
+      <polygon points="120,48 100,38 100,66 114,74" fill="url(#r${id})"/>
+      <path d="M76 128 L104 128 L100 104 L80 104 Z" fill="${p.r[0]}" opacity=".85"/>
+      <path d="M90 40 v60" stroke="#2f3a35" stroke-width="1.8" opacity=".7"/>
+      <path d="M72 98 h36" stroke="#2f3a35" stroke-width="1.4" opacity=".55"/>
+      <polygon points="60,48 80,38 80,42 60,52" fill="#fff" opacity=".3"/>`;
+  }
+  if(kind==='dirt'){
+    /* clump of earth with pebbles and root threads — not a grey cube */
+    return cube(90,86,32,26,id)+
+      `<ellipse cx="90" cy="86" rx="32" ry="16" fill="#fff" opacity=".05"/>
+       ${[[70,104,2.1],[104,110,1.6],[118,98,1.4],[60,96,1.3],[96,120,1.2]].map(([x,y,r])=>
+         `<circle cx="${x}" cy="${y}" r="${r}" fill="#3a2c1e" opacity=".75"/>
+          <circle cx="${x-1}" cy="${y-1}" r="${r*.5}" fill="#c0a37c" opacity=".35"/>`).join('')}
+       <path d="M66 100 q10 6 20 3" stroke="#5a4630" stroke-width="1.2" fill="none" opacity=".7"/>
+       <path d="M104 106 q8 -4 14 -2" stroke="#5a4630" stroke-width="1" fill="none" opacity=".6"/>
+       <path d="M84 78 l-6 -12 M96 76 l7 -13 M90 74 l1 -14" stroke="#6d8a52" stroke-width="1.4" opacity=".75"/>`;
+  }
+  return `<rect x="58" y="54" width="64" height="62" rx="4" fill="#12161b" stroke="#2b323b"/>
+    <path d="M72 85h36M90 67v36" stroke="#454e5a" stroke-width="3" stroke-linecap="round"/>`;
+}
+
+function scene(accent,id,p){
+  return `<defs>
+    <radialGradient id="a${id}" cx="50%" cy="24%" r="78%">
+      <stop offset="0%" stop-color="${accent}" stop-opacity=".72"/>
+      <stop offset="46%" stop-color="${accent}" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#04060a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pool${id}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${accent}" stop-opacity=".36"/>
+      <stop offset="100%" stop-color="${accent}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hor${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${accent}" stop-opacity=".20"/>
+      <stop offset="100%" stop-color="#000" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="vin${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity=".48"/>
+      <stop offset="38%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity=".76"/></linearGradient>
+    <filter id="bl${id}" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="17"/></filter>
+    <filter id="gr${id}" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency=".92" numOctaves="2" result="t"/>
+      <feColorMatrix in="t" type="saturate" values="0"/></filter>
+    ${defsFor(id,p)}
+  </defs>
+  <rect width="186" height="152" fill="#06080b"/>
+  <rect width="186" height="152" fill="url(#a${id})"/>
+  <ellipse cx="46" cy="30" rx="62" ry="42" fill="${accent}" opacity=".24" filter="url(#bl${id})"/>
+  <ellipse cx="146" cy="70" rx="48" ry="34" fill="${accent}" opacity=".16" filter="url(#bl${id})"/>
+  <path d="M0 108 Q93 94 186 110 L186 152 L0 152 Z" fill="url(#hor${id})"/>
+  <ellipse cx="93" cy="122" rx="58" ry="18" fill="url(#pool${id})"/>
+  <rect width="186" height="152" fill="url(#vin${id})"/>
+  <rect width="186" height="152" filter="url(#gr${id})" opacity=".06"/>`;
+}
+
+function motes(accent,id){
+  let s='',x=id*7919+17;
+  const rnd=()=>(x=(x*1103515245+12345)&0x7fffffff)/0x7fffffff;
+  for(let i=0;i<20;i++) s+=`<circle cx="${(rnd()*178+4).toFixed(1)}" cy="${(rnd()*132+6).toFixed(1)}"
+    r="${(rnd()*1.5+.45).toFixed(2)}" fill="${accent}" opacity="${(rnd()*.4+.12).toFixed(2)}"/>`;
+  return s;
+}
+
+/* A card the player cannot afford gets different ARTWORK, not just a dead button:
+   the same object in dead stone-grey, so the difference is legible at a glance. */
+function dimmed(p){
+  const g = h => {
+    const n=parseInt(h.slice(1),16), r=n>>16&255, g2=n>>8&255, b=n&255;
+    const l=Math.round(.299*r+.587*g2+.114*b), v=Math.max(14,Math.round(l*.62));
+    return '#'+[v,v+2,v+5].map(x=>Math.min(255,x).toString(16).padStart(2,'0')).join('');
+  };
+  const m=a=>a.map(g);
+  return {t:m(p.t),l:m(p.l),r:m(p.r),rim:g(p.rim),glow:g(p.glow)};
+}
+
+function art(kind,pal,accent,id,dim){
+  let p=PAL[pal]||PAL.iron;
+  if(dim){ p=dimmed(p); accent='#7d848e'; }
+  return `<svg viewBox="0 0 186 152" preserveAspectRatio="xMidYMid slice">
+    ${scene(accent,id,p)}${motes(accent,id)}
+    <ellipse cx="94" cy="126" rx="46" ry="9" fill="#000" opacity=".45"/>
+    ${object(kind,p,id)}</svg>`;
+}
+
+/* ============================================================================ rail */
+const ICO={
+  crate:'<path d="M2 4h8v6H2zM2 6.2h8M6 4v6" stroke="currentColor" fill="none" stroke-width="1.1"/>',
+  coin:'<circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M6 3.6v4.8" stroke="currentColor" stroke-width="1"/>',
+  anvil:'<path d="M2 4.6h8l-1.2 2H3.2zM4 6.6h4v2.2H4z" fill="currentColor"/>',
+  phone:'<rect x="3.2" y="1.2" width="5.6" height="9.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1"/>',
+  mail:'<rect x="1.6" y="2.6" width="8.8" height="6.8" fill="none" stroke="currentColor" stroke-width="1"/><path d="M1.6 3.3 6 6.4 10.4 3.3" stroke="currentColor" fill="none" stroke-width=".9"/>'
+};
+const RAIL=[
+  {t:'PHONE',ico:'phone'},{t:'MESSAGES',ico:'mail'},
+  {t:'COUNTERS',head:true,gap:true},
+  {t:'BUY CRATES',go:'crates',ico:'crate'},
+  {t:'SELL MATERIALS',go:'sell',ico:'coin'},
+  {t:'SALVAGE GEAR',go:'salvage',ico:'anvil'},
+  {t:'LOBBY PLUGINS',head:true,gap:true},
+  {t:'LOBBY MODERATION'},{t:'WORLD BUILDER'}
+];
+
+function drawRail(){
+  const r=document.getElementById('rail');
+  r.innerHTML=RAIL.map(n=>{
+    if(n.head) return `<div class="item head${n.gap?' gap':''}">${n.t}</div>`;
+    const on=n.go&&S.screen===n.go;
+    return `<div class="item${n.go?' live':''}${on?' on':''}" ${n.go?`data-go="${n.go}"`:''}>
+      ${n.ico?`<svg viewBox="0 0 12 12">${ICO[n.ico]}</svg>`:''}${n.t}</div>`;
+  }).join('');
+  r.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>show(el.dataset.go));
+}
+
+/* ============================================================================ cards */
+function cardsFor(screen){
+  if(screen==='counters') return [
+    {art:'crates',pal:'amber',accent:'#ffa03a',title:'BUY CRATES',
+     desc:'Four tiers. All of them always for sale.',btn:'OPEN COUNTER',chip:'4 TIERS',
+     chipGold:true,hero:true,ring:'rgba(255,160,58,.55)',act:()=>show('crates')},
+    {art:'materials',pal:'linen',accent:'#a8b98a',title:'SELL MATERIALS',
+     desc: sellables() ? 'Coins for thread, shards and odds and ends.'
+                       : 'Nothing to sell right now — you have no materials.',
+     btn:'OPEN COUNTER', chip: sellables() ? 'COINS' : 'EMPTY',
+     chipGold: !!sellables(), dim: !sellables(), ring:'rgba(217,189,131,.42)',
+     act:()=>show('sell')},
+    {art:'anvil',pal:'iron',accent:'#c27a4d',title:'SALVAGE GEAR',
+     desc: gearLeft() ? 'Weapons and armour come apart into thread.'
+                      : 'Nothing to break down right now — no weapons or armour left.',
+     btn:'OPEN COUNTER',chip: gearLeft() ? 'THREAD' : 'EMPTY', dim: !gearLeft(),
+     ring:'rgba(143,168,156,.42)',
+     act:()=>show('salvage')}
+  ];
+
+  if(screen==='crates') return CRATES.map(c=>{
+    const n=S.qty, total=c.cost*n, poor=S.coins<total;
+    const akey=c.k+'|'+n, armed=armedNow(akey);
+    return {
+      key:c.k,art:'crates',pal:c.pal,accent:(PAL[c.pal]||PAL.wood).glow,title:c.k,
+      desc:`${total.toLocaleString()} coins<br>${n>1?`${n} crates`:'1 crate'} · ${c.loot}`,
+      btn: armed?'CONFIRM · 3s':(n>1?`BUY ${n} · ${total.toLocaleString()}`:`BUY · ${total.toLocaleString()}`),
+      chip:c.tier,chipGold:!poor,dim:poor,sel:armed,armed,
+      need:poor?`${(total-S.coins).toLocaleString()}`:null,
+      act:()=>{
+        if(poor) return say(`Not enough coins. You need ${(total-S.coins).toLocaleString()} more.`,true);
+        armOrGo(akey,()=>{
+          S.coins-=total; draw();
+          say(n>1 ? `Bought ${n} × ${c.k} · ${c.loot} each.` : `Bought 1 × ${c.k} · ${c.loot}.`);
+        });
+      }
+    };
+  });
+
+  if(screen==='sell'){
+   const list = ITEMS.filter(it=>!S.soldOut[it.slot] && !isGear(it));
+   if(!list.length) return [{empty:true,art:'materials',pal:'linen',accent:'#d9bd83',
+     title:'NOTHING TO SELL',
+     body:'You have no materials left. The exchange buys thread, shards and odds and ends — '+ 
+          'weapons and armour are not bought here, they are salvaged at the other counter.'}];
+   return list.map(it=>{
+    const gear=isGear(it),woven=it.kind!=='unwoven';
+    const price=woven&&!gear?floor(it):0, k='sell'+it.slot, armed=armedNow(k);
+    return {
+      key:k,art:it.art,pal:it.pal,accent:it.accent,title:it.name,
+      desc: woven?`T${it.tier} · ${it.amount||it.thread} ${it.kind==='bossmat'?'shard':'thread'} · floor ${price} coins`
+           :`${it.amount}x · not made by the game`,
+      btn: !woven?'NOT WOVEN':armed?'CONFIRM · 3s':'SELL · '+price,
+      refused:!woven,sel:armed,armed:armed,woven,chip:'SLOT '+it.slot,
+      act:()=>{
+        if(gear) return say('Weapons and armour are not bought here. Take it to Salvage.',true);
+        if(!woven) return say('That was not made by the game, so it cannot become coins.',true);
+        armOrGo(k,()=>{
+          S.soldOut[it.slot]=true;S.coins+=price;draw();
+          say(`Sold ${it.name} for ${price} coins.`);
+        });
+      }
+    };
+   });
+  }
+
+
+  if(screen==='salvage'){
+    const out=ITEMS.filter(it=>!S.salvaged[it.slot] && isGear(it)).map(it=>{
+      const gear=isGear(it),t=gear?salvOf(it):0,loss=gear?it.thread-t:0;
+      const k='salv'+it.slot, armed=armedNow(k);
+      return {
+        key:k,art:it.art,pal:it.pal,accent:gear?it.accent:'#4e555f',title:it.name,
+        desc: `yields ${t} thread${loss?` · ${loss} thread lost`:''}`,
+        btn: armed?'CONFIRM · 3s':'SALVAGE',
+        refused:!gear,sel:armed,armed:armed,chip:'SLOT '+it.slot,
+        act:()=>{
+          if(!gear) return say('Only weapons and armour break down. Everything else sells at the other counter.',true);
+          armOrGo(k,()=>{
+            S.armed=null;S.salvaged[it.slot]=true;S.thread+=t;draw();
+            say(`Salvaged ${it.name}. +${t} thread${loss?`, ${loss} lost`:''}.`);
+          });
+        }
+      };
+    });
+    /*  Nothing left to break down is a MESSAGE, not an empty card.             */
+    if(!out.length) return [{empty:true,art:'anvil',pal:'iron',accent:'#c27a4d',
+      title:'NOTHING TO SALVAGE',
+      body:'Every piece of gear you own has already been broken down. Salvage only takes '+
+           'weapons and armour — bring some next time and it becomes thread.'}];
+    return out;
+  }
+  return [];
+}
+
+const HEAD={
+  counters:['CHOOSE A COUNTER','THE EXCHANGE STEWARD'],
+  crates:['BUY CRATES','COINS IN · CRATES OUT'],
+  sell:['SELL MATERIALS','COINS · NO GEAR'],
+  salvage:['SALVAGE GEAR','THREAD BACK']
+};
+const BAR={
+  counters:'Select a counter.',
+  crates:'Buy crates with coins.',
+  sell:'Sell materials for coins.',
+  salvage:'Salvage gear for thread.'
+};
+
+/* ============================================================================ carousel */
+let view = { items:[], idx:0, per:3, pos:0 };
+
+function measure(){
+  const host = document.querySelector('.stage');
+  const w = Math.max(0, host.clientWidth - 2 * (30 + 14) - 12);  // arrows + side padding
+  const cw = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--card-w')) || 186;
+  const gap = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--gap')) || 16;
+  return { w, cw, gap };
+}
+
+function layout(){
+  const {w,cw,gap} = measure();
+  const n = view.items.length;
+  // Never show a half card: pick the largest count that fits, and size the
+  // viewport to exactly those cards so nothing is clipped by the edge.
+  let per = Math.max(1, Math.floor((w + gap) / (cw + gap)));
+  per = Math.min(per, Math.max(1, n));
+  view.per = per;
+  const vp = document.getElementById('viewport');
+  vp.style.width = (per * cw + (per - 1) * gap + 10) + 'px';   // + the 5px side padding
+  view.pos = Math.max(0, Math.min(view.pos, Math.max(0, n - per)));
+  const shift = view.pos * (cw + gap);
+  /* translate only — never a rotation, or clicks stop matching what is drawn */
+  document.getElementById('row').style.transform = `translateX(${-shift}px)`;
+
+
+  const overflow = view.items.length > view.per;
+  ['prev','next'].forEach(id => document.getElementById(id).classList.toggle('hide', !overflow));
+  document.getElementById('prev').disabled = view.pos <= 0;
+  document.getElementById('next').disabled = view.pos >= view.items.length - view.per;
+  document.getElementById('fadeL').classList.toggle('on', overflow && view.pos > 0);
+  document.getElementById('fadeR').classList.toggle('on', overflow && view.pos < view.items.length - view.per);
+
+  // pips: one per card, showing which are in view
+  const pips = document.getElementById('pips');
+  pips.innerHTML = view.items.map((_,i)=>
+    `<i class="${i>=view.pos && i<view.pos+view.per ? 'on':''}"></i>`).join('');
+  document.getElementById('cnt').textContent =
+    `${view.pos+1}–${Math.min(view.pos+view.per, view.items.length)} / ${view.items.length}`;
+}
+
+function draw(){
+  const h=HEAD[S.screen];
+  document.getElementById('hdr').textContent=h[0];
+  document.getElementById('sub').textContent=h[1];
+
+  /* the quantity chooser belongs to the crate counter only */
+  const bar=document.getElementById('qtybar');
+  bar.classList.toggle('on', S.screen==='crates');
+  if(S.screen==='crates'){
+    const seg=document.getElementById('seg');
+    const sig=QTYS.join(',')+':'+S.qty;
+    if(seg.dataset.sig!==sig){
+      seg.dataset.sig=sig;
+      seg.innerHTML=QTYS.map(n=>`<button type="button" data-q="${n}" class="${n===S.qty?'on':''}"
+        aria-pressed="${n===S.qty}">&times;${n}</button>`).join('');
+      seg.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();setQty(+b.dataset.q);});
+    }
+    const cheapest=Math.min(...CRATES.map(c=>c.cost*S.qty));
+    document.getElementById('qtynote').textContent =
+      S.coins>=cheapest ? '' : 'you can afford none at this size';
+  }
+
+  const cards=cardsFor(S.screen);
+  /*  `cards.length===1 && cards[0].empty` yields undefined (not false) for a
+      normal single card, and classList.toggle(name, undefined) FLIPS the class
+      instead of clearing it. That is why a one-card counter flickered between a
+      card and the empty message. Force it to a boolean.                      */
+  const blank = cards.length===1 && !!cards[0].empty;
+  document.getElementById('empty').classList.toggle('on', blank);
+  document.querySelector('.carousel').style.display = blank ? 'none' : '';
+  if(blank){
+    const e=cards[0];
+    document.getElementById('eicon').innerHTML=art(e.art,e.pal,e.accent,7,true);
+    document.getElementById('etitle').textContent=e.title;
+    document.getElementById('ebody').textContent=e.body;
+    document.getElementById('eback').onclick=ev=>{ev.stopPropagation();show('counters');};
+    document.getElementById('cfootL').textContent =
+      S.screen==='sell' ? 'MATERIALS ONLY · GEAR IS REFUSED' : 'GEAR ONLY · MATERIALS ARE REFUSED';
+    document.getElementById('pips').innerHTML='';
+    document.getElementById('cnt').textContent='';
+    document.getElementById('prev').classList.add('hide');
+    document.getElementById('next').classList.add('hide');
+    document.getElementById('coins').textContent=S.coins.toLocaleString();
+    document.getElementById('thread').textContent=S.thread;
+    drawRail();
+    return;
+  }
+  view.items=cards; view.idx=0;
+  view.pos=Math.max(0,Math.min(view.pos,Math.max(0,cards.length-3)));
+
+  const row=document.getElementById('row');
+  row.innerHTML=cards.map((c,i)=>{
+    const id=100+i*7+((c.key||'').length*3);
+    const live = c.live !== false && !c.refused && !c.dim;   // one source of truth
+    const state = c.sel ? ' sel' : live ? ' usable' : ' refused';
+    const heroCls = (c.hero ? ' hero' : '') + (c.ring ? ' ringed' : '');
+    return `<div class="card${state}${c.dim?' dimmed':''}${heroCls}" data-i="${i}"
+      ${c.ring?`style="--ring:${c.ring}"`:''}>
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner bl"></span><span class="corner br"></span>
+      <div class="art">
+        ${art(c.art,c.pal,c.accent,id,!live)}
+        ${c.chip?`<div class="chip tr${c.chipGold?' gold':''}">${c.chip}</div>`:''}
+        ${c.need?`<div class="need">SHORT ${c.need}</div>`:''}
+      </div>
+      <div class="meta">
+        <div class="t">${c.title}</div>
+        <div class="d">${c.desc}</div>
+        <button class="b">${c.btn}${c.armed?'<span class="cd"><i></i></span>':''}</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  row.querySelectorAll('.card').forEach(el=>{
+    const c=cards[+el.dataset.i];
+    el.querySelector('.b').onclick=e=>{e.stopPropagation();c.act();};
+    el.onclick=()=>c.act();
+  });
+
+  document.getElementById('coins').textContent=S.coins.toLocaleString();
+  document.getElementById('thread').textContent=S.thread;
+  document.getElementById('cfootL').textContent =
+    S.screen==='sell' ? 'MATERIALS ONLY · GEAR IS REFUSED'
+  : S.screen==='salvage' ? 'GEAR ONLY · MATERIALS ARE REFUSED'
+  : S.screen==='crates' ? 'FOUR TIERS · ALWAYS AVAILABLE'
+  : 'THREE COUNTERS';
+
+  drawRail();
+  layout();
+  requestAnimationFrame(layout);
+}
+
+function say(msg,warn,info){
+  const bar=document.getElementById('bar');
+  if(msg==null){bar.className='bar';bar.textContent=BAR[S.screen]||'';return;}
+  bar.className='bar'+(warn?' warn':info?' info':'');
+  bar.textContent=msg;
+}
+/*  Fit the fixed-size panel to the window. Everything inside keeps its design
+    geometry, so the card count per view can never change because of a resize. */
+function fit(){
+  const el=document.querySelector('.screen');
+  const pad=18;
+  const s=Math.min(1,(innerWidth-pad)/1120,(innerHeight-pad)/612);
+  el.style.transform = s<0.999 ? `scale(${s.toFixed(4)})` : '';
+  el.style.margin = s<0.999 ? `${Math.round((612*s-612)/2)}px ${Math.round((1120*s-1120)/2)}px` : '';
+}
+addEventListener('resize', fit);
+
+function show(screen){S.screen=screen;S.armed=null;view.pos=0;say(null);draw();}
+
+function setQty(n){
+  if(S.qty===n) return;
+  S.qty=n; S.armed=null;                       // a changed basket never inherits an armed confirm
+  draw();
+  say(`Quantity ×${n}.`);
+}
+
+/* controls */
+document.getElementById('prev').onclick=()=>{view.pos=Math.max(0,view.pos-1);layout();};
+document.getElementById('next').onclick=()=>{view.pos=Math.min(view.items.length-view.per,view.pos+1);layout();};
+
+let ksel=0;
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){document.getElementById('close').click();return;}
+  if(e.key==='ArrowRight'){document.getElementById('next').click();return;}
+  if(e.key==='ArrowLeft'){document.getElementById('prev').click();return;}
+  const n=parseInt(e.key,10);
+  if(n>=1&&n<=9){const c=view.items[n-1];if(c)c.act();}
+});
+window.addEventListener('resize',()=>{fit(); if(view.items.length)layout();});
+
+/*  A close/reopen must re-fit: the panel scales to the window, it does not re-flow. */
+document.getElementById('close').onclick=()=>{
+  view.items=[];view.per=0;view.pos=0;
+  document.getElementById('row').innerHTML='';
+  document.getElementById('hdr').textContent='THE EXCHANGE STEWARD';
+  document.getElementById('sub').textContent='HE FOLDS HIS ARMS AND WAITS';
+  document.getElementById('pips').innerHTML='';
+  document.getElementById('cnt').textContent='';
+  document.getElementById('cfootL').textContent='';
+  say('Menu closed.');
+};
+
+fit();
+draw();
+</script>
+</body>
+</html>

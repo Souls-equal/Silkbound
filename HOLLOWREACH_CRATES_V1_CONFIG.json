@@ -1,0 +1,302 @@
+{
+  "tiers": [
+    {
+      "quality": "Frayed",
+      "block": 1,
+      "unit_price": 40,
+      "unit_base": "Bone",
+      "unit_display": "FRAYED CRATE",
+      "chest_block": "Chest",
+      "totem_chest_chance": 0.005,
+      "weights": {
+        "coins": 28,
+        "thread": 14,
+        "armour": 12,
+        "needle": 0.05,
+        "attribute": 0.1,
+        "crate": 0.75,
+        "firstStitch": 0.0,
+        "lastStitch": 0.0,
+        "empty": 45.1
+      },
+      "coin_stack": [
+        6,
+        14
+      ],
+      "thread_stack": [
+        1,
+        2
+      ],
+      "sword_bases": [
+        [
+          "Starter",
+          75
+        ],
+        [
+          "Stone",
+          22
+        ],
+        [
+          "Diamond",
+          2.8
+        ],
+        [
+          "Magmasteel",
+          0.2
+        ]
+      ],
+      "armour_bases": [
+        [
+          "Iron",
+          90
+        ],
+        [
+          "Diamond",
+          9.9
+        ],
+        [
+          "Magmasteel",
+          0.1
+        ]
+      ],
+      "crate_returns": [
+        [
+          "Even",
+          1
+        ]
+      ]
+    },
+    {
+      "quality": "Even",
+      "block": 2,
+      "unit_price": 180,
+      "unit_base": "Fur",
+      "unit_display": "EVEN CRATE",
+      "chest_block": "Chest",
+      "totem_chest_chance": 0.01,
+      "weights": {
+        "coins": 26,
+        "thread": 14,
+        "armour": 15,
+        "needle": 0.1,
+        "attribute": 0.25,
+        "crate": 1.0,
+        "firstStitch": 0.0,
+        "lastStitch": 0.0,
+        "empty": 43.65
+      },
+      "coin_stack": [
+        30,
+        66
+      ],
+      "thread_stack": [
+        2,
+        3
+      ],
+      "sword_bases": [
+        [
+          "Starter",
+          55
+        ],
+        [
+          "Stone",
+          35
+        ],
+        [
+          "Diamond",
+          9
+        ],
+        [
+          "Magmasteel",
+          1
+        ]
+      ],
+      "armour_bases": [
+        [
+          "Iron",
+          80
+        ],
+        [
+          "Diamond",
+          19.8
+        ],
+        [
+          "Magmasteel",
+          0.2
+        ]
+      ],
+      "crate_returns": [
+        [
+          "Fine",
+          1
+        ]
+      ]
+    },
+    {
+      "quality": "Fine",
+      "block": 3,
+      "unit_price": 820,
+      "unit_base": "Diamond Fragment",
+      "unit_display": "FINE CRATE",
+      "chest_block": "Chest",
+      "totem_chest_chance": 0.05,
+      "weights": {
+        "coins": 24,
+        "thread": 13,
+        "armour": 18,
+        "needle": 0.2,
+        "attribute": 0.5,
+        "crate": 0.75,
+        "firstStitch": 0.15,
+        "lastStitch": 0.0,
+        "empty": 43.4
+      },
+      "coin_stack": [
+        150,
+        325
+      ],
+      "thread_stack": [
+        3,
+        5
+      ],
+      "sword_bases": [
+        [
+          "Starter",
+          30
+        ],
+        [
+          "Stone",
+          35
+        ],
+        [
+          "Diamond",
+          32
+        ],
+        [
+          "Magmasteel",
+          3
+        ]
+      ],
+      "armour_bases": [
+        [
+          "Iron",
+          65
+        ],
+        [
+          "Diamond",
+          34.65
+        ],
+        [
+          "Magmasteel",
+          0.35
+        ]
+      ],
+      "crate_returns": [
+        [
+          "Flawless",
+          0.5
+        ],
+        [
+          "Even",
+          0.5
+        ]
+      ]
+    },
+    {
+      "quality": "Flawless",
+      "block": 4,
+      "unit_price": 4000,
+      "unit_base": "Gold Fragment",
+      "unit_display": "FLAWLESS CRATE",
+      "chest_block": "Iron Chest",
+      "totem_chest_chance": 0.15,
+      "weights": {
+        "coins": 22,
+        "thread": 12,
+        "armour": 20,
+        "needle": 0.5,
+        "attribute": 1.0,
+        "crate": 1.0,
+        "firstStitch": 0.25,
+        "lastStitch": 0.1,
+        "empty": 43.15
+      },
+      "coin_stack": [
+        800,
+        1700
+      ],
+      "thread_stack": [
+        4,
+        8
+      ],
+      "sword_bases": [
+        [
+          "Starter",
+          15
+        ],
+        [
+          "Stone",
+          25
+        ],
+        [
+          "Diamond",
+          55
+        ],
+        [
+          "Magmasteel",
+          5
+        ]
+      ],
+      "armour_bases": [
+        [
+          "Iron",
+          50
+        ],
+        [
+          "Diamond",
+          49.5
+        ],
+        [
+          "Magmasteel",
+          0.5
+        ]
+      ],
+      "crate_returns": [
+        [
+          "Flawless",
+          0.5
+        ],
+        [
+          "Fine",
+          0.5
+        ]
+      ]
+    }
+  ],
+  "sword_items": {
+    "Starter": "Wood Sword",
+    "Stone": "Stone Sword",
+    "Diamond": "Diamond Sword",
+    "Magmasteel": "Moonstone Sword"
+  },
+  "armour_items": {
+    "Iron": "Iron",
+    "Diamond": "Diamond",
+    "Magmasteel": "Moonstone"
+  },
+  "armour_pieces": [
+    "Helmet",
+    "Chestplate",
+    "Leggings",
+    "Boots",
+    "Gauntlets"
+  ],
+  "attributes": [
+    "Lined",
+    "Vented",
+    "Lightened",
+    "Reinforced",
+    "Grained",
+    "Biased"
+  ]
+}

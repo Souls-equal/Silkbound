@@ -1,0 +1,541 @@
+{
+  "generatedAt": "2026-11-10T06:54:55.552Z",
+  "openingsPerQuality": 40000,
+  "checks": [
+    {
+      "name": "world code defines all four callbacks",
+      "pass": true
+    },
+    {
+      "name": "probe exposes four quality blocks",
+      "pass": true,
+      "detail": "Frayed,Even,Fine,Flawless"
+    },
+    {
+      "name": "load logged four block banners",
+      "pass": true,
+      "detail": "4 banners"
+    },
+    {
+      "name": "each quality carries its own weight table",
+      "pass": true
+    },
+    {
+      "name": "Frayed: chest block placed and registered",
+      "pass": true,
+      "detail": "Chest at 10 65 7"
+    },
+    {
+      "name": "Frayed: 10 matching units held before opening",
+      "pass": true,
+      "detail": "held 10"
+    },
+    {
+      "name": "Frayed: open is allowed when paid",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "Frayed: exactly 10 units consumed",
+      "pass": true,
+      "detail": "10 → 0"
+    },
+    {
+      "name": "Frayed: nothing granted to inventory by the opening",
+      "pass": true,
+      "detail": "no giveItem calls"
+    },
+    {
+      "name": "Frayed: all 36 slots addressed",
+      "pass": true,
+      "detail": "0 rejected writes"
+    },
+    {
+      "name": "Frayed: loot physically present in the chest",
+      "pass": true,
+      "detail": "16/36 slots occupied"
+    },
+    {
+      "name": "Frayed: every occupied slot is a real Bloxd item",
+      "pass": true
+    },
+    {
+      "name": "Frayed: every item carries a Hollowreach display name",
+      "pass": true
+    },
+    {
+      "name": "Frayed: opening without units is refused",
+      "pass": true,
+      "detail": "preventOpen"
+    },
+    {
+      "name": "Frayed: refusal names the missing units",
+      "pass": true,
+      "detail": "FRAYED CRATE · you need 10 FRAYED CRATE units to open this. You are holding 0."
+    },
+    {
+      "name": "Frayed: other chests are ignored",
+      "pass": true
+    },
+    {
+      "name": "Even: chest block placed and registered",
+      "pass": true,
+      "detail": "Chest at 10 65 7"
+    },
+    {
+      "name": "Even: 10 matching units held before opening",
+      "pass": true,
+      "detail": "held 10"
+    },
+    {
+      "name": "Even: open is allowed when paid",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "Even: exactly 10 units consumed",
+      "pass": true,
+      "detail": "10 → 0"
+    },
+    {
+      "name": "Even: nothing granted to inventory by the opening",
+      "pass": true,
+      "detail": "no giveItem calls"
+    },
+    {
+      "name": "Even: all 36 slots addressed",
+      "pass": true,
+      "detail": "0 rejected writes"
+    },
+    {
+      "name": "Even: loot physically present in the chest",
+      "pass": true,
+      "detail": "21/36 slots occupied"
+    },
+    {
+      "name": "Even: every occupied slot is a real Bloxd item",
+      "pass": true
+    },
+    {
+      "name": "Even: every item carries a Hollowreach display name",
+      "pass": true
+    },
+    {
+      "name": "Even: opening without units is refused",
+      "pass": true,
+      "detail": "preventOpen"
+    },
+    {
+      "name": "Even: refusal names the missing units",
+      "pass": true,
+      "detail": "EVEN CRATE · you need 10 EVEN CRATE units to open this. You are holding 0."
+    },
+    {
+      "name": "Even: other chests are ignored",
+      "pass": true
+    },
+    {
+      "name": "Fine: chest block placed and registered",
+      "pass": true,
+      "detail": "Chest at 10 65 7"
+    },
+    {
+      "name": "Fine: 10 matching units held before opening",
+      "pass": true,
+      "detail": "held 10"
+    },
+    {
+      "name": "Fine: open is allowed when paid",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "Fine: exactly 10 units consumed",
+      "pass": true,
+      "detail": "10 → 0"
+    },
+    {
+      "name": "Fine: nothing granted to inventory by the opening",
+      "pass": true,
+      "detail": "no giveItem calls"
+    },
+    {
+      "name": "Fine: all 36 slots addressed",
+      "pass": true,
+      "detail": "0 rejected writes"
+    },
+    {
+      "name": "Fine: loot physically present in the chest",
+      "pass": true,
+      "detail": "18/36 slots occupied"
+    },
+    {
+      "name": "Fine: every occupied slot is a real Bloxd item",
+      "pass": true
+    },
+    {
+      "name": "Fine: every item carries a Hollowreach display name",
+      "pass": true
+    },
+    {
+      "name": "Fine: opening without units is refused",
+      "pass": true,
+      "detail": "preventOpen"
+    },
+    {
+      "name": "Fine: refusal names the missing units",
+      "pass": true,
+      "detail": "FINE CRATE · you need 10 FINE CRATE units to open this. You are holding 0."
+    },
+    {
+      "name": "Fine: other chests are ignored",
+      "pass": true
+    },
+    {
+      "name": "Flawless: chest block placed and registered",
+      "pass": true,
+      "detail": "Iron Chest at 10 65 7"
+    },
+    {
+      "name": "Flawless: 10 matching units held before opening",
+      "pass": true,
+      "detail": "held 10"
+    },
+    {
+      "name": "Flawless: open is allowed when paid",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "Flawless: exactly 10 units consumed",
+      "pass": true,
+      "detail": "10 → 0"
+    },
+    {
+      "name": "Flawless: nothing granted to inventory by the opening",
+      "pass": true,
+      "detail": "no giveItem calls"
+    },
+    {
+      "name": "Flawless: all 36 slots addressed",
+      "pass": true,
+      "detail": "0 rejected writes"
+    },
+    {
+      "name": "Flawless: loot physically present in the chest",
+      "pass": true,
+      "detail": "22/36 slots occupied"
+    },
+    {
+      "name": "Flawless: every occupied slot is a real Bloxd item",
+      "pass": true
+    },
+    {
+      "name": "Flawless: every item carries a Hollowreach display name",
+      "pass": true
+    },
+    {
+      "name": "Flawless: opening without units is refused",
+      "pass": true,
+      "detail": "preventOpen"
+    },
+    {
+      "name": "Flawless: refusal names the missing units",
+      "pass": true,
+      "detail": "FLAWLESS CRATE · you need 10 FLAWLESS CRATE units to open this. You are holding 0."
+    },
+    {
+      "name": "Flawless: other chests are ignored",
+      "pass": true
+    },
+    {
+      "name": "Frayed: empty-slot rate matches doc",
+      "pass": true,
+      "detail": "observed 45.13% vs expected 45.09%"
+    },
+    {
+      "name": "Frayed: totem chest-rate within tolerance",
+      "pass": true,
+      "detail": "observed 0.479% vs target 0.5%"
+    },
+    {
+      "name": "Even: empty-slot rate matches doc",
+      "pass": true,
+      "detail": "observed 43.62% vs expected 43.64%"
+    },
+    {
+      "name": "Even: totem chest-rate within tolerance",
+      "pass": true,
+      "detail": "observed 1.099% vs target 1%"
+    },
+    {
+      "name": "Fine: empty-slot rate matches doc",
+      "pass": true,
+      "detail": "observed 43.40% vs expected 43.34%"
+    },
+    {
+      "name": "Fine: totem chest-rate within tolerance",
+      "pass": true,
+      "detail": "observed 4.968% vs target 5%"
+    },
+    {
+      "name": "Flawless: empty-slot rate matches doc",
+      "pass": true,
+      "detail": "observed 42.94% vs expected 42.96%"
+    },
+    {
+      "name": "Flawless: totem chest-rate within tolerance",
+      "pass": true,
+      "detail": "observed 14.955% vs target 15%"
+    },
+    {
+      "name": "Frayed / Even / Fine place a standard Chest",
+      "pass": true,
+      "detail": "Chest, Chest, Chest"
+    },
+    {
+      "name": "Flawless places an Iron Chest",
+      "pass": true,
+      "detail": "Iron Chest"
+    },
+    {
+      "name": "no Moonstone Chest is ever placed",
+      "pass": true,
+      "detail": "Chest, Chest, Chest, Iron Chest"
+    },
+    {
+      "name": "a refused Iron Chest falls back to a standard Chest",
+      "pass": true,
+      "detail": "Chest"
+    },
+    {
+      "name": "the fallback is explained to the player",
+      "pass": true,
+      "detail": "This world will not take a Iron Chest here; using a standard Chest instead."
+    },
+    {
+      "name": "unlock is a real command handled by the block",
+      "pass": true,
+      "detail": "returned true"
+    },
+    {
+      "name": "chest really has loot in it before unlock",
+      "pass": true,
+      "detail": "15 slots"
+    },
+    {
+      "name": "unlock refuses while the chest still holds loot",
+      "pass": true,
+      "detail": "Chest still holds 15 item slots — take everything out first. Replacing a chest destroys its contents, so I will not do it."
+    },
+    {
+      "name": "unlock re-places the block after the chest is emptied",
+      "pass": true,
+      "detail": "Iron Chest"
+    },
+    {
+      "name": "unlock clears the stale passkey block data",
+      "pass": true,
+      "detail": "null"
+    },
+    {
+      "name": "unlock tells the player what the block data was",
+      "pass": true,
+      "detail": "Reset the Iron Chest at 10 65 7. Block data was {\"persisted\":{\"shared\":{\"passkeyLastUpdated\":123456,\"ownerDbId\":\"p1\"}}}, now empty."
+    },
+    {
+      "name": "capacity 27: opening still succeeds",
+      "pass": true
+    },
+    {
+      "name": "capacity 27: nothing written outside the chest",
+      "pass": true,
+      "detail": "12 occupied"
+    },
+    {
+      "name": "capacity 27: overflow is counted, not silently dropped",
+      "pass": true,
+      "detail": "capacity 27, overflow 9"
+    },
+    {
+      "name": "capacity 27: player is warned in chat",
+      "pass": true,
+      "detail": "FLAWLESS CRATE OPENED · -10 units · 3909 coins · 16 thread · 4 armour · 1 attribute · 1 first stitch · WARNING: chest holds only 27 slots; 9 rolled slots had no room"
+    },
+    {
+      "name": "capacity 54: opening still succeeds",
+      "pass": true
+    },
+    {
+      "name": "capacity 54: nothing written outside the chest",
+      "pass": true,
+      "detail": "18 occupied"
+    },
+    {
+      "name": "capacity 54: overflow is counted, not silently dropped",
+      "pass": true,
+      "detail": "capacity 36, overflow 0"
+    },
+    {
+      "name": "generated file splits into four blocks",
+      "pass": true,
+      "detail": "4 blocks"
+    },
+    {
+      "name": "Frayed: loads alone",
+      "pass": true
+    },
+    {
+      "name": "Frayed: opens alone and writes its chest alone",
+      "pass": true,
+      "detail": "occupancy 17/36"
+    },
+    {
+      "name": "Frayed: ignores another quality's build command",
+      "pass": true,
+      "detail": "returned false"
+    },
+    {
+      "name": "Even: loads alone",
+      "pass": true
+    },
+    {
+      "name": "Even: opens alone and writes its chest alone",
+      "pass": true,
+      "detail": "occupancy 24/36"
+    },
+    {
+      "name": "Even: ignores another quality's build command",
+      "pass": true,
+      "detail": "returned false"
+    },
+    {
+      "name": "Fine: loads alone",
+      "pass": true
+    },
+    {
+      "name": "Fine: opens alone and writes its chest alone",
+      "pass": true,
+      "detail": "occupancy 20/36"
+    },
+    {
+      "name": "Fine: ignores another quality's build command",
+      "pass": true,
+      "detail": "returned false"
+    },
+    {
+      "name": "Flawless: loads alone",
+      "pass": true
+    },
+    {
+      "name": "Flawless: opens alone and writes its chest alone",
+      "pass": true,
+      "detail": "occupancy 20/36"
+    },
+    {
+      "name": "Flawless: ignores another quality's build command",
+      "pass": true,
+      "detail": "returned false"
+    }
+  ],
+  "stats": {
+    "Frayed": {
+      "quality": "Frayed",
+      "openings": 40000,
+      "meanCoins": 100.6312,
+      "meanThread": 7.574575,
+      "meanArmour": 4.3113,
+      "meanNeedle": 0.0175,
+      "meanAttribute": 0.03675,
+      "meanCrateUnit": 0.273675,
+      "meanFS": 0,
+      "meanLS": 0,
+      "totemChestPct": 0.4788816905842874,
+      "expectedTotemPct": 0.5,
+      "emptySlotRate": 0.4512673611111111,
+      "expectedEmpty": 0.45093720836150253,
+      "magSwordChestPct": 0.007499726568804821,
+      "magArmourChestPct": 0.39922320074874396,
+      "bankedUnits": 0
+    },
+    "Even": {
+      "quality": "Even",
+      "openings": 40000,
+      "meanCoins": 449.021775,
+      "meanThread": 12.6075,
+      "meanArmour": 5.409,
+      "meanNeedle": 0.036425,
+      "meanAttribute": 0.090475,
+      "meanCrateUnit": 0.35665,
+      "meanFS": 0,
+      "meanLS": 0,
+      "totemChestPct": 1.0990850576001465,
+      "expectedTotemPct": 1,
+      "emptySlotRate": 0.4362465277777778,
+      "expectedEmpty": 0.4363781566864319,
+      "magSwordChestPct": 0.04249122079280632,
+      "magArmourChestPct": 1.0941383732648413,
+      "bankedUnits": 0
+    },
+    "Fine": {
+      "quality": "Fine",
+      "openings": 40000,
+      "meanCoins": 2048.77725,
+      "meanThread": 18.72045,
+      "meanArmour": 6.445825,
+      "meanNeedle": 0.07015,
+      "meanAttribute": 0.181575,
+      "meanCrateUnit": 0.268125,
+      "meanFS": 0.0541,
+      "meanLS": 0,
+      "totemChestPct": 4.968431808376672,
+      "expectedTotemPct": 5,
+      "emptySlotRate": 0.4339527777777778,
+      "expectedEmpty": 0.433382071161169,
+      "magSwordChestPct": 0.23473174363880522,
+      "magArmourChestPct": 2.1031951805368876,
+      "bankedUnits": 0
+    },
+    "Flawless": {
+      "quality": "Flawless",
+      "openings": 40000,
+      "meanCoins": 9872.4206,
+      "meanThread": 25.772075,
+      "meanArmour": 7.15955,
+      "meanNeedle": 0.179025,
+      "meanAttribute": 0.3631,
+      "meanCrateUnit": 0.35635,
+      "meanFS": 0.088875,
+      "meanLS": 0.036075,
+      "totemChestPct": 14.954935895146626,
+      "expectedTotemPct": 15,
+      "emptySlotRate": 0.42944375,
+      "expectedEmpty": 0.4295564204163456,
+      "magSwordChestPct": 0.8812032424526328,
+      "magArmourChestPct": 3.4821712705152885,
+      "bankedUnits": 0
+    }
+  },
+  "totals": {
+    "Frayed": {
+      "known": 157.467275,
+      "cost": 400,
+      "pct": 39.36681875
+    },
+    "Even": {
+      "known": 754.082275,
+      "cost": 1800,
+      "pct": 41.89345972222222
+    },
+    "Fine": {
+      "known": 2627.87895,
+      "cost": 8200,
+      "pct": 32.047304268292685
+    },
+    "Flawless": {
+      "known": 10756.996175,
+      "cost": 40000,
+      "pct": 26.8924904375
+    }
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "slots": 36,
+  "units_per_open": 10,
+  "note": "authored in chest terms, back-solved per slot; see POOL_AUDIT_V2.md",
+  "tiers": [
+    {
+      "quality": "Frayed",
+      "crate_tier": 1,
+      "unit_price": 40,
+      "unit_base": "Bone",
+      "chest_block": "Chest",
+      "chest_cost": 400,
+      "totem_chest_chance": 0.005,
+      "weights": {
+        "coins": 86.885,
+        "thread": 2.6523,
+        "armour": 1.6472,
+        "needle": 0.042,
+        "attribute": 0.0846,
+        "key": 0.3545,
+        "firstStitch": 0.0,
+        "lastStitch": 0.0,
+        "empty": 8.3345
+      },
+      "coin_stack": [
+        4,
+        9
+      ],
+      "thread_stack": [
+        1,
+        2
+      ],
+      "sword_bases": [
+        [
+          "Starter",
+          75
+        ],
+        [
+          "Stone",
+          22
+        ],
+        [
+          "Diamond",
+          2.8
+        ],
+        [
+          "Magmasteel",
+          0.2
+        ]
+      ],
+      "armour_bases": [
+        [
+          "Iron",
+          90
+        ],
+        [
+          "Diamond",
+          9.9
+        ],
+        [
+          "Magmasteel",
+          0.1
+        ]
+      ],
+      "key_returns": [
+        [
+          "Tier 2",
+          1
+        ]
+      ],
+      "gear": {
+        "needles": [
+          {
+            "base": "Starter",
+            "chance": 0.011251555045033168
+          },
+          {
+            "base": "Stone",
+            "chance": 0.0033004561465430626
+          },
+          {
+            "base": "Diamond",
+            "chance": 0.0004200580550145716
+          },
+          {
+            "base": "Magmasteel",
+            "chance": 3.0004146786755117e-05
+          }
+        ],
+        "armour": [
+          {
+            "base": "Iron",
+            "chance": 0.40504154962189964
+          },
+          {
+            "base": "Diamond",
+            "chance": 0.04455457045840896
+          },
+          {
+            "base": "Magmasteel",
+            "chance": 0.00045004616624655516
+          }
+        ],
+        "keys": [
+          {
+            "tier": "Tier 2",
+            "chance": 0.12001569206855567
+          }
+        ]
+      },
+      "chest_chance": {
+        "coins": 1.0,
+        "thread": 0.620052,
+        "armour": 0.450046,
+        "needle": 0.015002,
+        "attribute": 0.030004,
+        "key": 0.120016,
+        "firstStitch": 0.0,
+        "lastStitch": 0.0,
+        "empty": 0.956407,
+        "totem": 0.005
+      },
+      "mean_slots": {
+        "coins": 31.2786,
+        "thread": 0.9548,
+        "armour": 0.593,
+        "needle": 0.0151,
+        "attribute": 0.0305,
+        "key": 0.1276,
+        "firstStitch": 0.0,
+        "lastStitch": 0.0,
+        "empty": 3.0004,
+        "totem": 0.005
+      }
+    },
+    {
+      "quality": "Even",
+      "crate_tier": 2,
+      "unit_price": 180,
+      "unit_base": "Fur",
+      "chest_block": "Chest",
+      "chest_cost": 1800,
+      "totem_chest_chance": 0.01,
+      "weights": {
+        "coins": 86.819,
+        "thread": 3.1164,
+        "armour": 2.3816,
+        "needle": 0.0846,
+        "attribute": 0.2014,
+        "key": 0.4505,
+        "firstStitch": 0.0,
+        "lastStitch": 0.0,
+        "empty": 6.9464
+      },
+      "coin_stack": [
+        19,
+        39
+      ],
+      "thread_stack": [
+        2,
+        3
+      ],
+      "sword_bases": [
+        [
+          "Starter",
+          55
+        ],
+        [
+          "Stone",
+          35
+        ],
+        [
+          "Diamond",
+          9
+        ],
+        [
+          "Magmasteel",
+          1
+        ]
+      ],
+      "armour_bases": [
+        [
+          "Iron",
+          80
+        ],
+        [
+          "Diamond",
+          19.8
+        ],
+        [
+          "Magmasteel",
+          0.2
+        ]
+      ],
+      "key_returns": [
+        [
+          "Tier 3",
+          1
+        ]
+      ],
+      "gear": {
+        "needles": [
+          {
+            "base": "Starter",
+            "chance": 0.016504539140894572
+          },
+          {
+            "base": "Stone",
+            "chance": 0.010502888544205634
+          },
+          {
+            "base": "Diamond",
+            "chance": 0.0027007427685100203
+          },
+          {
+            "base": "Magmasteel",
+            "chance": 0.00030008252983444673
+          }
+        ],
+        "armour": [
+          {
+            "base": "Iron",
+            "chance": 0.4640823643248664
+          },
+          {
+            "base": "Diamond",
+            "chance": 0.11486038517040442
+          },
+          {
+            "base": "Magmasteel",
+            "chance": 0.0011602059108121658
+          }
+        ],
+        "keys": [
+          {
+            "tier": "Tier 3",
+            "chance": 0.15003865739958244
+          }
+        ]
+      },
+      "chest_chance": {
+        "coins": 1.0,
+        "thread": 0.680103,
+        "armour": 0.580103,
+        "needle": 0.030008,
+        "attribute": 0.070019,
+        "key": 0.150039,
+        "firstStitch": 0.0,
+        "lastStitch": 0.0,
+        "empty": 0.925115,
+        "totem": 0.01
+      },
+      "mean_slots": {
+        "coins": 31.2549,
+        "thread": 1.1219,
+        "armour": 0.8574,
+        "needle": 0.0305,
+        "attribute": 0.0725,
+        "key": 0.1622,
+        "firstStitch": 0.0,
+        "lastStitch": 0.0,
+        "empty": 2.5007,
+        "totem": 0.01
+      }
+    },
+    {
+      "quality": "Fine",
+      "crate_tier": 3,
+      "unit_price": 820,
+      "unit_base": "Diamond Fragment",
+      "chest_block": "Chest",
+      "chest_cost": 8200,
+      "totem_chest_chance": 0.05,
+      "weights": {
+        "coins": 86.3766,
+        "thread": 3.678,
+        "armour": 3.2938,
+        "needle": 0.172,
+        "attribute": 0.4187,
+        "key": 0.355,
+        "firstStitch": 0.1426,
+        "lastStitch": 0.0,
+        "empty": 5.5635
+      },
+      "coin_stack": [
+        89,
+        185
+      ],
+      "thread_stack": [
+        3,
+        5
+      ],
+      "sword_bases": [
+        [
+          "Starter",
+          30
+        ],
+        [
+          "Stone",
+          35
+        ],
+        [
+          "Diamond",
+          32
+        ],
+        [
+          "Magmasteel",
+          3
+        ]
+      ],
+      "armour_bases": [
+        [
+          "Iron",
+          65
+        ],
+        [
+          "Diamond",
+          34.65
+        ],
+        [
+          "Magmasteel",
+          0.35
+        ]
+      ],
+      "key_returns": [
+        [
+          "Tier 4",
+          0.5
+        ],
+        [
+          "Tier 2",
+          0.5
+        ]
+      ],
+      "gear": {
+        "needles": [
+          {
+            "base": "Starter",
+            "chance": 0.018024899424756744
+          },
+          {
+            "base": "Stone",
+            "chance": 0.02102904932888287
+          },
+          {
+            "base": "Diamond",
+            "chance": 0.019226559386407195
+          },
+          {
+            "base": "Magmasteel",
+            "chance": 0.0018024899424756745
+          }
+        ],
+        "armour": [
+          {
+            "base": "Iron",
+            "chance": 0.4553401204622922
+          },
+          {
+            "base": "Diamond",
+            "chance": 0.2427313103695142
+          },
+          {
+            "base": "Magmasteel",
+            "chance": 0.0024518314178738807
+          }
+        ],
+        "keys": [
+          {
+            "tier": "Tier 4",
+            "chance": 0.060080333594142554
+          },
+          {
+            "tier": "Tier 2",
+            "chance": 0.060080333594142554
+          }
+        ]
+      },
+      "chest_chance": {
+        "coins": 1.0,
+        "thread": 0.740508,
+        "armour": 0.700523,
+        "needle": 0.060083,
+        "attribute": 0.140185,
+        "key": 0.120161,
+        "firstStitch": 0.05007,
+        "lastStitch": 0.0,
+        "empty": 0.872638,
+        "totem": 0.05
+      },
+      "mean_slots": {
+        "coins": 31.0956,
+        "thread": 1.3241,
+        "armour": 1.1858,
+        "needle": 0.0619,
+        "attribute": 0.1507,
+        "key": 0.1278,
+        "firstStitch": 0.0513,
+        "lastStitch": 0.0,
+        "empty": 2.0029,
+        "totem": 0.0513
+      }
+    },
+    {
+      "quality": "Flawless",
+      "crate_tier": 4,
+      "unit_price": 4000,
+      "unit_base": "Gold Fragment",
+      "chest_block": "Iron Chest",
+      "chest_cost": 40000,
+      "totem_chest_chance": 0.15,
+      "weights": {
+        "coins": 84.6991,
+        "thread": 4.392,
+        "armour": 4.6727,
+        "needle": 0.4525,
+        "attribute": 0.7995,
+        "key": 0.4525,
+        "firstStitch": 0.2324,
+        "lastStitch": 0.1138,
+        "empty": 4.1855
+      },
+      "coin_stack": [
+        469,
+        974
+      ],
+      "thread_stack": [
+        4,
+        8
+      ],
+      "sword_bases": [
+        [
+          "Starter",
+          15
+        ],
+        [
+          "Stone",
+          25
+        ],
+        [
+          "Diamond",
+          55
+        ],
+        [
+          "Magmasteel",
+          5
+        ]
+      ],
+      "armour_bases": [
+        [
+          "Iron",
+          50
+        ],
+        [
+          "Diamond",
+          49.5
+        ],
+        [
+          "Magmasteel",
+          0.5
+        ]
+      ],
+      "key_returns": [
+        [
+          "Tier 4",
+          0.5
+        ],
+        [
+          "Tier 3",
+          0.5
+        ]
+      ],
+      "gear": {
+        "needles": [
+          {
+            "base": "Starter",
+            "chance": 0.022593933678396943
+          },
+          {
+            "base": "Stone",
+            "chance": 0.03765655613066157
+          },
+          {
+            "base": "Diamond",
+            "chance": 0.08284442348745547
+          },
+          {
+            "base": "Magmasteel",
+            "chance": 0.007531311226132315
+          }
+        ],
+        "armour": [
+          {
+            "base": "Iron",
+            "chance": 0.41071243542828045
+          },
+          {
+            "base": "Diamond",
+            "chance": 0.40660531107399767
+          },
+          {
+            "base": "Magmasteel",
+            "chance": 0.004107124354282805
+          }
+        ],
+        "keys": [
+          {
+            "tier": "Tier 4",
+            "chance": 0.07531311226132315
+          },
+          {
+            "tier": "Tier 3",
+            "chance": 0.07531311226132315
+          }
+        ]
+      },
+      "chest_chance": {
+        "coins": 1.0,
+        "thread": 0.801484,
+        "armour": 0.821425,
+        "needle": 0.150626,
+        "attribute": 0.25098,
+        "key": 0.150626,
+        "firstStitch": 0.080347,
+        "lastStitch": 0.040177,
+        "empty": 0.785454,
+        "totem": 0.15
+      },
+      "mean_slots": {
+        "coins": 30.4917,
+        "thread": 1.5811,
+        "armour": 1.6822,
+        "needle": 0.1629,
+        "attribute": 0.2878,
+        "key": 0.1629,
+        "firstStitch": 0.0837,
+        "lastStitch": 0.041,
+        "empty": 1.5068,
+        "totem": 0.1622
+      }
+    }
+  ]
+}

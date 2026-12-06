@@ -1,0 +1,411 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollowreach &middot; the five NPCs, 3D</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(1200px 720px at 50% -12%,#1d262f 0%,#0a0d10 62%);color:#ece6da;
+ font-family:"Iowan Old Style",Georgia,serif;padding:26px 22px 56px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1400px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:26px;letter-spacing:.15em;text-transform:uppercase;font-weight:600}
+h1 span{color:#d8a94a}
+.sub{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#7f8794;letter-spacing:.06em;margin-top:8px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;background:linear-gradient(180deg,#141a21,#0c1014);
+ border:1px solid #222b34;border-radius:12px;overflow:hidden}
+#stage{display:block;width:100%;height:540px;cursor:grab;touch-action:none;
+ background:radial-gradient(620px 340px at 50% 112%,#243039 0%,#0f151a 62%,#0a0e12 100%)}
+#stage:active{cursor:grabbing}
+.side{padding:18px 18px 16px;border-left:1px solid #222b34;display:flex;flex-direction:column;gap:12px}
+.side h2{font-size:17px;font-weight:600;letter-spacing:.02em}
+.tag{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.14em;color:#0d1115;background:#d8a94a;
+ padding:3px 7px;border-radius:3px;font-weight:700;align-self:flex-start;text-transform:uppercase}
+.note{font-size:12.5px;line-height:1.55;color:#b3aa9b}
+.quote{font-size:12.5px;line-height:1.5;color:#d8c9a4;font-style:italic;margin-bottom:-4px}
+.kv{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;
+ color:#7f8794;border-top:1px solid #1a2128;padding-top:8px}
+.kv b{color:#ffd98a;font-weight:500}
+.call{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;line-height:1.5;color:#6f8b84;word-break:break-all}
+.rows{margin-top:auto;display:flex;flex-direction:column;gap:3px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#8f8878;padding:5px 7px;
+ border-radius:4px;cursor:pointer;border:1px solid transparent}
+.row:hover{background:#151c23}
+.row.on{border-color:#4d3f1e;background:#1b1610;color:#e9e3d7}
+.row i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;color:#6d7784;letter-spacing:.08em}
+.ctrls{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#141a20;color:#cfc7b7;border:1px solid #2a3540;border-radius:5px;font:inherit;font-size:11px;
+ letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;cursor:pointer;transition:.15s}
+button:hover{border-color:#d8a94a;color:#ffd98a}
+button.on{border-color:#d8a94a;color:#ffd98a;background:#241b10}
+.sect{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #222b34;padding-bottom:9px;margin:32px 0 16px}
+.sect h2{font-size:13.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.sect .hint{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#6d7784}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(180deg,#131920,#0d1115);border:1px solid #222b34;border-radius:11px;overflow:hidden;
+ transition:border-color .18s,transform .18s}
+.card:hover{border-color:#3c4a57;transform:translateY(-2px)}
+.card.sel{border-color:#d8a94a;box-shadow:0 0 0 1px #d8a94a33}
+.art{position:relative;height:330px;
+ background:radial-gradient(360px 220px at 50% 108%,#27313a 0%,#131a20 62%,#0e1318 100%)}
+.art:after{content:"";position:absolute;left:50%;bottom:26px;width:180px;height:26px;transform:translateX(-50%);
+ background:radial-gradient(closest-side,#000000aa,#00000000 76%);filter:blur(2px)}
+.art canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;position:relative;z-index:2}
+.art canvas:active{cursor:grabbing}
+.room{position:absolute;top:10px;left:11px;z-index:3;font-family:ui-monospace,Menlo,monospace;font-size:9px;
+ letter-spacing:.16em;text-transform:uppercase;color:#0d1115;background:#d8a94a;padding:2px 6px;border-radius:3px;font-weight:700}
+.cap{padding:12px 14px 14px;border-top:1px solid #1b222a}
+.cap h3{font-size:14.5px;font-weight:600}
+.q{font-size:12px;line-height:1.5;color:#d8c9a4;font-style:italic;margin-top:6px}
+.n{font-size:12px;line-height:1.5;color:#9d958a;margin-top:7px}
+.meta{display:flex;gap:8px;margin-top:9px;font-family:ui-monospace,Menlo,monospace;font-size:9px;
+ letter-spacing:.1em;color:#5f6b78;text-transform:uppercase}
+.meta span+span:before{content:"· ";color:#39434d}
+footer{margin-top:30px;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#5f6b78;line-height:1.9}
+footer b{color:#9aa4b0;font-weight:400}
+@media(max-width:1150px){.hero{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid #222b34}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header>
+  <div>
+    <h1>Hollowreach <span>&middot;</span> the five NPCs</h1>
+    <div class="sub">the NPC entities the world code spawns &middot; native NPC mob &middot; 3D &middot; drag to orbit</div>
+  </div>
+  <div class="sub">AI disabled &middot; hostility 0 &middot; damage 0 &middot; knockback 0</div>
+</header>
+<div class="hero">
+  <canvas id="stage"></canvas>
+  <div class="side">
+    <span class="tag" id="hTag">&mdash;</span>
+    <h2 id="hTitle">&mdash;</h2>
+    <p class="quote" id="hQuote"></p>
+    <div class="note" id="hNote">&mdash;</div>
+    <div class="kv"><span>Boxes</span><b id="hParts">0</b></div>
+    <div class="kv"><span>Variation</span><b id="hVar">&mdash;</b></div>
+    <div class="call" id="hCall">&mdash;</div>
+    <div class="ctrls">
+      <button id="bSpin">Turntable</button>
+      <button id="bWire">Wireframe</button>
+      <button id="bFront">Front</button>
+    </div>
+    <div class="rows" id="rows"><div class="row" data-k="npc-pilgrim"><b>The Pilgrim</b><i>shelter</i></div><div class="row" data-k="npc-bellkeeper"><b>The Bellkeeper</b><i>refuge</i></div><div class="row" data-k="npc-workshop"><b>The Workshop Keeper</b><i>workshop</i></div><div class="row" data-k="npc-belfry"><b>The Belfry Keeper</b><i>belfry</i></div><div class="row" data-k="npc-beyond"><b>The Beyond Keeper</b><i>beyond</i></div></div>
+  </div>
+</div>
+<div class="sect"><h2>All five</h2><span class="hint">pick one to put it on the stage</span></div>
+<div class="grid" id="grid"><article class="card" data-k="npc-pilgrim">
+  <div class="art"><canvas></canvas><span class="room">shelter</span></div>
+  <div class="cap"><h3>The Pilgrim</h3>
+    <p class="q">&ldquo;A little shelter. The old crossing still has its keeper.&rdquo;</p>
+    <p class="n">Keeps the lamp for the old crossing and offers a little shelter. Hood, patched coat, rope belt, pack and bedroll, staff lantern in the right hand.</p>
+    <div class="meta"><span>82 boxes</span><span>imara</span><span>native NPC</span></div>
+  </div>
+</article><article class="card" data-k="npc-bellkeeper">
+  <div class="art"><canvas></canvas><span class="room">refuge</span></div>
+  <div class="cap"><h3>The Bellkeeper</h3>
+    <p class="q">&ldquo;I was waiting for the carrying bell. Yours is not its sound.&rdquo;</p>
+    <p class="n">Deaf. Brass ear trumpet from the left shoulder, ear muffs, three rope coils and a hand bell in the right fist, lamp on the chest.</p>
+    <div class="meta"><span>74 boxes</span><span>enoch</span><span>native NPC</span></div>
+  </div>
+</article><article class="card" data-k="npc-workshop">
+  <div class="art"><canvas></canvas><span class="room">workshop</span></div>
+  <div class="cap"><h3>The Workshop Keeper</h3>
+    <p class="q">&ldquo;Stand clear of the furnace. The glass no longer sings.&rdquo;</p>
+    <p class="n">Scorched apron, goggles pulled down over the eyes, gloves to the elbow, blowpipe over the right shoulder with the gather still glowing.</p>
+    <div class="meta"><span>73 boxes</span><span>imara</span><span>native NPC</span></div>
+  </div>
+</article><article class="card" data-k="npc-belfry">
+  <div class="art"><canvas></canvas><span class="room">belfry</span></div>
+  <div class="cap"><h3>The Belfry Keeper</h3>
+    <p class="q">&ldquo;Three notes. Then a silence. It always bites after the silence.&rdquo;</p>
+    <p class="n">Cloth wound over both ears, rope harness across the coat, the bell rope coiled at the shoulder and running down to the floor, striker mallet in the left hand.</p>
+    <div class="meta"><span>66 boxes</span><span>imara</span><span>native NPC</span></div>
+  </div>
+</article><article class="card" data-k="npc-beyond">
+  <div class="art"><canvas></canvas><span class="room">beyond</span></div>
+  <div class="cap"><h3>The Beyond Keeper</h3>
+    <p class="q">&ldquo;Beyond this lift, the earth keeps its own fire.&rdquo;</p>
+    <p class="n">Works the lift. Respirator and scarf over the face, goggles lit, soot coat split for climbing, air tank on the back, brake bar in the right hand.</p>
+    <div class="meta"><span>75 boxes</span><span>imara</span><span>native NPC</span></div>
+  </div>
+</article></div>
+<footer>
+<b>what this is</b> &nbsp;the five talkable NPCs, built from the room each one stands in and the line each one says.<br>
+<b>not the game</b> &nbsp;this is the design preview; the box lists are what the Forge builds.
+</footer>
+</div>
+<script>
+window.__ALL__ = {"sections":[{"cards":[{"key":"npc-pilgrim","title":"The Pilgrim","note":"Keeps the lamp for the old crossing and offers a little shelter. Hood, patched coat, rope belt, pack and bedroll, staff lantern in the right hand.","file":"meshforge/NPC_PILGRIM.meshforge.json","badge":"SHELTER","parts":[{"label":"Skull","parent":"world","kind":"box","group":"Head","size":[0.26,0.28,0.26],"offset":[0,1.77,0.01],"color":[214,172,138],"rotation":[0,0,0]},{"label":"Jaw","parent":"world","kind":"box","group":"Head","size":[0.22,0.09,0.24],"offset":[0,1.63,0.02],"color":[214,172,138],"rotation":[0,0,0]},{"label":"Brow","parent":"world","kind":"box","group":"Head","size":[0.26,0.045,0.07],"offset":[0,1.845,0.1],"color":[198,156,122],"rotation":[0,0,0]},{"label":"Nose","parent":"world","kind":"box","group":"Head","size":[0.055,0.07,0.06],"offset":[0,1.745,0.15],"color":[214,172,138],"rotation":[0,0,0]},{"label":"Hair","parent":"world","kind":"box","group":"Head","size":[0.285,0.13,0.285],"offset":[0,1.925,0.0],"color":[104,84,60],"rotation":[0,0,0]},{"label":"Hair back","parent":"world","kind":"box","group":"Head","size":[0.28,0.16,0.06],"offset":[0,1.8,-0.14],"color":[104,84,60],"rotation":[0,0,0]},{"label":"Ear R","parent":"world","kind":"box","group":"Head","size":[0.04,0.09,0.07],"offset":[-0.145,1.78,0.01],"color":[214,172,138],"rotation":[0,0,0]},{"label":"Ear L","parent":"world","kind":"box","group":"Head","size":[0.04,0.09,0.07],"offset":[0.145,1.78,0.01],"color":[214,172,138],"rotation":[0,0,0]},{"label":"Neck","parent":"world","kind":"box","group":"Head","size":[0.13,0.1,0.14],"offset":[0,1.6,0.01],"color":[214,172,138],"rotation":[0,0,0]},{"label":"Shoulder yoke","parent":"world","kind":"box","group":"Body","size":[0.5,0.12,0.26],"offset":[0,1.5,0],"color":[74,92,66],"rotation":[0,0,0]},{"label":"Chest","parent":"world","kind":"box","group":"Body","size":[0.42,0.28,0.26],"offset":[0,1.34,0],"color":[74,92,66],"rotation":[0,0,0]},{"label":"Chest shade","parent":"world","kind":"box","group":"Body","size":[0.44,0.05,0.27],"offset":[0,1.2,0],"color":[56,74,48],"rotation":[0,0,0]},{"label":"Waist","parent":"world","kind":"box","group":"Body","size":[0.34,0.18,0.24],"offset":[0,1.1,0],"color":[62,80,54],"rotation":[0,0,0]},{"label":"Hips","parent":"world","kind":"box","group":"Body","size":[0.38,0.14,0.26],"offset":[0,0.97,0],"color":[58,64,56],"rotation":[0,0,0]},{"label":"Tunic front L","parent":"world","kind":"box","group":"Skirt","size":[0.19,0.34,0.04],"offset":[0.1,0.8,0.135],"color":[74,92,66],"rotation":[0.05236,0,0.03491]},{"label":"Tunic front R","parent":"world","kind":"box","group":"Skirt","size":[0.19,0.34,0.04],"offset":[-0.1,0.8,0.135],"color":[74,92,66],"rotation":[0.05236,0,-0.03491]},{"label":"Tunic back","parent":"world","kind":"box","group":"Skirt","size":[0.34,0.36,0.04],"offset":[0,0.79,-0.135],"color":[64,82,56],"rotation":[-0.05236,0,0]},{"label":"Upper arm R","parent":"world","kind":"box","group":"Arms","size":[0.145,0.3,0.16],"offset":[-0.315,1.34,0],"color":[62,78,58],"rotation":[0.0,0,0.10472]},{"label":"Elbow R","parent":"world","kind":"box","group":"Arms","size":[0.15,0.08,0.17],"offset":[-0.335,1.17,0],"color":[48,64,44],"rotation":[0,0,0]},{"label":"Forearm R","parent":"world","kind":"box","group":"Arms","size":[0.13,0.26,0.15],"offset":[-0.345,1.02,0.005],"color":[54,70,50],"rotation":[0.0,0,0.06981]},{"label":"Wrist R","parent":"world","kind":"box","group":"Arms","size":[0.135,0.05,0.155],"offset":[-0.355,0.89,0.005],"color":[42,58,38],"rotation":[0,0,0]},{"label":"Hand R","parent":"world","kind":"box","group":"Arms","size":[0.135,0.13,0.15],"offset":[-0.36,0.8,0.01],"color":[214,172,138],"rotation":[0,0,0]},{"label":"Thumb R","parent":"world","kind":"box","group":"Arms","size":[0.05,0.07,0.06],"offset":[-0.29,0.84,0.06],"color":[214,172,138],"rotation":[0,0,0]},{"label":"Thigh R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.34,0.19],"offset":[-0.105,0.79,0],"color":[58,64,56],"rotation":[0,0,0]},{"label":"Knee R","parent":"world","kind":"box","group":"Legs","size":[0.18,0.07,0.2],"offset":[-0.105,0.61,0.005],"color":[44,50,42],"rotation":[0,0,0]},{"label":"Shin R","parent":"world","kind":"box","group":"Legs","size":[0.155,0.38,0.17],"offset":[-0.105,0.42,0],"color":[48,54,46],"rotation":[0,0,0]},{"label":"Boot R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.14,0.24],"offset":[-0.105,0.11,0.03],"color":[66,50,36],"rotation":[0,0,0]},{"label":"Boot toe R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.08,0.1],"offset":[-0.105,0.06,0.16],"color":[66,50,36],"rotation":[0,0,0]},{"label":"Sole R","parent":"world","kind":"box","group":"Legs","size":[0.18,0.04,0.28],"offset":[-0.105,0.02,0.05],"color":[44,28,14],"rotation":[0,0,0]},{"label":"Thigh L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.34,0.19],"offset":[0.105,0.79,0],"color":[58,64,56],"rotation":[0,0,0]},{"label":"Knee L","parent":"world","kind":"box","group":"Legs","size":[0.18,0.07,0.2],"offset":[0.105,0.61,0.005],"color":[44,50,42],"rotation":[0,0,0]},{"label":"Shin L","parent":"world","kind":"box","group":"Legs","size":[0.155,0.38,0.17],"offset":[0.105,0.42,0],"color":[48,54,46],"rotation":[0,0,0]},{"label":"Boot L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.14,0.24],"offset":[0.105,0.11,0.03],"color":[66,50,36],"rotation":[0,0,0]},{"label":"Boot toe L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.08,0.1],"offset":[0.105,0.06,0.16],"color":[66,50,36],"rotation":[0,0,0]},{"label":"Sole L","parent":"world","kind":"box","group":"Legs","size":[0.18,0.04,0.28],"offset":[0.105,0.02,0.05],"color":[44,28,14],"rotation":[0,0,0]},{"label":"Eye socket R","parent":"world","kind":"box","group":"Head","size":[0.075,0.065,0.03],"offset":[-0.062,1.785,0.13],"color":[58,46,42],"rotation":[0,0,0]},{"label":"Eye socket L","parent":"world","kind":"box","group":"Head","size":[0.075,0.065,0.03],"offset":[0.062,1.785,0.13],"color":[58,46,42],"rotation":[0,0,0]},{"label":"Pupil R","parent":"world","kind":"box","group":"Head","size":[0.035,0.04,0.02],"offset":[-0.062,1.782,0.15],"color":[26,22,24],"rotation":[0,0,0]},{"label":"Pupil L","parent":"world","kind":"box","group":"Head","size":[0.035,0.04,0.02],"offset":[0.062,1.782,0.15],"color":[26,22,24],"rotation":[0,0,0]},{"label":"Glint R","parent":"world","kind":"box","group":"Head","size":[0.014,0.016,0.012],"offset":[-0.05,1.792,0.163],"color":[236,232,220],"rotation":[0,0,0]},{"label":"Glint L","parent":"world","kind":"box","group":"Head","size":[0.014,0.016,0.012],"offset":[0.074,1.792,0.163],"color":[236,232,220],"rotation":[0,0,0]},{"label":"Hood side R","parent":"world","kind":"box","group":"Hood","size":[0.07,0.3,0.34],"offset":[-0.165,1.82,-0.04],"color":[58,74,54],"rotation":[0,0,0]},{"label":"Hood side L","parent":"world","kind":"box","group":"Hood","size":[0.07,0.3,0.34],"offset":[0.165,1.82,-0.04],"color":[58,74,54],"rotation":[0,0,0]},{"label":"Hood top","parent":"world","kind":"box","group":"Hood","size":[0.34,0.1,0.34],"offset":[0,1.945,-0.03],"color":[58,74,54],"rotation":[0,0,0]},{"label":"Hood peak","parent":"world","kind":"box","group":"Hood","size":[0.18,0.16,0.2],"offset":[0,2.05,-0.16],"color":[52,68,48],"rotation":[-0.59341,0,0]},{"label":"Hood fold","parent":"world","kind":"box","group":"Hood","size":[0.36,0.06,0.1],"offset":[0,1.7,-0.06],"color":[50,66,48],"rotation":[0,0,0]},{"label":"Cloak collar","parent":"world","kind":"box","group":"Cloak","size":[0.46,0.1,0.32],"offset":[0,1.56,-0.02],"color":[52,64,50],"rotation":[0,0,0]},{"label":"Cloak back","parent":"world","kind":"box","group":"Cloak","size":[0.44,0.86,0.06],"offset":[0,1.16,-0.175],"color":[50,62,48],"rotation":[-0.05236,0,0]},{"label":"Cloak hem","parent":"world","kind":"box","group":"Cloak","size":[0.46,0.1,0.1],"offset":[0,0.7,-0.185],"color":[42,52,42],"rotation":[0,0,0]},{"label":"Coat panel L","parent":"world","kind":"box","group":"Coat","size":[0.17,0.6,0.07],"offset":[0.15,1.14,0.145],"color":[74,92,66],"rotation":[0,0,0]},{"label":"Coat panel R","parent":"world","kind":"box","group":"Coat","size":[0.17,0.6,0.07],"offset":[-0.15,1.14,0.145],"color":[74,92,66],"rotation":[0,0,0]},{"label":"Coat front","parent":"world","kind":"box","group":"Coat","size":[0.1,0.58,0.06],"offset":[0,1.12,0.148],"color":[176,168,140],"rotation":[0,0,0]},{"label":"Coat lapel","parent":"world","kind":"box","group":"Coat","size":[0.055,0.44,0.08],"offset":[0.09,1.3,0.15],"color":[90,108,78],"rotation":[0,0,0]},{"label":"Coat hem","parent":"world","kind":"box","group":"Coat","size":[0.44,0.1,0.28],"offset":[0,0.66,0],"color":[58,74,54],"rotation":[0,0,0]},{"label":"Rope belt","parent":"world","kind":"box","group":"Coat","size":[0.4,0.06,0.28],"offset":[0,1.06,0],"color":[156,132,88],"rotation":[0,0,0]},{"label":"Rope knot","parent":"world","kind":"box","group":"Coat","size":[0.09,0.1,0.09],"offset":[0.09,1.02,0.15],"color":[168,144,98],"rotation":[0,0,0]},{"label":"Rope tail","parent":"world","kind":"box","group":"Coat","size":[0.045,0.22,0.045],"offset":[0.11,0.9,0.15],"color":[156,132,88],"rotation":[0.08727,0,0.12217]},{"label":"Scarf","parent":"world","kind":"box","group":"Coat","size":[0.28,0.09,0.26],"offset":[0,1.62,0.02],"color":[140,72,62],"rotation":[0,0,0]},{"label":"Scarf tail","parent":"world","kind":"box","group":"Coat","size":[0.09,0.3,0.05],"offset":[-0.08,1.46,0.15],"color":[140,72,62],"rotation":[0.06981,0,-0.12217]},{"label":"Patch knee","parent":"world","kind":"box","group":"Patch","size":[0.11,0.1,0.02],"offset":[0.12,1.02,0.145],"color":[104,92,66],"rotation":[0,0,0]},{"label":"Patch cuff","parent":"world","kind":"box","group":"Patch","size":[0.1,0.08,0.02],"offset":[-0.16,1.36,0.15],"color":[88,96,70],"rotation":[0,0,0]},{"label":"Pack","parent":"world","kind":"box","group":"Pack","size":[0.3,0.36,0.16],"offset":[0,1.36,-0.28],"color":[104,84,58],"rotation":[0,0,0]},{"label":"Pack flap","parent":"world","kind":"box","group":"Pack","size":[0.31,0.12,0.17],"offset":[0,1.52,-0.28],"color":[88,70,48],"rotation":[0,0,0]},{"label":"Bedroll","parent":"world","kind":"box","group":"Pack","size":[0.34,0.13,0.16],"offset":[0,1.6,-0.3],"color":[132,108,76],"rotation":[0,0,0]},{"label":"Bedroll tie","parent":"world","kind":"box","group":"Pack","size":[0.35,0.03,0.17],"offset":[0,1.6,-0.3],"color":[86,68,46],"rotation":[0,0,0]},{"label":"Strap R","parent":"world","kind":"box","group":"Pack","size":[0.055,0.42,0.05],"offset":[-0.15,1.36,0.1],"color":[70,56,40],"rotation":[0.0,0,-0.15708]},{"label":"Strap L","parent":"world","kind":"box","group":"Pack","size":[0.055,0.42,0.05],"offset":[0.15,1.36,0.1],"color":[70,56,40],"rotation":[0.0,0,0.15708]},{"label":"Satchel","parent":"world","kind":"box","group":"Pack","size":[0.17,0.19,0.11],"offset":[-0.27,1.0,0.08],"color":[96,74,50],"rotation":[0,0,0]},{"label":"Satchel flap","parent":"world","kind":"box","group":"Pack","size":[0.17,0.06,0.12],"offset":[-0.27,1.09,0.08],"color":[76,58,40],"rotation":[0,0,0]},{"label":"Upper arm (staff)","parent":"world","kind":"box","group":"Arms","size":[0.145,0.3,0.16],"offset":[0.315,1.3515,0.0209],"color":[62,78,58],"rotation":[0.13963,0,0]},{"label":"Shoulder cap (staff)","parent":"world","kind":"box","group":"Arms","size":[0.18,0.1,0.2],"offset":[0.315,1.48,0],"color":[46,62,42],"rotation":[0.13963,0,0]},{"label":"Elbow (staff)","parent":"world","kind":"box","group":"Arms","size":[0.15,0.09,0.17],"offset":[0.315,1.193,0.0431],"color":[48,64,44],"rotation":[0,0,0]},{"label":"Forearm (staff)","parent":"world","kind":"box","group":"Arms","size":[0.13,0.26,0.15],"offset":[0.315,1.0672,-0.0182],"color":[54,70,50],"rotation":[-0.45379,0,0]},{"label":"Hand (staff)","parent":"world","kind":"box","group":"Arms","size":[0.135,0.13,0.15],"offset":[0.315,0.9324,-0.084],"color":[214,172,138],"rotation":[-0.45379,0,0]},{"label":"Staff","parent":"world","kind":"box","group":"Staff","size":[0.05,1.92,0.05],"offset":[0.4,1.02,0.2],"color":[132,104,68],"rotation":[0,0,0]},{"label":"Staff knob","parent":"world","kind":"box","group":"Staff","size":[0.09,0.11,0.09],"offset":[0.4,1.99,0.2],"color":[150,122,84],"rotation":[0,0,0]},{"label":"Lantern hook","parent":"world","kind":"box","group":"Staff","size":[0.03,0.12,0.03],"offset":[0.46,1.8,0.3],"color":[96,84,64],"rotation":[0,0,0]},{"label":"Lantern glass","parent":"world","kind":"box","group":"Staff","size":[0.17,0.19,0.17],"offset":[0.46,1.62,0.3],"color":[252,208,126],"rotation":[0,0,0],"glow":[170,120,50]},{"label":"Lantern post R","parent":"world","kind":"box","group":"Staff","size":[0.03,0.21,0.03],"offset":[0.385,1.62,0.3],"color":[96,84,64],"rotation":[0,0,0]},{"label":"Lantern post L","parent":"world","kind":"box","group":"Staff","size":[0.03,0.21,0.03],"offset":[0.535,1.62,0.3],"color":[96,84,64],"rotation":[0,0,0]},{"label":"Lantern base","parent":"world","kind":"box","group":"Staff","size":[0.2,0.04,0.2],"offset":[0.46,1.5,0.3],"color":[96,84,64],"rotation":[0,0,0]},{"label":"Lantern cap","parent":"world","kind":"box","group":"Staff","size":[0.2,0.04,0.2],"offset":[0.46,1.74,0.3],"color":[96,84,64],"rotation":[0,0,0]}]},{"key":"npc-bellkeeper","title":"The Bellkeeper","note":"Deaf. Brass ear trumpet from the left shoulder, ear muffs, three rope coils and a hand bell in the right fist, lamp on the chest.","file":"meshforge/NPC_BELLKEEPER.meshforge.json","badge":"REFUGE","parts":[{"label":"Skull","parent":"world","kind":"box","group":"Head","size":[0.26,0.28,0.26],"offset":[0,1.77,0.01],"color":[198,186,168],"rotation":[0,0,0]},{"label":"Jaw","parent":"world","kind":"box","group":"Head","size":[0.22,0.09,0.24],"offset":[0,1.63,0.02],"color":[198,186,168],"rotation":[0,0,0]},{"label":"Brow","parent":"world","kind":"box","group":"Head","size":[0.26,0.045,0.07],"offset":[0,1.845,0.1],"color":[182,170,152],"rotation":[0,0,0]},{"label":"Nose","parent":"world","kind":"box","group":"Head","size":[0.055,0.07,0.06],"offset":[0,1.745,0.15],"color":[198,186,168],"rotation":[0,0,0]},{"label":"Hair","parent":"world","kind":"box","group":"Head","size":[0.285,0.13,0.285],"offset":[0,1.925,0.0],"color":[104,100,96],"rotation":[0,0,0]},{"label":"Hair back","parent":"world","kind":"box","group":"Head","size":[0.28,0.16,0.06],"offset":[0,1.8,-0.14],"color":[104,100,96],"rotation":[0,0,0]},{"label":"Ear R","parent":"world","kind":"box","group":"Head","size":[0.04,0.09,0.07],"offset":[-0.145,1.78,0.01],"color":[198,186,168],"rotation":[0,0,0]},{"label":"Ear L","parent":"world","kind":"box","group":"Head","size":[0.04,0.09,0.07],"offset":[0.145,1.78,0.01],"color":[198,186,168],"rotation":[0,0,0]},{"label":"Neck","parent":"world","kind":"box","group":"Head","size":[0.13,0.1,0.14],"offset":[0,1.6,0.01],"color":[198,186,168],"rotation":[0,0,0]},{"label":"Shoulder yoke","parent":"world","kind":"box","group":"Body","size":[0.5,0.12,0.26],"offset":[0,1.5,0],"color":[64,70,78],"rotation":[0,0,0]},{"label":"Chest","parent":"world","kind":"box","group":"Body","size":[0.42,0.28,0.26],"offset":[0,1.34,0],"color":[64,70,78],"rotation":[0,0,0]},{"label":"Chest shade","parent":"world","kind":"box","group":"Body","size":[0.44,0.05,0.27],"offset":[0,1.2,0],"color":[46,52,60],"rotation":[0,0,0]},{"label":"Waist","parent":"world","kind":"box","group":"Body","size":[0.34,0.18,0.24],"offset":[0,1.1,0],"color":[52,58,66],"rotation":[0,0,0]},{"label":"Hips","parent":"world","kind":"box","group":"Body","size":[0.38,0.14,0.26],"offset":[0,0.97,0],"color":[48,50,56],"rotation":[0,0,0]},{"label":"Tunic front L","parent":"world","kind":"box","group":"Skirt","size":[0.19,0.34,0.04],"offset":[0.1,0.8,0.135],"color":[64,70,78],"rotation":[0.05236,0,0.03491]},{"label":"Tunic front R","parent":"world","kind":"box","group":"Skirt","size":[0.19,0.34,0.04],"offset":[-0.1,0.8,0.135],"color":[64,70,78],"rotation":[0.05236,0,-0.03491]},{"label":"Tunic back","parent":"world","kind":"box","group":"Skirt","size":[0.34,0.36,0.04],"offset":[0,0.79,-0.135],"color":[54,60,68],"rotation":[-0.05236,0,0]},{"label":"Upper arm R","parent":"world","kind":"box","group":"Arms","size":[0.145,0.3,0.16],"offset":[-0.315,1.34,0],"color":[56,62,70],"rotation":[0.0,0,0.10472]},{"label":"Elbow R","parent":"world","kind":"box","group":"Arms","size":[0.15,0.08,0.17],"offset":[-0.335,1.17,0],"color":[42,48,56],"rotation":[0,0,0]},{"label":"Forearm R","parent":"world","kind":"box","group":"Arms","size":[0.13,0.26,0.15],"offset":[-0.345,1.02,0.005],"color":[48,54,62],"rotation":[0.0,0,0.06981]},{"label":"Wrist R","parent":"world","kind":"box","group":"Arms","size":[0.135,0.05,0.155],"offset":[-0.355,0.89,0.005],"color":[36,42,50],"rotation":[0,0,0]},{"label":"Hand R","parent":"world","kind":"box","group":"Arms","size":[0.135,0.13,0.15],"offset":[-0.36,0.8,0.01],"color":[198,186,168],"rotation":[0,0,0]},{"label":"Thumb R","parent":"world","kind":"box","group":"Arms","size":[0.05,0.07,0.06],"offset":[-0.29,0.84,0.06],"color":[198,186,168],"rotation":[0,0,0]},{"label":"Thigh R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.34,0.19],"offset":[-0.105,0.79,0],"color":[48,50,56],"rotation":[0,0,0]},{"label":"Knee R","parent":"world","kind":"box","group":"Legs","size":[0.18,0.07,0.2],"offset":[-0.105,0.61,0.005],"color":[34,36,42],"rotation":[0,0,0]},{"label":"Shin R","parent":"world","kind":"box","group":"Legs","size":[0.155,0.38,0.17],"offset":[-0.105,0.42,0],"color":[38,40,46],"rotation":[0,0,0]},{"label":"Boot R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.14,0.24],"offset":[-0.105,0.11,0.03],"color":[42,38,34],"rotation":[0,0,0]},{"label":"Boot toe R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.08,0.1],"offset":[-0.105,0.06,0.16],"color":[42,38,34],"rotation":[0,0,0]},{"label":"Sole R","parent":"world","kind":"box","group":"Legs","size":[0.18,0.04,0.28],"offset":[-0.105,0.02,0.05],"color":[20,16,12],"rotation":[0,0,0]},{"label":"Thigh L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.34,0.19],"offset":[0.105,0.79,0],"color":[48,50,56],"rotation":[0,0,0]},{"label":"Knee L","parent":"world","kind":"box","group":"Legs","size":[0.18,0.07,0.2],"offset":[0.105,0.61,0.005],"color":[34,36,42],"rotation":[0,0,0]},{"label":"Shin L","parent":"world","kind":"box","group":"Legs","size":[0.155,0.38,0.17],"offset":[0.105,0.42,0],"color":[38,40,46],"rotation":[0,0,0]},{"label":"Boot L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.14,0.24],"offset":[0.105,0.11,0.03],"color":[42,38,34],"rotation":[0,0,0]},{"label":"Boot toe L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.08,0.1],"offset":[0.105,0.06,0.16],"color":[42,38,34],"rotation":[0,0,0]},{"label":"Sole L","parent":"world","kind":"box","group":"Legs","size":[0.18,0.04,0.28],"offset":[0.105,0.02,0.05],"color":[20,16,12],"rotation":[0,0,0]},{"label":"Eye socket R","parent":"world","kind":"box","group":"Head","size":[0.075,0.065,0.03],"offset":[-0.062,1.785,0.13],"color":[58,46,42],"rotation":[0,0,0]},{"label":"Eye socket L","parent":"world","kind":"box","group":"Head","size":[0.075,0.065,0.03],"offset":[0.062,1.785,0.13],"color":[58,46,42],"rotation":[0,0,0]},{"label":"Pupil R","parent":"world","kind":"box","group":"Head","size":[0.035,0.04,0.02],"offset":[-0.062,1.782,0.15],"color":[26,22,24],"rotation":[0,0,0]},{"label":"Pupil L","parent":"world","kind":"box","group":"Head","size":[0.035,0.04,0.02],"offset":[0.062,1.782,0.15],"color":[26,22,24],"rotation":[0,0,0]},{"label":"Glint R","parent":"world","kind":"box","group":"Head","size":[0.014,0.016,0.012],"offset":[-0.05,1.792,0.163],"color":[236,232,220],"rotation":[0,0,0]},{"label":"Glint L","parent":"world","kind":"box","group":"Head","size":[0.014,0.016,0.012],"offset":[0.074,1.792,0.163],"color":[236,232,220],"rotation":[0,0,0]},{"label":"Cap","parent":"world","kind":"box","group":"Head","size":[0.31,0.1,0.3],"offset":[0,1.945,0.005],"color":[46,50,56],"rotation":[0,0,0]},{"label":"Cap brim","parent":"world","kind":"box","group":"Head","size":[0.33,0.035,0.13],"offset":[0,1.895,0.185],"color":[36,40,46],"rotation":[0,0,0]},{"label":"Ear muff R","parent":"world","kind":"box","group":"Head","size":[0.07,0.14,0.15],"offset":[-0.155,1.79,0],"color":[132,88,74],"rotation":[0,0,0]},{"label":"Ear muff L","parent":"world","kind":"box","group":"Head","size":[0.07,0.14,0.15],"offset":[0.155,1.79,0],"color":[132,88,74],"rotation":[0,0,0]},{"label":"Muff band","parent":"world","kind":"box","group":"Head","size":[0.34,0.05,0.09],"offset":[0,1.855,-0.01],"color":[118,78,66],"rotation":[0,0,0]},{"label":"Stubble","parent":"world","kind":"box","group":"Head","size":[0.2,0.06,0.1],"offset":[0,1.655,0.1],"color":[176,168,156],"rotation":[0,0,0]},{"label":"Vest","parent":"world","kind":"box","group":"Vest","size":[0.4,0.44,0.28],"offset":[0,1.34,0],"color":[58,64,70],"rotation":[0,0,0]},{"label":"Vest buttons","parent":"world","kind":"box","group":"Vest","size":[0.03,0.03,0.02],"offset":[0,1.42,0.145],"color":[176,150,96],"rotation":[0,0,0]},{"label":"Vest buttons 2","parent":"world","kind":"box","group":"Vest","size":[0.03,0.03,0.02],"offset":[0,1.28,0.145],"color":[176,150,96],"rotation":[0,0,0]},{"label":"Apron","parent":"world","kind":"box","group":"Apron","size":[0.34,0.66,0.05],"offset":[0,1.14,0.155],"color":[206,198,176],"rotation":[0,0,0]},{"label":"Apron hem","parent":"world","kind":"box","group":"Apron","size":[0.36,0.08,0.06],"offset":[0,0.82,0.155],"color":[176,168,148],"rotation":[0,0,0]},{"label":"Apron tie","parent":"world","kind":"box","group":"Apron","size":[0.36,0.05,0.26],"offset":[0,1.4,0],"color":[156,132,88],"rotation":[0,0,0]},{"label":"Coat tail","parent":"world","kind":"box","group":"Coat","size":[0.36,0.3,0.26],"offset":[0,0.82,-0.01],"color":[44,50,56],"rotation":[0,0,0]},{"label":"Chest lamp box","parent":"world","kind":"box","group":"Lamp","size":[0.11,0.11,0.07],"offset":[0.0,1.46,0.15],"color":[70,66,58],"rotation":[0,0,0]},{"label":"Chest lamp glass","parent":"world","kind":"box","group":"Lamp","size":[0.075,0.075,0.03],"offset":[0,1.46,0.185],"color":[246,206,132],"rotation":[0,0,0],"glow":[150,108,42]},{"label":"Rope coil 1","parent":"world","kind":"box","group":"Rope","size":[0.42,0.05,0.05],"offset":[0,1.44,0.12],"color":[160,138,94],"rotation":[0.0,0,-0.33161]},{"label":"Rope coil 2","parent":"world","kind":"box","group":"Rope","size":[0.42,0.05,0.05],"offset":[0,1.36,0.12],"color":[160,138,94],"rotation":[0.0,0,-0.24435]},{"label":"Rope coil 3","parent":"world","kind":"box","group":"Rope","size":[0.42,0.05,0.05],"offset":[0,1.28,0.12],"color":[160,138,94],"rotation":[0.0,0,-0.15708]},{"label":"Coil hip R","parent":"world","kind":"box","group":"Rope","size":[0.14,0.14,0.1],"offset":[-0.25,1.14,0.02],"color":[168,144,98],"rotation":[0,0,0]},{"label":"Coil hip L","parent":"world","kind":"box","group":"Rope","size":[0.14,0.14,0.1],"offset":[0.25,1.14,0.02],"color":[168,144,98],"rotation":[0,0,0]},{"label":"Trumpet stem","parent":"world","kind":"box","group":"Trumpet","size":[0.05,0.4472,0.05],"offset":[0.24,1.68,0.14],"color":[206,176,124],"rotation":[2.13727,0.5586,0]},{"label":"Trumpet joint","parent":"world","kind":"box","group":"Trumpet","size":[0.07,0.07,0.07],"offset":[0.34,1.56,0.3],"color":[218,190,136],"rotation":[0,0,0]},{"label":"Trumpet bell","parent":"world","kind":"box","group":"Trumpet","size":[0.13,0.13,0.09],"offset":[0.36,1.5,0.36],"color":[232,204,150],"rotation":[0,0,0]},{"label":"Trumpet mouth","parent":"world","kind":"box","group":"Trumpet","size":[0.16,0.16,0.03],"offset":[0.37,1.49,0.41],"color":[240,214,164],"rotation":[0,0,0]},{"label":"Upper arm (bell)","parent":"world","kind":"box","group":"Arms","size":[0.145,0.3,0.16],"offset":[0.315,1.3652,0.0658],"color":[56,62,70],"rotation":[0.45379,0,0]},{"label":"Shoulder cap (bell)","parent":"world","kind":"box","group":"Arms","size":[0.18,0.1,0.2],"offset":[0.315,1.48,0],"color":[40,46,54],"rotation":[0.45379,0,0]},{"label":"Elbow (bell)","parent":"world","kind":"box","group":"Arms","size":[0.15,0.09,0.17],"offset":[0.315,1.2214,0.1359],"color":[42,48,56],"rotation":[0,0,0]},{"label":"Forearm (bell)","parent":"world","kind":"box","group":"Arms","size":[0.13,0.26,0.15],"offset":[0.315,1.0855,0.1698],"color":[48,54,62],"rotation":[0.24435,0,0]},{"label":"Hand (bell)","parent":"world","kind":"box","group":"Arms","size":[0.135,0.13,0.15],"offset":[0.315,0.94,0.2061],"color":[198,186,168],"rotation":[0.24435,0,0]},{"label":"Bell handle","parent":"world","kind":"box","group":"Bell","size":[0.045,0.16,0.045],"offset":[0.345,0.7,0.3],"color":[124,100,66],"rotation":[0.24435,0,0]},{"label":"Bell shoulder","parent":"world","kind":"box","group":"Bell","size":[0.15,0.05,0.15],"offset":[0.345,0.62,0.345],"color":[198,158,102],"rotation":[0,0,0]},{"label":"Bell mouth","parent":"world","kind":"box","group":"Bell","size":[0.21,0.1,0.21],"offset":[0.345,0.56,0.355],"color":[214,176,118],"rotation":[0,0,0]},{"label":"Bell clapper","parent":"world","kind":"box","group":"Bell","size":[0.05,0.06,0.05],"offset":[0.345,0.5,0.36],"color":[96,86,68],"rotation":[0,0,0]}]},{"key":"npc-workshop","title":"The Workshop Keeper","note":"Scorched apron, goggles pulled down over the eyes, gloves to the elbow, blowpipe over the right shoulder with the gather still glowing.","file":"meshforge/NPC_WORKSHOP.meshforge.json","badge":"WORKSHOP","parts":[{"label":"Skull","parent":"world","kind":"box","group":"Head","size":[0.26,0.28,0.26],"offset":[0,1.77,0.01],"color":[206,166,132],"rotation":[0,0,0]},{"label":"Jaw","parent":"world","kind":"box","group":"Head","size":[0.22,0.09,0.24],"offset":[0,1.63,0.02],"color":[206,166,132],"rotation":[0,0,0]},{"label":"Brow","parent":"world","kind":"box","group":"Head","size":[0.26,0.045,0.07],"offset":[0,1.845,0.1],"color":[190,150,116],"rotation":[0,0,0]},{"label":"Nose","parent":"world","kind":"box","group":"Head","size":[0.055,0.07,0.06],"offset":[0,1.745,0.15],"color":[206,166,132],"rotation":[0,0,0]},{"label":"Hair","parent":"world","kind":"box","group":"Head","size":[0.285,0.13,0.285],"offset":[0,1.925,0.0],"color":[96,74,54],"rotation":[0,0,0]},{"label":"Hair back","parent":"world","kind":"box","group":"Head","size":[0.28,0.16,0.06],"offset":[0,1.8,-0.14],"color":[96,74,54],"rotation":[0,0,0]},{"label":"Ear R","parent":"world","kind":"box","group":"Head","size":[0.04,0.09,0.07],"offset":[-0.145,1.78,0.01],"color":[206,166,132],"rotation":[0,0,0]},{"label":"Ear L","parent":"world","kind":"box","group":"Head","size":[0.04,0.09,0.07],"offset":[0.145,1.78,0.01],"color":[206,166,132],"rotation":[0,0,0]},{"label":"Neck","parent":"world","kind":"box","group":"Head","size":[0.13,0.1,0.14],"offset":[0,1.6,0.01],"color":[206,166,132],"rotation":[0,0,0]},{"label":"Shoulder yoke","parent":"world","kind":"box","group":"Body","size":[0.5,0.12,0.26],"offset":[0,1.5,0],"color":[198,150,96],"rotation":[0,0,0]},{"label":"Chest","parent":"world","kind":"box","group":"Body","size":[0.42,0.28,0.26],"offset":[0,1.34,0],"color":[198,150,96],"rotation":[0,0,0]},{"label":"Chest shade","parent":"world","kind":"box","group":"Body","size":[0.44,0.05,0.27],"offset":[0,1.2,0],"color":[180,132,78],"rotation":[0,0,0]},{"label":"Waist","parent":"world","kind":"box","group":"Body","size":[0.34,0.18,0.24],"offset":[0,1.1,0],"color":[186,138,84],"rotation":[0,0,0]},{"label":"Hips","parent":"world","kind":"box","group":"Body","size":[0.38,0.14,0.26],"offset":[0,0.97,0],"color":[104,86,68],"rotation":[0,0,0]},{"label":"Tunic front L","parent":"world","kind":"box","group":"Skirt","size":[0.19,0.34,0.04],"offset":[0.1,0.8,0.135],"color":[198,150,96],"rotation":[0.05236,0,0.03491]},{"label":"Tunic front R","parent":"world","kind":"box","group":"Skirt","size":[0.19,0.34,0.04],"offset":[-0.1,0.8,0.135],"color":[198,150,96],"rotation":[0.05236,0,-0.03491]},{"label":"Tunic back","parent":"world","kind":"box","group":"Skirt","size":[0.34,0.36,0.04],"offset":[0,0.79,-0.135],"color":[188,140,86],"rotation":[-0.05236,0,0]},{"label":"Upper arm R","parent":"world","kind":"box","group":"Arms","size":[0.145,0.3,0.16],"offset":[-0.315,1.34,0],"color":[186,140,90],"rotation":[0.0,0,0.10472]},{"label":"Elbow R","parent":"world","kind":"box","group":"Arms","size":[0.15,0.08,0.17],"offset":[-0.335,1.17,0],"color":[172,126,76],"rotation":[0,0,0]},{"label":"Forearm R","parent":"world","kind":"box","group":"Arms","size":[0.13,0.26,0.15],"offset":[-0.345,1.02,0.005],"color":[178,132,82],"rotation":[0.0,0,0.06981]},{"label":"Wrist R","parent":"world","kind":"box","group":"Arms","size":[0.135,0.05,0.155],"offset":[-0.355,0.89,0.005],"color":[166,120,70],"rotation":[0,0,0]},{"label":"Hand R","parent":"world","kind":"box","group":"Arms","size":[0.135,0.13,0.15],"offset":[-0.36,0.8,0.01],"color":[206,166,132],"rotation":[0,0,0]},{"label":"Thumb R","parent":"world","kind":"box","group":"Arms","size":[0.05,0.07,0.06],"offset":[-0.29,0.84,0.06],"color":[206,166,132],"rotation":[0,0,0]},{"label":"Thigh R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.34,0.19],"offset":[-0.105,0.79,0],"color":[104,86,68],"rotation":[0,0,0]},{"label":"Knee R","parent":"world","kind":"box","group":"Legs","size":[0.18,0.07,0.2],"offset":[-0.105,0.61,0.005],"color":[90,72,54],"rotation":[0,0,0]},{"label":"Shin R","parent":"world","kind":"box","group":"Legs","size":[0.155,0.38,0.17],"offset":[-0.105,0.42,0],"color":[94,76,58],"rotation":[0,0,0]},{"label":"Boot R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.14,0.24],"offset":[-0.105,0.11,0.03],"color":[58,44,34],"rotation":[0,0,0]},{"label":"Boot toe R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.08,0.1],"offset":[-0.105,0.06,0.16],"color":[58,44,34],"rotation":[0,0,0]},{"label":"Sole R","parent":"world","kind":"box","group":"Legs","size":[0.18,0.04,0.28],"offset":[-0.105,0.02,0.05],"color":[36,22,12],"rotation":[0,0,0]},{"label":"Thigh L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.34,0.19],"offset":[0.105,0.79,0],"color":[104,86,68],"rotation":[0,0,0]},{"label":"Knee L","parent":"world","kind":"box","group":"Legs","size":[0.18,0.07,0.2],"offset":[0.105,0.61,0.005],"color":[90,72,54],"rotation":[0,0,0]},{"label":"Shin L","parent":"world","kind":"box","group":"Legs","size":[0.155,0.38,0.17],"offset":[0.105,0.42,0],"color":[94,76,58],"rotation":[0,0,0]},{"label":"Boot L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.14,0.24],"offset":[0.105,0.11,0.03],"color":[58,44,34],"rotation":[0,0,0]},{"label":"Boot toe L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.08,0.1],"offset":[0.105,0.06,0.16],"color":[58,44,34],"rotation":[0,0,0]},{"label":"Sole L","parent":"world","kind":"box","group":"Legs","size":[0.18,0.04,0.28],"offset":[0.105,0.02,0.05],"color":[36,22,12],"rotation":[0,0,0]},{"label":"Eye socket R","parent":"world","kind":"box","group":"Head","size":[0.075,0.065,0.03],"offset":[-0.062,1.785,0.13],"color":[58,46,42],"rotation":[0,0,0]},{"label":"Eye socket L","parent":"world","kind":"box","group":"Head","size":[0.075,0.065,0.03],"offset":[0.062,1.785,0.13],"color":[58,46,42],"rotation":[0,0,0]},{"label":"Pupil R","parent":"world","kind":"box","group":"Head","size":[0.035,0.04,0.02],"offset":[-0.062,1.782,0.15],"color":[26,22,24],"rotation":[0,0,0]},{"label":"Pupil L","parent":"world","kind":"box","group":"Head","size":[0.035,0.04,0.02],"offset":[0.062,1.782,0.15],"color":[26,22,24],"rotation":[0,0,0]},{"label":"Glint R","parent":"world","kind":"box","group":"Head","size":[0.014,0.016,0.012],"offset":[-0.05,1.792,0.163],"color":[236,232,220],"rotation":[0,0,0]},{"label":"Glint L","parent":"world","kind":"box","group":"Head","size":[0.014,0.016,0.012],"offset":[0.074,1.792,0.163],"color":[236,232,220],"rotation":[0,0,0]},{"label":"Goggle strap","parent":"world","kind":"box","group":"Head","size":[0.28,0.06,0.28],"offset":[0,1.855,0],"color":[66,52,40],"rotation":[0,0,0]},{"label":"Goggle cup R","parent":"world","kind":"box","group":"Head","size":[0.085,0.085,0.05],"offset":[-0.065,1.855,0.135],"color":[96,80,60],"rotation":[0,0,0]},{"label":"Goggle cup L","parent":"world","kind":"box","group":"Head","size":[0.085,0.085,0.05],"offset":[0.065,1.855,0.135],"color":[96,80,60],"rotation":[0,0,0]},{"label":"Goggle lens R","parent":"world","kind":"box","group":"Head","size":[0.055,0.055,0.02],"offset":[-0.065,1.855,0.165],"color":[184,206,198],"rotation":[0,0,0],"glow":[52,74,70]},{"label":"Goggle lens L","parent":"world","kind":"box","group":"Head","size":[0.055,0.055,0.02],"offset":[0.065,1.855,0.165],"color":[184,206,198],"rotation":[0,0,0],"glow":[52,74,70]},{"label":"Beard","parent":"world","kind":"box","group":"Head","size":[0.19,0.11,0.09],"offset":[0,1.63,0.13],"color":[104,88,68],"rotation":[0,0,0]},{"label":"Shirt","parent":"world","kind":"box","group":"Shirt","size":[0.4,0.34,0.26],"offset":[0,1.38,0],"color":[120,92,62],"rotation":[0,0,0]},{"label":"Shirt sleeve R","parent":"world","kind":"box","group":"Shirt","size":[0.15,0.26,0.17],"offset":[-0.285,1.38,0],"color":[120,92,62],"rotation":[0,0,0]},{"label":"Shirt sleeve L","parent":"world","kind":"box","group":"Shirt","size":[0.15,0.26,0.17],"offset":[0.285,1.38,0],"color":[120,92,62],"rotation":[0,0,0]},{"label":"Apron","parent":"world","kind":"box","group":"Apron","size":[0.235,0.7,0.05],"offset":[0,1.1,0.155],"color":[70,48,36],"rotation":[0,0,0]},{"label":"Apron bib","parent":"world","kind":"box","group":"Apron","size":[0.2,0.2,0.045],"offset":[0,1.48,0.15],"color":[80,56,40],"rotation":[0,0,0]},{"label":"Apron scorch","parent":"world","kind":"box","group":"Apron","size":[0.16,0.13,0.02],"offset":[0.04,1.16,0.182],"color":[62,48,38],"rotation":[0,0,0]},{"label":"Apron hem","parent":"world","kind":"box","group":"Apron","size":[0.255,0.08,0.06],"offset":[0,0.76,0.155],"color":[86,64,44],"rotation":[0,0,0]},{"label":"Apron strap R","parent":"world","kind":"box","group":"Apron","size":[0.05,0.3,0.04],"offset":[-0.11,1.56,0.13],"color":[86,64,44],"rotation":[0.0,0,-0.13963]},{"label":"Apron strap L","parent":"world","kind":"box","group":"Apron","size":[0.05,0.3,0.04],"offset":[0.11,1.56,0.13],"color":[86,64,44],"rotation":[0.0,0,0.13963]},{"label":"Belt","parent":"world","kind":"box","group":"Tool","size":[0.4,0.06,0.27],"offset":[0,1.05,0],"color":[74,56,40],"rotation":[0,0,0]},{"label":"Tool loop R","parent":"world","kind":"box","group":"Tool","size":[0.05,0.12,0.05],"offset":[-0.18,0.98,0.13],"color":[140,132,116],"rotation":[0,0,0]},{"label":"Tool loop L","parent":"world","kind":"box","group":"Tool","size":[0.05,0.12,0.05],"offset":[0.18,0.98,0.13],"color":[110,102,88],"rotation":[0,0,0]},{"label":"Pouch","parent":"world","kind":"box","group":"Tool","size":[0.15,0.14,0.1],"offset":[-0.24,1.0,0.1],"color":[96,74,52],"rotation":[0,0,0]},{"label":"Upper arm (pipe)","parent":"world","kind":"box","group":"Arms","size":[0.145,0.3,0.16],"offset":[0.315,1.4077,0.1182],"color":[166,124,78],"rotation":[0.90757,0,0]},{"label":"Shoulder cap (pipe)","parent":"world","kind":"box","group":"Arms","size":[0.18,0.1,0.2],"offset":[0.315,1.48,0],"color":[150,108,62],"rotation":[0.90757,0,0]},{"label":"Elbow (pipe)","parent":"world","kind":"box","group":"Arms","size":[0.15,0.09,0.17],"offset":[0.315,1.3091,0.2443],"color":[152,110,64],"rotation":[0,0,0]},{"label":"Forearm (pipe)","parent":"world","kind":"box","group":"Arms","size":[0.13,0.26,0.15],"offset":[0.315,1.1879,0.3143],"color":[158,116,70],"rotation":[0.5236,0,0]},{"label":"Hand (pipe)","parent":"world","kind":"box","group":"Arms","size":[0.135,0.13,0.15],"offset":[0.315,1.058,0.3893],"color":[206,166,132],"rotation":[0.5236,0,0]},{"label":"Glove","parent":"world","kind":"box","group":"Arms","size":[0.17,0.14,0.18],"offset":[0.44,0.99,0.42],"color":[126,92,62],"rotation":[0,0,0]},{"label":"Glove cuff R","parent":"world","kind":"box","group":"Arms","size":[0.17,0.06,0.18],"offset":[0.285,1.0,0.01],"color":[102,74,50],"rotation":[0,0,0]},{"label":"Glove cuff L","parent":"world","kind":"box","group":"Arms","size":[0.17,0.06,0.18],"offset":[-0.285,1.0,0.01],"color":[102,74,50],"rotation":[0,0,0]},{"label":"Blowpipe","parent":"world","kind":"box","group":"Tool","size":[0.055,1.2608,0.055],"offset":[0.37,0.99,0.36],"color":[162,154,136],"rotation":[2.70028,0.26299,0]},{"label":"Pipe mouthpiece","parent":"world","kind":"box","group":"Tool","size":[0.07,0.09,0.07],"offset":[0.3,1.56,0.1],"color":[176,168,150],"rotation":[0,0,0]},{"label":"Pipe collar","parent":"world","kind":"box","group":"Tool","size":[0.085,0.1233,0.085],"offset":[0.37,0.55,0.61],"color":[112,104,92],"rotation":[2.51684,0.588,0]},{"label":"Gather","parent":"world","kind":"box","group":"Tool","size":[0.16,0.16,0.16],"offset":[0.375,0.42,0.63],"color":[242,162,98],"rotation":[0,0,0],"glow":[150,74,30]},{"label":"Gather core","parent":"world","kind":"box","group":"Tool","size":[0.09,0.09,0.09],"offset":[0.375,0.42,0.645],"color":[255,216,160],"rotation":[0,0,0],"glow":[190,124,64]}]},{"key":"npc-belfry","title":"The Belfry Keeper","note":"Cloth wound over both ears, rope harness across the coat, the bell rope coiled at the shoulder and running down to the floor, striker mallet in the left hand.","file":"meshforge/NPC_BELFRY.meshforge.json","badge":"BELFRY","parts":[{"label":"Skull","parent":"world","kind":"box","group":"Head","size":[0.26,0.28,0.26],"offset":[0,1.77,0.01],"color":[200,178,152],"rotation":[0,0,0]},{"label":"Jaw","parent":"world","kind":"box","group":"Head","size":[0.22,0.09,0.24],"offset":[0,1.63,0.02],"color":[200,178,152],"rotation":[0,0,0]},{"label":"Brow","parent":"world","kind":"box","group":"Head","size":[0.26,0.045,0.07],"offset":[0,1.845,0.1],"color":[184,162,136],"rotation":[0,0,0]},{"label":"Nose","parent":"world","kind":"box","group":"Head","size":[0.055,0.07,0.06],"offset":[0,1.745,0.15],"color":[200,178,152],"rotation":[0,0,0]},{"label":"Hair","parent":"world","kind":"box","group":"Head","size":[0.285,0.13,0.285],"offset":[0,1.925,0.0],"color":[148,140,120],"rotation":[0,0,0]},{"label":"Hair back","parent":"world","kind":"box","group":"Head","size":[0.28,0.16,0.06],"offset":[0,1.8,-0.14],"color":[148,140,120],"rotation":[0,0,0]},{"label":"Ear R","parent":"world","kind":"box","group":"Head","size":[0.04,0.09,0.07],"offset":[-0.145,1.78,0.01],"color":[200,178,152],"rotation":[0,0,0]},{"label":"Ear L","parent":"world","kind":"box","group":"Head","size":[0.04,0.09,0.07],"offset":[0.145,1.78,0.01],"color":[200,178,152],"rotation":[0,0,0]},{"label":"Neck","parent":"world","kind":"box","group":"Head","size":[0.13,0.1,0.14],"offset":[0,1.6,0.01],"color":[200,178,152],"rotation":[0,0,0]},{"label":"Shoulder yoke","parent":"world","kind":"box","group":"Body","size":[0.5,0.12,0.26],"offset":[0,1.5,0],"color":[198,192,172],"rotation":[0,0,0]},{"label":"Chest","parent":"world","kind":"box","group":"Body","size":[0.42,0.28,0.26],"offset":[0,1.34,0],"color":[198,192,172],"rotation":[0,0,0]},{"label":"Chest shade","parent":"world","kind":"box","group":"Body","size":[0.44,0.05,0.27],"offset":[0,1.2,0],"color":[180,174,154],"rotation":[0,0,0]},{"label":"Waist","parent":"world","kind":"box","group":"Body","size":[0.34,0.18,0.24],"offset":[0,1.1,0],"color":[186,180,160],"rotation":[0,0,0]},{"label":"Hips","parent":"world","kind":"box","group":"Body","size":[0.38,0.14,0.26],"offset":[0,0.97,0],"color":[150,146,128],"rotation":[0,0,0]},{"label":"Tunic front L","parent":"world","kind":"box","group":"Skirt","size":[0.19,0.34,0.04],"offset":[0.1,0.8,0.135],"color":[198,192,172],"rotation":[0.05236,0,0.03491]},{"label":"Tunic front R","parent":"world","kind":"box","group":"Skirt","size":[0.19,0.34,0.04],"offset":[-0.1,0.8,0.135],"color":[198,192,172],"rotation":[0.05236,0,-0.03491]},{"label":"Tunic back","parent":"world","kind":"box","group":"Skirt","size":[0.34,0.36,0.04],"offset":[0,0.79,-0.135],"color":[188,182,162],"rotation":[-0.05236,0,0]},{"label":"Thigh R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.34,0.19],"offset":[-0.105,0.79,0],"color":[150,146,128],"rotation":[0,0,0]},{"label":"Knee R","parent":"world","kind":"box","group":"Legs","size":[0.18,0.07,0.2],"offset":[-0.105,0.61,0.005],"color":[136,132,114],"rotation":[0,0,0]},{"label":"Shin R","parent":"world","kind":"box","group":"Legs","size":[0.155,0.38,0.17],"offset":[-0.105,0.42,0],"color":[140,136,118],"rotation":[0,0,0]},{"label":"Boot R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.14,0.24],"offset":[-0.105,0.11,0.03],"color":[64,58,50],"rotation":[0,0,0]},{"label":"Boot toe R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.08,0.1],"offset":[-0.105,0.06,0.16],"color":[64,58,50],"rotation":[0,0,0]},{"label":"Sole R","parent":"world","kind":"box","group":"Legs","size":[0.18,0.04,0.28],"offset":[-0.105,0.02,0.05],"color":[42,36,28],"rotation":[0,0,0]},{"label":"Upper arm L","parent":"world","kind":"box","group":"Arms","size":[0.145,0.3,0.16],"offset":[0.315,1.34,0],"color":[186,180,160],"rotation":[0.0,0,-0.10472]},{"label":"Elbow L","parent":"world","kind":"box","group":"Arms","size":[0.15,0.08,0.17],"offset":[0.335,1.17,0],"color":[172,166,146],"rotation":[0,0,0]},{"label":"Forearm L","parent":"world","kind":"box","group":"Arms","size":[0.13,0.26,0.15],"offset":[0.345,1.02,0.005],"color":[178,172,152],"rotation":[0.0,0,-0.06981]},{"label":"Wrist L","parent":"world","kind":"box","group":"Arms","size":[0.135,0.05,0.155],"offset":[0.355,0.89,0.005],"color":[166,160,140],"rotation":[0,0,0]},{"label":"Hand L","parent":"world","kind":"box","group":"Arms","size":[0.135,0.13,0.15],"offset":[0.36,0.8,0.01],"color":[200,178,152],"rotation":[0,0,0]},{"label":"Thumb L","parent":"world","kind":"box","group":"Arms","size":[0.05,0.07,0.06],"offset":[0.29,0.84,0.06],"color":[200,178,152],"rotation":[0,0,0]},{"label":"Thigh L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.34,0.19],"offset":[0.105,0.79,0],"color":[150,146,128],"rotation":[0,0,0]},{"label":"Knee L","parent":"world","kind":"box","group":"Legs","size":[0.18,0.07,0.2],"offset":[0.105,0.61,0.005],"color":[136,132,114],"rotation":[0,0,0]},{"label":"Shin L","parent":"world","kind":"box","group":"Legs","size":[0.155,0.38,0.17],"offset":[0.105,0.42,0],"color":[140,136,118],"rotation":[0,0,0]},{"label":"Boot L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.14,0.24],"offset":[0.105,0.11,0.03],"color":[64,58,50],"rotation":[0,0,0]},{"label":"Boot toe L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.08,0.1],"offset":[0.105,0.06,0.16],"color":[64,58,50],"rotation":[0,0,0]},{"label":"Sole L","parent":"world","kind":"box","group":"Legs","size":[0.18,0.04,0.28],"offset":[0.105,0.02,0.05],"color":[42,36,28],"rotation":[0,0,0]},{"label":"Eye socket R","parent":"world","kind":"box","group":"Head","size":[0.075,0.065,0.03],"offset":[-0.062,1.785,0.13],"color":[58,46,42],"rotation":[0,0,0]},{"label":"Eye socket L","parent":"world","kind":"box","group":"Head","size":[0.075,0.065,0.03],"offset":[0.062,1.785,0.13],"color":[58,46,42],"rotation":[0,0,0]},{"label":"Pupil R","parent":"world","kind":"box","group":"Head","size":[0.035,0.04,0.02],"offset":[-0.062,1.782,0.15],"color":[26,22,24],"rotation":[0,0,0]},{"label":"Pupil L","parent":"world","kind":"box","group":"Head","size":[0.035,0.04,0.02],"offset":[0.062,1.782,0.15],"color":[26,22,24],"rotation":[0,0,0]},{"label":"Glint R","parent":"world","kind":"box","group":"Head","size":[0.014,0.016,0.012],"offset":[-0.05,1.792,0.163],"color":[236,232,220],"rotation":[0,0,0]},{"label":"Glint L","parent":"world","kind":"box","group":"Head","size":[0.014,0.016,0.012],"offset":[0.074,1.792,0.163],"color":[236,232,220],"rotation":[0,0,0]},{"label":"Hood","parent":"world","kind":"box","group":"Hood","size":[0.34,0.3,0.34],"offset":[0,1.84,-0.05],"color":[150,144,126],"rotation":[0,0,0]},{"label":"Hood fold","parent":"world","kind":"box","group":"Hood","size":[0.36,0.06,0.09],"offset":[0,1.72,-0.03],"color":[136,130,114],"rotation":[0,0,0]},{"label":"Muff R","parent":"world","kind":"box","group":"Head","size":[0.09,0.13,0.14],"offset":[-0.16,1.79,0.01],"color":[124,76,68],"rotation":[0,0,0]},{"label":"Muff L","parent":"world","kind":"box","group":"Head","size":[0.09,0.13,0.14],"offset":[0.16,1.79,0.01],"color":[124,76,68],"rotation":[0,0,0]},{"label":"Muff band","parent":"world","kind":"box","group":"Head","size":[0.3,0.05,0.08],"offset":[0,1.865,-0.02],"color":[110,68,60],"rotation":[0,0,0]},{"label":"Coat front","parent":"world","kind":"box","group":"Coat","size":[0.36,0.56,0.05],"offset":[0,1.2,0.13],"color":[172,166,146],"rotation":[0,0,0]},{"label":"Coat tail","parent":"world","kind":"box","group":"Coat","size":[0.34,0.34,0.26],"offset":[0,0.8,-0.01],"color":[158,152,132],"rotation":[0,0,0]},{"label":"Coat slit","parent":"world","kind":"box","group":"Coat","size":[0.04,0.3,0.27],"offset":[0,0.8,0],"color":[136,130,112],"rotation":[0,0,0]},{"label":"Dust hem","parent":"world","kind":"box","group":"Coat","size":[0.38,0.09,0.28],"offset":[0,0.6,0],"color":[134,128,110],"rotation":[0,0,0]},{"label":"Harness 1","parent":"world","kind":"box","group":"Harness","size":[0.42,0.055,0.05],"offset":[0,1.46,0.13],"color":[172,144,98],"rotation":[0.0,0,-0.38397]},{"label":"Harness 2","parent":"world","kind":"box","group":"Harness","size":[0.42,0.055,0.05],"offset":[0,1.38,0.13],"color":[172,144,98],"rotation":[0.0,0,-0.24435]},{"label":"Harness back","parent":"world","kind":"box","group":"Harness","size":[0.42,0.055,0.05],"offset":[0,1.42,-0.13],"color":[172,144,98],"rotation":[0.0,0,0.31416]},{"label":"Belt","parent":"world","kind":"box","group":"Harness","size":[0.4,0.06,0.27],"offset":[0,1.02,0],"color":[150,124,86],"rotation":[0,0,0]},{"label":"Rope coil","parent":"world","kind":"box","group":"Harness","size":[0.19,0.17,0.13],"offset":[0.28,1.46,-0.04],"color":[178,150,104],"rotation":[0.0,0,-0.27925]},{"label":"Rope coil 2","parent":"world","kind":"box","group":"Harness","size":[0.16,0.15,0.11],"offset":[0.3,1.28,-0.04],"color":[164,138,96],"rotation":[0.0,0,-0.27925]},{"label":"Rope run","parent":"world","kind":"box","group":"Harness","size":[0.035,0.86,0.035],"offset":[0.32,0.78,0.0],"color":[178,150,104],"rotation":[0.05236,0,0.05236]},{"label":"Rope end","parent":"world","kind":"box","group":"Harness","size":[0.06,0.1,0.06],"offset":[0.33,0.3,0.02],"color":[152,126,88],"rotation":[0,0,0]},{"label":"Upper arm (mallet)","parent":"world","kind":"box","group":"Arms","size":[0.145,0.3,0.16],"offset":[-0.315,1.3818,0.0923],"color":[186,180,160],"rotation":[0.66323,0,0]},{"label":"Shoulder cap (mallet)","parent":"world","kind":"box","group":"Arms","size":[0.18,0.1,0.2],"offset":[-0.315,1.48,0],"color":[170,164,144],"rotation":[0.66323,0,0]},{"label":"Elbow (mallet)","parent":"world","kind":"box","group":"Arms","size":[0.15,0.09,0.17],"offset":[-0.315,1.2557,0.1909],"color":[172,166,146],"rotation":[0,0,0]},{"label":"Forearm (mallet)","parent":"world","kind":"box","group":"Arms","size":[0.13,0.26,0.15],"offset":[-0.315,1.1226,0.2341],"color":[178,172,152],"rotation":[0.31416,0,0]},{"label":"Hand (mallet)","parent":"world","kind":"box","group":"Arms","size":[0.135,0.13,0.15],"offset":[-0.315,0.9799,0.2805],"color":[200,178,152],"rotation":[0.31416,0,0]},{"label":"Striker haft","parent":"world","kind":"box","group":"Tool","size":[0.045,0.44,0.045],"offset":[-0.42,1.02,0.44],"color":[120,96,64],"rotation":[0.41888,0,-0.10472]},{"label":"Striker head","parent":"world","kind":"box","group":"Tool","size":[0.15,0.13,0.15],"offset":[-0.44,1.22,0.62],"color":[126,118,106],"rotation":[0,0,0]},{"label":"Striker band","parent":"world","kind":"box","group":"Tool","size":[0.16,0.035,0.16],"offset":[-0.44,1.22,0.62],"color":[92,86,76],"rotation":[0,0,0]}]},{"key":"npc-beyond","title":"The Beyond Keeper","note":"Works the lift. Respirator and scarf over the face, goggles lit, soot coat split for climbing, air tank on the back, brake bar in the right hand.","file":"meshforge/NPC_BEYOND.meshforge.json","badge":"BEYOND","parts":[{"label":"Skull","parent":"world","kind":"box","group":"Head","size":[0.26,0.28,0.26],"offset":[0,1.77,0.01],"color":[192,176,148],"rotation":[0,0,0]},{"label":"Jaw","parent":"world","kind":"box","group":"Head","size":[0.22,0.09,0.24],"offset":[0,1.63,0.02],"color":[192,176,148],"rotation":[0,0,0]},{"label":"Brow","parent":"world","kind":"box","group":"Head","size":[0.26,0.045,0.07],"offset":[0,1.845,0.1],"color":[176,160,132],"rotation":[0,0,0]},{"label":"Nose","parent":"world","kind":"box","group":"Head","size":[0.055,0.07,0.06],"offset":[0,1.745,0.15],"color":[192,176,148],"rotation":[0,0,0]},{"label":"Hair","parent":"world","kind":"box","group":"Head","size":[0.285,0.13,0.285],"offset":[0,1.925,0.0],"color":[70,66,64],"rotation":[0,0,0]},{"label":"Hair back","parent":"world","kind":"box","group":"Head","size":[0.28,0.16,0.06],"offset":[0,1.8,-0.14],"color":[70,66,64],"rotation":[0,0,0]},{"label":"Ear R","parent":"world","kind":"box","group":"Head","size":[0.04,0.09,0.07],"offset":[-0.145,1.78,0.01],"color":[192,176,148],"rotation":[0,0,0]},{"label":"Ear L","parent":"world","kind":"box","group":"Head","size":[0.04,0.09,0.07],"offset":[0.145,1.78,0.01],"color":[192,176,148],"rotation":[0,0,0]},{"label":"Neck","parent":"world","kind":"box","group":"Head","size":[0.13,0.1,0.14],"offset":[0,1.6,0.01],"color":[192,176,148],"rotation":[0,0,0]},{"label":"Shoulder yoke","parent":"world","kind":"box","group":"Body","size":[0.5,0.12,0.26],"offset":[0,1.5,0],"color":[74,82,96],"rotation":[0,0,0]},{"label":"Chest","parent":"world","kind":"box","group":"Body","size":[0.42,0.28,0.26],"offset":[0,1.34,0],"color":[74,82,96],"rotation":[0,0,0]},{"label":"Chest shade","parent":"world","kind":"box","group":"Body","size":[0.44,0.05,0.27],"offset":[0,1.2,0],"color":[56,64,78],"rotation":[0,0,0]},{"label":"Waist","parent":"world","kind":"box","group":"Body","size":[0.34,0.18,0.24],"offset":[0,1.1,0],"color":[62,70,84],"rotation":[0,0,0]},{"label":"Hips","parent":"world","kind":"box","group":"Body","size":[0.38,0.14,0.26],"offset":[0,0.97,0],"color":[58,62,72],"rotation":[0,0,0]},{"label":"Tunic front L","parent":"world","kind":"box","group":"Skirt","size":[0.19,0.34,0.04],"offset":[0.1,0.8,0.135],"color":[74,82,96],"rotation":[0.05236,0,0.03491]},{"label":"Tunic front R","parent":"world","kind":"box","group":"Skirt","size":[0.19,0.34,0.04],"offset":[-0.1,0.8,0.135],"color":[74,82,96],"rotation":[0.05236,0,-0.03491]},{"label":"Tunic back","parent":"world","kind":"box","group":"Skirt","size":[0.34,0.36,0.04],"offset":[0,0.79,-0.135],"color":[64,72,86],"rotation":[-0.05236,0,0]},{"label":"Upper arm R","parent":"world","kind":"box","group":"Arms","size":[0.145,0.3,0.16],"offset":[-0.315,1.34,0],"color":[64,72,86],"rotation":[0.0,0,0.10472]},{"label":"Elbow R","parent":"world","kind":"box","group":"Arms","size":[0.15,0.08,0.17],"offset":[-0.335,1.17,0],"color":[50,58,72],"rotation":[0,0,0]},{"label":"Forearm R","parent":"world","kind":"box","group":"Arms","size":[0.13,0.26,0.15],"offset":[-0.345,1.02,0.005],"color":[56,64,78],"rotation":[0.0,0,0.06981]},{"label":"Wrist R","parent":"world","kind":"box","group":"Arms","size":[0.135,0.05,0.155],"offset":[-0.355,0.89,0.005],"color":[44,52,66],"rotation":[0,0,0]},{"label":"Hand R","parent":"world","kind":"box","group":"Arms","size":[0.135,0.13,0.15],"offset":[-0.36,0.8,0.01],"color":[192,176,148],"rotation":[0,0,0]},{"label":"Thumb R","parent":"world","kind":"box","group":"Arms","size":[0.05,0.07,0.06],"offset":[-0.29,0.84,0.06],"color":[192,176,148],"rotation":[0,0,0]},{"label":"Thigh R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.34,0.19],"offset":[-0.105,0.79,0],"color":[58,62,72],"rotation":[0,0,0]},{"label":"Knee R","parent":"world","kind":"box","group":"Legs","size":[0.18,0.07,0.2],"offset":[-0.105,0.61,0.005],"color":[44,48,58],"rotation":[0,0,0]},{"label":"Shin R","parent":"world","kind":"box","group":"Legs","size":[0.155,0.38,0.17],"offset":[-0.105,0.42,0],"color":[48,52,62],"rotation":[0,0,0]},{"label":"Boot R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.14,0.24],"offset":[-0.105,0.11,0.03],"color":[46,42,40],"rotation":[0,0,0]},{"label":"Boot toe R","parent":"world","kind":"box","group":"Legs","size":[0.17,0.08,0.1],"offset":[-0.105,0.06,0.16],"color":[46,42,40],"rotation":[0,0,0]},{"label":"Sole R","parent":"world","kind":"box","group":"Legs","size":[0.18,0.04,0.28],"offset":[-0.105,0.02,0.05],"color":[24,20,18],"rotation":[0,0,0]},{"label":"Thigh L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.34,0.19],"offset":[0.105,0.79,0],"color":[58,62,72],"rotation":[0,0,0]},{"label":"Knee L","parent":"world","kind":"box","group":"Legs","size":[0.18,0.07,0.2],"offset":[0.105,0.61,0.005],"color":[44,48,58],"rotation":[0,0,0]},{"label":"Shin L","parent":"world","kind":"box","group":"Legs","size":[0.155,0.38,0.17],"offset":[0.105,0.42,0],"color":[48,52,62],"rotation":[0,0,0]},{"label":"Boot L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.14,0.24],"offset":[0.105,0.11,0.03],"color":[46,42,40],"rotation":[0,0,0]},{"label":"Boot toe L","parent":"world","kind":"box","group":"Legs","size":[0.17,0.08,0.1],"offset":[0.105,0.06,0.16],"color":[46,42,40],"rotation":[0,0,0]},{"label":"Sole L","parent":"world","kind":"box","group":"Legs","size":[0.18,0.04,0.28],"offset":[0.105,0.02,0.05],"color":[24,20,18],"rotation":[0,0,0]},{"label":"Eye socket R","parent":"world","kind":"box","group":"Head","size":[0.075,0.065,0.03],"offset":[-0.062,1.785,0.13],"color":[58,46,42],"rotation":[0,0,0]},{"label":"Eye socket L","parent":"world","kind":"box","group":"Head","size":[0.075,0.065,0.03],"offset":[0.062,1.785,0.13],"color":[58,46,42],"rotation":[0,0,0]},{"label":"Pupil R","parent":"world","kind":"box","group":"Head","size":[0.035,0.04,0.02],"offset":[-0.062,1.782,0.15],"color":[26,22,24],"rotation":[0,0,0]},{"label":"Pupil L","parent":"world","kind":"box","group":"Head","size":[0.035,0.04,0.02],"offset":[0.062,1.782,0.15],"color":[26,22,24],"rotation":[0,0,0]},{"label":"Glint R","parent":"world","kind":"box","group":"Head","size":[0.014,0.016,0.012],"offset":[-0.05,1.792,0.163],"color":[236,232,220],"rotation":[0,0,0]},{"label":"Glint L","parent":"world","kind":"box","group":"Head","size":[0.014,0.016,0.012],"offset":[0.074,1.792,0.163],"color":[236,232,220],"rotation":[0,0,0]},{"label":"Respirator","parent":"world","kind":"box","group":"Mask","size":[0.22,0.13,0.12],"offset":[0,1.665,0.15],"color":[76,70,64],"rotation":[0,0,0]},{"label":"Filter R","parent":"world","kind":"box","group":"Mask","size":[0.08,0.09,0.06],"offset":[-0.1,1.65,0.21],"color":[120,104,72],"rotation":[0,0,0]},{"label":"Filter L","parent":"world","kind":"box","group":"Mask","size":[0.08,0.09,0.06],"offset":[0.1,1.65,0.21],"color":[120,104,72],"rotation":[0,0,0]},{"label":"Respire strap","parent":"world","kind":"box","group":"Mask","size":[0.24,0.05,0.2],"offset":[0,1.7,-0.02],"color":[64,58,54],"rotation":[0,0,0]},{"label":"Scarf","parent":"world","kind":"box","group":"Mask","size":[0.3,0.1,0.28],"offset":[0,1.57,0.01],"color":[138,66,60],"rotation":[0,0,0]},{"label":"Scarf tail","parent":"world","kind":"box","group":"Mask","size":[0.09,0.26,0.05],"offset":[0.1,1.42,0.13],"color":[138,66,60],"rotation":[0.06981,0,0.15708]},{"label":"Goggle strap","parent":"world","kind":"box","group":"Mask","size":[0.27,0.05,0.27],"offset":[0,1.875,0],"color":[58,54,50],"rotation":[0,0,0]},{"label":"Goggle R","parent":"world","kind":"box","group":"Mask","size":[0.075,0.075,0.045],"offset":[-0.065,1.875,0.13],"color":[70,64,58],"rotation":[0,0,0]},{"label":"Goggle L","parent":"world","kind":"box","group":"Mask","size":[0.075,0.075,0.045],"offset":[0.065,1.875,0.13],"color":[70,64,58],"rotation":[0,0,0]},{"label":"Lens R","parent":"world","kind":"box","group":"Mask","size":[0.048,0.048,0.02],"offset":[-0.065,1.875,0.155],"color":[246,190,120],"rotation":[0,0,0],"glow":[140,80,30]},{"label":"Lens L","parent":"world","kind":"box","group":"Mask","size":[0.048,0.048,0.02],"offset":[0.065,1.875,0.155],"color":[246,190,120],"rotation":[0,0,0],"glow":[140,80,30]},{"label":"Hood","parent":"world","kind":"box","group":"Hood","size":[0.34,0.26,0.34],"offset":[0,1.86,-0.06],"color":[54,52,56],"rotation":[0,0,0]},{"label":"Coat front","parent":"world","kind":"box","group":"Coat","size":[0.36,0.58,0.05],"offset":[0,1.18,0.13],"color":[62,60,64],"rotation":[0,0,0]},{"label":"Coat tail","parent":"world","kind":"box","group":"Coat","size":[0.34,0.36,0.26],"offset":[0,0.78,-0.01],"color":[54,52,56],"rotation":[0,0,0]},{"label":"Coat split","parent":"world","kind":"box","group":"Coat","size":[0.04,0.32,0.27],"offset":[0,0.78,0],"color":[42,40,44],"rotation":[0,0,0]},{"label":"Coat hem","parent":"world","kind":"box","group":"Coat","size":[0.38,0.09,0.28],"offset":[0,0.58,0],"color":[46,44,48],"rotation":[0,0,0]},{"label":"Belt","parent":"world","kind":"box","group":"Coat","size":[0.4,0.07,0.27],"offset":[0,1.03,0],"color":[92,68,46],"rotation":[0,0,0]},{"label":"Buckle","parent":"world","kind":"box","group":"Coat","size":[0.075,0.075,0.04],"offset":[0,1.03,0.145],"color":[180,152,98],"rotation":[0,0,0]},{"label":"Tank","parent":"world","kind":"box","group":"Pack","size":[0.28,0.38,0.15],"offset":[0,1.34,-0.27],"color":[88,86,88],"rotation":[0,0,0]},{"label":"Tank band","parent":"world","kind":"box","group":"Pack","size":[0.3,0.05,0.17],"offset":[0,1.42,-0.27],"color":[66,64,66],"rotation":[0,0,0]},{"label":"Tank valve","parent":"world","kind":"box","group":"Pack","size":[0.055,0.1,0.055],"offset":[0.11,1.6,-0.27],"color":[132,122,102],"rotation":[0,0,0]},{"label":"Hose","parent":"world","kind":"box","group":"Pack","size":[0.04,0.26,0.04],"offset":[0.14,1.5,-0.14],"color":[96,90,82],"rotation":[-0.45379,0,-0.24435]},{"label":"Ember lamp","parent":"world","kind":"box","group":"Lamp","size":[0.13,0.15,0.11],"offset":[-0.26,1.0,0.1],"color":[212,146,84],"rotation":[0,0,0],"glow":[150,74,28]},{"label":"Lamp cap","parent":"world","kind":"box","group":"Lamp","size":[0.15,0.04,0.13],"offset":[-0.26,1.09,0.1],"color":[88,70,50],"rotation":[0,0,0]},{"label":"Lamp frame","parent":"world","kind":"box","group":"Lamp","size":[0.15,0.03,0.13],"offset":[-0.26,0.91,0.1],"color":[88,70,50],"rotation":[0,0,0]},{"label":"Upper arm (bar)","parent":"world","kind":"box","group":"Arms","size":[0.145,0.3,0.16],"offset":[0.315,1.359,0.0513],"color":[64,72,86],"rotation":[0.34907,0,0]},{"label":"Shoulder cap (bar)","parent":"world","kind":"box","group":"Arms","size":[0.18,0.1,0.2],"offset":[0.315,1.48,0],"color":[48,56,70],"rotation":[0.34907,0,0]},{"label":"Elbow (bar)","parent":"world","kind":"box","group":"Arms","size":[0.15,0.09,0.17],"offset":[0.315,1.2087,0.106],"color":[50,58,72],"rotation":[0,0,0]},{"label":"Forearm (bar)","parent":"world","kind":"box","group":"Arms","size":[0.13,0.26,0.15],"offset":[0.315,1.0875,0.176],"color":[56,64,78],"rotation":[0.5236,0,0]},{"label":"Hand (bar)","parent":"world","kind":"box","group":"Arms","size":[0.135,0.13,0.15],"offset":[0.315,0.9575,0.251],"color":[192,176,148],"rotation":[0.5236,0,0]},{"label":"Gauntlet","parent":"world","kind":"box","group":"Arms","size":[0.17,0.14,0.18],"offset":[0.4,0.86,0.3],"color":[104,94,80],"rotation":[0,0,0]},{"label":"Brake bar","parent":"world","kind":"box","group":"Tool","size":[0.05,0.09,0.6],"offset":[0.4,0.8,0.34],"color":[130,126,118],"rotation":[0,0,0]},{"label":"Brake grip","parent":"world","kind":"box","group":"Tool","size":[0.075,0.075,0.11],"offset":[0.4,0.8,0.63],"color":[96,74,50],"rotation":[0,0,0]},{"label":"Brake hook","parent":"world","kind":"box","group":"Tool","size":[0.05,0.17,0.05],"offset":[0.4,0.92,0.08],"color":[146,138,124],"rotation":[-0.34907,0,0]}]}]}]};
+</script>
+<script>
+
+const ALL = window.__ALL__;
+const DESIGNS = {};
+for(const sec of ALL.sections) for(const s of sec.cards) DESIGNS[s.key] = s;
+const NAMES = Object.keys(DESIGNS);
+const FACES = [
+  {n:[0,0,1],  v:[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]], k:1.00},
+  {n:[0,0,-1], v:[[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1]], k:0.68},
+  {n:[1,0,0],  v:[[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]], k:0.86},
+  {n:[-1,0,0], v:[[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]], k:0.86},
+  {n:[0,1,0],  v:[[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]], k:1.24},
+  {n:[0,-1,0], v:[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]], k:0.50}
+];
+const L1=(()=>{const l=[0.42,0.86,0.30],m=Math.hypot(...l);return l.map(v=>v/m)})();
+const L2=(()=>{const l=[-0.55,0.18,-0.62],m=Math.hypot(...l);return l.map(v=>v/m)})();
+
+function rotM(r){
+  const cx=Math.cos(r[0]),sx=Math.sin(r[0]),cy=Math.cos(r[1]),sy=Math.sin(r[1]),cz=Math.cos(r[2]),sz=Math.sin(r[2]);
+  return [
+    [cy*cz+sy*sx*sz, -cy*sz+sy*sx*cz, sy*cx],
+    [cx*sz,           cx*cz,         -sx],
+    [-sy*cz+cy*sx*sz, sy*sz+cy*sx*cz, cy*cx]
+  ];
+}
+const apply=(M,v)=>[M[0][0]*v[0]+M[0][1]*v[1]+M[0][2]*v[2],
+                    M[1][0]*v[0]+M[1][1]*v[1]+M[1][2]*v[2],
+                    M[2][0]*v[0]+M[2][1]*v[1]+M[2][2]*v[2]];
+
+// ---- pre-bake geometry (world space) so turntable frames only project
+function bake(parts){
+  const out=[];
+  for(const p of parts){
+    const M=rotM(p.rotation||[0,0,0]);
+    const hx=p.size[0]/2, hy=p.size[1]/2, hz=p.size[2]/2;
+    for(const f of FACES){
+      const quad=f.v.map(s=>{
+        const w=apply(M,[s[0]*hx,s[1]*hy,s[2]*hz]);
+        return [w[0]+p.offset[0], w[1]+p.offset[1], w[2]+p.offset[2]];
+      });
+      const nn=apply(M,f.n);
+      const lit=Math.max(0,nn[0]*L1[0]+nn[1]*L1[1]+nn[2]*L1[2]);
+      const fill=Math.max(0,nn[0]*L2[0]+nn[1]*L2[1]+nn[2]*L2[2]);
+      const shade=(0.58+0.62*lit+0.26*fill)*f.k;
+      const c=p.color, g=p.glow;
+      const col=[
+        Math.min(255,Math.round(c[0]*shade+(g?80:0))),
+        Math.min(255,Math.round(c[1]*shade+(g?62:0))),
+        Math.min(255,Math.round(c[2]*shade+(g?34:0)))
+      ];
+      out.push({quad, col});
+    }
+  }
+  return out;
+}
+const BAKED={};
+for(const k of NAMES) BAKED[k]=bake(DESIGNS[k].parts);
+
+function camera(yaw,pitch,dist,cy){
+  const cp=Math.cos(pitch), sp=Math.sin(pitch);
+  const ex=Math.sin(yaw)*cp*dist, ey=cy+sp*dist, ez=Math.cos(yaw)*cp*dist;
+  const fx=-Math.sin(yaw)*cp, fy=-sp, fz=-Math.cos(yaw)*cp;
+  let rx=-fz, ry=0, rz=fx;
+  const rl=Math.hypot(rx,rz)||1; rx/=rl; rz/=rl;
+  const ux=ry*fz-rz*fy, uy=rz*fx-rx*fz, uz=rx*fy-ry*fx;
+  return {ex,ey,ez,fx,fy,fz,rx,ry,rz,ux,uy,uz};
+}
+
+// ---- z-buffer software renderer
+const cache={};
+function buffers(W,H){
+  const key=W+'x'+H;
+  if(!cache[key]) cache[key]={img:new ImageData(W,H), zb:new Float32Array(W*H), dark:new Uint8Array(W*H)};
+  return cache[key];
+}
+function draw(cv,key,yaw,pitch,opts){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const cssW=cv.clientWidth||300, cssH=cv.clientHeight||246;
+  const cap=Math.sqrt(760000/(cssW*cssH*dpr*dpr));
+  const s=dpr*Math.min(1,cap);
+  const W=Math.max(80,Math.round(cssW*s)), H=Math.max(60,Math.round(cssH*s));
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const ctx=cv.getContext('2d');
+  const B=buffers(W,H), img=B.img, zb=B.zb, dark=B.dark;
+  const px=new Uint32Array(img.data.buffer);
+  zb.fill(0); dark.fill(0);
+  // backdrop
+  for(let y=0;y<H;y++){
+    const t=y/(H-1);
+    const r=Math.round(19+(13-19)*t), g=Math.round(24+(17-24)*t), b=Math.round(30+(21-30)*t);
+    const v=(255<<24)|(b<<16)|(g<<8)|r;
+    px.fill(v, y*W, y*W+W);
+  }
+  const parts=DESIGNS[key].parts;
+  let maxY=1, minX=0, maxX2=0, minZ=0, maxZ=0;
+  for(const p of parts){
+    const ex=p.size[0]*0.75, ez=p.size[2]*0.75;
+    maxY=Math.max(maxY,p.offset[1]+p.size[1]*0.75);
+    minX=Math.min(minX,p.offset[0]-ex); maxX2=Math.max(maxX2,p.offset[0]+ex);
+    minZ=Math.min(minZ,p.offset[2]-ez); maxZ=Math.max(maxZ,p.offset[2]+ez);
+  }
+  const bbW=Math.max(0.2,maxX2-minX), bbD=Math.max(0.2,maxZ-minZ);
+  const R=0.5*Math.hypot(bbW,maxY,bbD);
+  const cy=maxY*0.5, dist=R*2.9, focal=1.32*H*(opts&&opts.zoom?opts.zoom:1);
+  const cam=camera(yaw,pitch,dist,cy);
+  const proj=(v)=>{
+    const dx=v[0]-cam.ex, dy=v[1]-cam.ey, dz=v[2]-cam.ez;
+    const xv=dx*cam.rx+dy*cam.ry+dz*cam.rz;
+    const yv=dx*cam.ux+dy*cam.uy+dz*cam.uz;
+    const zv=Math.max(dx*cam.fx+dy*cam.fy+dz*cam.fz,0.15);
+    return [W/2+focal*xv/zv, H/2-focal*yv/zv, 1/zv];
+  };
+  for(const face of BAKED[key]){
+    const P=[proj(face.quad[0]),proj(face.quad[1]),proj(face.quad[2]),proj(face.quad[3])];
+    const col=(255<<24)|(face.col[2]<<16)|(face.col[1]<<8)|face.col[0];
+    for(const tri of [[0,1,2],[0,2,3]]){
+      const a=P[tri[0]], b=P[tri[1]], c=P[tri[2]];
+      let minx=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0])));
+      let maxx=Math.min(W-1,Math.ceil(Math.max(a[0],b[0],c[0])));
+      let miny=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1])));
+      let maxy=Math.min(H-1,Math.ceil(Math.max(a[1],b[1],c[1])));
+      if(minx>maxx||miny>maxy) continue;
+      const den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);
+      if(Math.abs(den)<1e-9) continue;
+      for(let y=miny;y<=maxy;y++){
+        const yy=y+0.5, row=y*W;
+        for(let x=minx;x<=maxx;x++){
+          const xx=x+0.5;
+          const w0=((b[1]-c[1])*(xx-c[0])+(c[0]-b[0])*(yy-c[1]))/den;
+          if(w0<0) continue;
+          const w1=((c[1]-a[1])*(xx-c[0])+(a[0]-c[0])*(yy-c[1]))/den;
+          if(w1<0) continue;
+          const w2=1-w0-w1;
+          if(w2<0) continue;
+          const z=w0*a[2]+w1*b[2]+w2*c[2];
+          const i=row+x;
+          if(z>zb[i]){zb[i]=z; px[i]=col;}
+        }
+      }
+    }
+  }
+  // crease + silhouette pass
+  for(let y=0;y<H;y++){
+    const row=y*W;
+    for(let x=0;x<W;x++){
+      const i=row+x, z=zb[i];
+      let edge=false;
+      if(x+1<W){
+        const z2=zb[i+1];
+        if((z>0)!==(z2>0)) edge=true;
+        else if(z>0&&z2>0){const a=Math.max(z,z2); if(Math.abs(z-z2)/a>0.05) edge=true;}
+      }
+      if(!edge&&y+1<H){
+        const z2=zb[i+W];
+        if((z>0)!==(z2>0)) edge=true;
+        else if(z>0&&z2>0){const a=Math.max(z,z2); if(Math.abs(z-z2)/a>0.05) edge=true;}
+      }
+      if(edge) dark[i]=1;
+    }
+  }
+  for(let y=H-1;y>=0;y--){
+    const row=y*W;
+    for(let x=W-1;x>=0;x--){
+      const i=row+x;
+      if(!dark[i]) continue;
+      if(x+1<W) dark[i+1]=2;
+      if(y+1<H) dark[i+W]=2;
+    }
+  }
+  for(let i=0;i<W*H;i++){
+    if(!dark[i]) continue;
+    const v=px[i];
+    const r=(v&255)*0.46|0, g=((v>>8)&255)*0.46|0, b=((v>>16)&255)*0.46|0;
+    px[i]=(255<<24)|(b<<16)|(g<<8)|r;
+  }
+  ctx.putImageData(img,0,0);
+
+  // ground shadow
+  const feet=proj([0,0,0]);
+  const rw=Math.max(6,Math.min(W,H)*0.10*bbW+Math.min(W,H)*0.06);
+  ctx.save();
+  ctx.globalCompositeOperation='multiply';
+  ctx.translate(feet[0],feet[1]+Math.max(1,H*0.004));
+  ctx.scale(1,0.30);
+  const gr=ctx.createRadialGradient(0,0,0,0,0,rw);
+  gr.addColorStop(0,'rgba(96,86,72,1)'); gr.addColorStop(0.55,'rgba(150,140,124,1)'); gr.addColorStop(1,'rgba(255,255,255,1)');
+  ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(0,0,rw,0,6.2832); ctx.fill();
+  ctx.restore();
+  if(opts && opts.wire){
+    ctx.strokeStyle='rgba(130,200,255,.85)'; ctx.lineWidth=1;
+    const pr=proj;
+    for(const face of BAKED[key]){
+      ctx.beginPath();
+      for(let i=0;i<4;i++){const q=pr(face.quad[i]); if(i===0)ctx.moveTo(q[0],q[1]); else ctx.lineTo(q[0],q[1]);}
+      ctx.closePath(); ctx.stroke();
+    }
+  }
+}
+
+
+</script>
+<script>
+const DESIGN = {};
+for (const s of window.__ALL__.sections[0].cards) DESIGN[s.key] = s;
+const KEYS = Object.keys(DESIGN);
+const QUOTE = {"npc-pilgrim": "“A little shelter. The old crossing still has its keeper.”", "npc-bellkeeper": "“I was waiting for the carrying bell. Yours is not its sound.”", "npc-workshop": "“Stand clear of the furnace. The glass no longer sings.”", "npc-belfry": "“Three notes. Then a silence. It always bites after the silence.”", "npc-beyond": "“Beyond this lift, the earth keeps its own fire.”"};
+const META = {"npc-pilgrim": {"room": "shelter", "var": "imara", "call": "api.attemptSpawnMob(\"NPC\", x, y, z, {name:\"The Pilgrim\",  variation:\"imara\", playSoundOnSpawn:false})"}, "npc-bellkeeper": {"room": "refuge", "var": "enoch", "call": "api.attemptSpawnMob(\"NPC\", x, y, z, {name:\"The Bellkeeper\", variation:\"enoch\", playSoundOnSpawn:false})"}, "npc-workshop": {"room": "workshop", "var": "imara", "call": "api.attemptSpawnMob(\"NPC\", x, y, z, {name:\"The Weaver\",  variation:\"imara\", playSoundOnSpawn:false})"}, "npc-belfry": {"room": "belfry", "var": "imara", "call": "api.attemptSpawnMob(\"NPC\", x, y, z, {name:\"The Weaver\",  variation:\"imara\", playSoundOnSpawn:false})"}, "npc-beyond": {"room": "beyond", "var": "imara", "call": "api.attemptSpawnMob(\"NPC\", x, y, z, {name:\"The Weaver\",  variation:\"imara\", playSoundOnSpawn:false})"}};
+const stage = document.getElementById('stage');
+const state = {sel: KEYS[0], yaw: 0.34, pitch: 0.13, spin: false, wire: false};
+
+function paintHero(){
+  draw(stage, state.sel, state.yaw, state.pitch, {wire: state.wire, zoom: 1.16});
+  const d = DESIGN[state.sel], m = META[state.sel];
+  document.getElementById('hTag').textContent = m.room;
+  document.getElementById('hTitle').textContent = d.title;
+  document.getElementById('hNote').textContent = d.note;
+  document.getElementById('hQuote').textContent = QUOTE[state.sel];
+  document.getElementById('hParts').textContent = d.parts.length;
+  document.getElementById('hVar').textContent = m.var;
+  document.getElementById('hCall').textContent = m.call;
+  document.querySelectorAll('.row').forEach(r => r.classList.toggle('on', r.dataset.k === state.sel));
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('sel', c.dataset.k === state.sel));
+}
+
+/* ---- card canvases ---- */
+document.querySelectorAll('.card').forEach(card => {
+  const cv = card.querySelector('canvas');
+  const key = card.dataset.k;
+  let yaw = 0.34, pitch = 0.13, drag = null;
+  const render = () => draw(cv, key, yaw, pitch, {zoom: 0.98});
+  render();
+  cv.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, yaw, pitch};
+    cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    yaw = drag.yaw - (e.clientX - drag.x) * 0.009;
+    pitch = Math.max(-0.12, Math.min(0.6, drag.pitch + (e.clientY - drag.y) * 0.005));
+    render();
+  });
+  const stop = () => drag = null;
+  cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
+  card.addEventListener('click', () => { state.sel = key; paintHero(); });
+});
+
+/* ---- hero orbit ---- */
+let hd = null;
+stage.addEventListener('pointerdown', e => { hd = {x:e.clientX, y:e.clientY, yaw:state.yaw, pitch:state.pitch};
+  stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e => {
+  if (!hd) return;
+  state.yaw = hd.yaw - (e.clientX - hd.x) * 0.008;
+  state.pitch = Math.max(-0.12, Math.min(0.62, hd.pitch + (e.clientY - hd.y) * 0.005));
+  paintHero();
+});
+const hstop = () => hd = null;
+stage.addEventListener('pointerup', hstop); stage.addEventListener('pointercancel', hstop);
+
+document.querySelectorAll('.row').forEach(r => r.onclick = () => { state.sel = r.dataset.k; paintHero(); });
+document.getElementById('bSpin').onclick = e => {
+  state.spin = !state.spin; e.target.classList.toggle('on', state.spin);
+  if (state.spin) spin();
+};
+function spin(){ if (!state.spin) return; state.yaw += 0.012; paintHero(); requestAnimationFrame(spin); }
+document.getElementById('bWire').onclick = e => {
+  state.wire = !state.wire; e.target.classList.toggle('on', state.wire); paintHero();
+};
+document.getElementById('bFront').onclick = () => { state.yaw = 0.34; state.pitch = 0.13; paintHero(); };
+window.addEventListener('resize', () => {
+  paintHero();
+  document.querySelectorAll('.card').forEach(c => draw(c.querySelector('canvas'), c.dataset.k, 0.34, 0.13, {zoom: 0.98}));
+});
+paintHero();
+</script>
+</body></html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollowreach · Icon Design Lab</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#07090c; --panel:#0d1117; --panel2:#11161d; --line:#212936;
+    --bone:#cfc3a8; --parch:#efe4cd; --white:#f8f2e2;
+    --brass:#a8842f; --gold:#f0c14b; --glow:#ffe9a8;
+    --crim:#a83b32; --rust:#c25b3a; --teal:#69b8a4; --verd:#2f6b5e;
+    --moth:#b9c9e0; --ash:#39424f; --steel:#6c7682;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--parch);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;line-height:1.5;
+    background-image:radial-gradient(1100px 500px at 50% -10%,#151c26 0%,rgba(7,9,12,0) 70%);}
+  .wrap{max-width:1180px;margin:0 auto;padding:56px 26px 120px}
+
+  /* ---------------------------------------------------------------- head */
+  .eyebrow{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--brass)}
+  h1{font-family:var(--serif);font-size:44px;line-height:1.05;font-weight:600;
+     letter-spacing:.01em;margin:12px 0 14px;color:var(--white)}
+  h1 em{font-style:italic;color:var(--gold)}
+  .lede{max-width:66ch;color:#a9b2bf;font-size:14.5px}
+  .lede b{color:var(--parch);font-weight:600}
+  .rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:34px 0}
+
+  /* palette */
+  .pal{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+  .sw{width:74px;border:1px solid var(--line);background:var(--panel);padding:6px 7px 7px}
+  .sw i{display:block;height:26px;margin-bottom:6px}
+  .sw span{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#8c97a5}
+
+  /* ------------------------------------------------------------- section */
+  section{margin-top:58px}
+  .shead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+  .shead h2{font-family:var(--serif);font-size:25px;font-weight:600;color:var(--white);letter-spacing:.02em}
+  .shead .idx{font-size:11px;letter-spacing:.3em;color:var(--brass)}
+  .snote{font-size:12.5px;color:#8c97a5;margin:9px 0 22px;max-width:78ch}
+
+  .opts{display:grid;gap:16px}
+  .opts.c4{grid-template-columns:repeat(3,1fr)}
+  .opt{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);padding:16px 16px 14px;cursor:pointer;
+    transition:border-color .16s,transform .16s,box-shadow .16s}
+  .opt:hover{border-color:#3a4657;transform:translateY(-1px)}
+  .opt[aria-checked="true"]{border-color:var(--gold);
+    box-shadow:0 0 0 1px rgba(240,193,75,.35),0 18px 40px -22px rgba(240,193,75,.55)}
+  .opt .tick{position:absolute;top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;
+    background:var(--gold);color:#0b0d10;font-size:12px;font-weight:800;display:none;
+    align-items:center;justify-content:center;content:""}
+  .opt[aria-checked="true"] .tick{display:flex}
+  .art{display:flex;gap:10px;align-items:flex-end;justify-content:center;
+    padding:6px 0 14px;min-height:104px}
+  .art.tiers{gap:8px}
+  .ic{background:
+      radial-gradient(60% 50% at 50% 38%,rgba(105,184,164,.10),rgba(0,0,0,0) 72%),
+      linear-gradient(180deg,#0a0d11,#0e131a);
+    border:1px solid #1b222c;display:grid;place-items:center}
+  .ic.big{width:88px;height:88px}
+  .ic.mid{width:60px;height:60px}
+  .art.tiers .ic.big{width:60px;height:60px}
+  .ic svg{display:block;shape-rendering:crispEdges}
+  .tiername{text-align:center;font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+    color:#77828f;margin-top:5px}
+  .opt h3{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--white);letter-spacing:.02em}
+  .opt p{font-size:12px;color:#8c97a5;margin-top:4px;min-height:32px}
+  .tiny{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;
+    border-top:1px solid #1a212b}
+  .tiny span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#5f6a77}
+  .tiny .row{display:flex;gap:7px;margin-left:auto;align-items:center}
+  .tiny .cell{width:24px;height:24px;background:#0a0d11;border:1px solid #1b222c;display:grid;place-items:center}
+  .tiny .cell.lg{width:32px;height:32px}
+
+  /* --------------------------------------------------------------- board */
+  .board{margin-top:26px;border:1px solid var(--line);background:#080b0f;padding:22px}
+  .board .bar{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .board .bar h4{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--parch)}
+  .board .bar .hint{font-size:11px;color:#6c7682}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+  .card{background:linear-gradient(180deg,#0c1016,#090c11);border:1px solid #1d242f;
+    display:flex;flex-direction:column;min-height:210px}
+  .card.sel{border-color:var(--gold);box-shadow:0 0 0 1px rgba(240,193,75,.3)}
+  .card .cap{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#5b6572;
+    text-align:center;padding:6px 0;border-bottom:1px solid #161c24}
+  .card .well{height:96px;display:grid;place-items:center;
+    background:radial-gradient(70% 60% at 50% 42%,rgba(120,150,180,.13),rgba(0,0,0,0) 74%)}
+  .card .well svg{shape-rendering:crispEdges}
+  .card h5{font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;
+    color:var(--white);font-weight:800;padding:10px 8px 4px}
+  .card .d{font-size:10px;color:#7c8794;text-align:center;padding:0 10px;flex:1}
+  .card .btn{margin:10px 8px 8px;border-top:1px solid #1d242f;padding-top:7px;
+    font-size:9px;letter-spacing:.18em;text-transform:uppercase;text-align:center;color:#aab4c1}
+
+  /* --------------------------------------------------------------- plate */
+  .plates{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+  .plate{background:#080b0f;border:1px solid var(--line);padding:26px 20px;text-align:center}
+  .tagbox{display:inline-block;background:#12161d;border:2px solid #3a2c15;padding:8px 20px 7px}
+  .tagbox .n{font-size:19px;font-weight:700;color:#f6e9c9;letter-spacing:.01em}
+  .tagbox .j{font-size:13px;color:#c8a24a;margin-top:3px}
+  .tagbox .j.inline{margin-top:0;display:inline}
+  .plate .lab{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#5f6a77;margin-top:16px}
+
+  /* ---------------------------------------------------------------- copy */
+  .copybox{margin-top:26px;background:var(--panel);border:1px solid var(--line);padding:16px}
+  .copybox code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;
+    color:var(--gold);white-space:pre-wrap;word-break:break-word}
+  .copybox p{font-size:11.5px;color:#8c97a5;margin-bottom:10px}
+  footer{margin-top:70px;font-size:11.5px;color:#5f6a77;border-top:1px solid var(--line);padding-top:18px}
+</style></head><body><div class="wrap">
+
+<div class="eyebrow">Hollowreach · The Exchange Steward · design lab</div>
+<h1>Every icon, <em>twenty-one ways</em>.</h1>
+<p class="lede">Same nine texture slots, so any combination here ships without touching the world code
+or growing the pack: <b>nine 32&times;32 PNGs, ten files total</b>. Every shape is drawn on a 32-unit grid
+with pixel edges — no gradients that break at 24px, no detail that survives only at full size. Pick one
+per section, then copy the line at the bottom and paste it to me.</p>
+
+<div class="pal" id="pal"></div>
+<div class="rule"></div>
+
+<div id="sections"></div>
+
+<section>
+  <div class="shead"><span class="idx">07</span><h2>His plate</h2></div>
+  <p class="snote">Not a texture — this is engine text, so it is a free choice either way. Plate 0 is
+  the current default. The occupation line is the whole reason it exists.</p>
+  <div class="plates">
+    <div class="plate"><div class="tagbox"><div class="n">The Exchange Steward</div>
+      <div class="j">Shopkeeper &middot; crates, thread and coin</div></div>
+      <div class="lab">plate 0 · two lines, one box</div></div>
+    <div class="plate"><div class="tagbox"><div class="n">The Exchange Steward</div></div>
+      <div class="lab">plate 2 · name only</div></div>
+    <div class="plate"><div class="tagbox"><div><span class="n">The Exchange Steward</span>
+      <span class="j inline">&nbsp;&nbsp;&middot;&nbsp;&nbsp;Shopkeeper</span></div></div>
+      <div class="lab">plate 1 · one line</div></div>
+    <div class="plate"><div class="tagbox" style="background:#22283b;border-color:#3a4356">
+      <div class="n" style="color:#fff">The Exchange Steward</div>
+      <div class="j" style="color:#9fb0c0">Shopkeeper</div></div>
+      <div class="lab">alt · the engine's own blue box</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><span class="idx">08</span><h2>The board, live</h2></div>
+  <p class="snote">Both screens, drawn with whatever you have picked above. The chooser is the three
+  counters; the crate counter is the four tiers plus size. This is the only view that matters — it is
+  what you actually press.</p>
+  <div class="board">
+    <div class="bar"><h4 id="bt1">Choose a counter</h4>
+      <span class="hint" id="bt2"></span>
+      <span class="hint" style="margin-left:auto">nothing animates · every card is static</span></div>
+    <div class="grid" id="boardA"></div>
+    <div class="bar" style="margin-top:26px"><h4>Buy crates</h4>
+      <span class="hint">0 held · four tiers · always for sale</span></div>
+    <div class="grid" id="boardB"></div>
+  </div>
+
+  <div class="copybox">
+    <p>Copy this and paste it back to me — it is the whole brief:</p>
+    <code id="copyline"></code>
+  </div>
+</section>
+
+<footer>
+  Hollowreach · The Exchange Steward · icon set 01 · nothing here animates, so no choice in this file
+  can reintroduce per-tick client writes.
+</footer>
+</div>
+
+<script>
+/* ==== the icon set ==== */
+/*  HOLLOWREACH — ICON DESIGN SYSTEM
+    Every icon is drawn on a 32x32 grid with crisp pixel edges, because that is what a Bloxd
+    item texture actually is: a 32px PNG rendered small on a card. Shapes only — no thin lines,
+    no text, no gradients that break when scaled down.
+    Palette is Silksong-adjacent: bone and parchment against ash, with brass, oxblood, verdigris
+    and one cold moth-blue. Nothing is fully saturated except the gold, which is what makes the
+    coin read as money at 24 pixels. */
+const P = {
+  ink:'#080a0d', deep:'#12161d', slate:'#1e2530', ash:'#39424f', steel:'#6c7682',
+  bone:'#cfc3a8', parch:'#efe4cd', white:'#f8f2e2',
+  ox:'#6d241f', crim:'#a83b32', rust:'#c25b3a',
+  brass:'#a8842f', gold:'#f0c14b', glow:'#ffe9a8',
+  verd:'#2f6b5e', teal:'#69b8a4', mint:'#a8e0cf',
+  moth:'#b9c9e0', pale:'#dfe8f4',
+  viol:'#6d4fa0', lilac:'#a98ade'
+};
+const r = (x,y,w,h,f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+const poly = (pts,f) => `<polygon points="${pts}" fill="${f}"/>`;
+
+/*  A REAL PIXEL DISC. Computed per row so the silhouette is round at 32px and still crisp —
+    a coin drawn with straight bars reads as a chest, which is what the first attempt did. */
+function disc(cx, cy, rad, fill) {
+  let out = '';
+  for (let y = Math.ceil(cy - rad); y <= Math.floor(cy + rad); y++) {
+    const dy = y - cy;
+    const w = Math.floor(Math.sqrt(Math.max(0, rad*rad - dy*dy)));
+    if (w <= 0) continue;
+    out += r(cx - w, y, w*2, 1, fill);
+  }
+  return out;
+}
+
+
+/*  A COIN SEEN EDGE-ON: a bright top face, a gold body, a dark underside. Stacking these is
+    what makes a pile of money; overlapping discs just made a logo. */
+function slab(x, y, w, top, body, shade) {
+  return r(x, y, w, 1, top) + r(x, y+1, w, 3, body) + r(x, y+4, w, 1, shade);
+}
+
+/* ------------------------------------------------------------------ crates */
+/*  THREE SETS, FOUR TIERS EACH. The tier must be legible from the silhouette alone, so each
+    set changes one thing per tier: number of bands, colour of the seal, brightness of the
+    glow. Never rely on hue alone — the count is what reads at card size. */
+const TIERS = [
+  { k:'frayed',   c:'#8d949c', seal:P.steel, glow:'#9aa3ad' },
+  { k:'even',     c:'#b4813f', seal:P.brass, glow:P.gold },
+  { k:'fine',     c:'#8f74c9', seal:P.lilac, glow:P.pale },
+  { k:'flawless', c:'#d8b13c', seal:P.glow,  glow:P.glow }
+];
+
+/* A · CHAINED CRATE — a banded chest with a wax seal and a chain. Bands = tier. */
+function crateChained(t, i) {
+  const T = TIERS[i];
+  let s = '';
+  s += r(4,10,24,18,P.ink);                                  // body shadow
+  s += r(5,11,22,16,T.c);                                    // body
+  s += r(5,11,22,2,P.parch);                                 // lid highlight
+  s += r(5,24,22,3,P.slate);                                 // base shade
+  const bands = [1,2,2,3][i];
+  const pos = bands === 1 ? [15] : bands === 2 ? [11,21] : [9,15,23];
+  for (const x of pos) { s += r(x-1,11,3,16,P.ash); s += r(x,11,1,16,P.bone); }
+  s += r(4,15,24,3,P.ash); s += r(4,16,24,1,P.steel);        // horizontal strap
+  s += r(14,14,5,5,T.seal); s += r(15,15,3,3,T.glow);        // wax seal
+  for (let k=0;k<=i;k++) s += r(7+k*3,26,2,2,T.glow);        // tier pips along the base
+  return s;
+}
+
+/* B · RELIQUARY — a stone box with a cut gem in the lid. Cracks spread with tier. */
+function crateReliquary(t, i) {
+  const T = TIERS[i];
+  let s = '';
+  s += poly('7,12 25,12 27,16 27,27 5,27 5,16', P.ash);
+  s += poly('7,13 25,13 26,16 26,25 6,25 6,16', T.c);
+  s += r(5,25,22,3,P.slate);
+  s += poly('11,13 21,13 23,16 9,16', P.bone);               // lid face
+  s += r(9,16,14,2,P.steel);
+  s += poly('15,7 19,11 15,15 11,11', T.seal);               // gem
+  s += poly('15,8 18,11 15,14 12,11', T.glow);
+  const cracks = [ [], ['16,18 16,22'], ['15,18 15,22','20,19 18,22'], ['14,18 14,23','19,18 17,21','11,20 13,22'] ][i];
+  for (const c of cracks) {
+    const [a,b] = c.split(' '); const [x1,y1] = a.split(',').map(Number); const [x2,y2] = b.split(',').map(Number);
+    s += r(x1,y1,1,y2-y1+1,P.ink);
+  }
+  return s;
+}
+
+/* C · SILK-WRAPPED — a parcel bound in thread with a hanging tag. Knots = tier. */
+function crateSilkWrap(t, i) {
+  const T = TIERS[i];
+  let s = '';
+  s += r(5,11,22,17,P.ink);
+  s += r(6,12,20,15,T.c);
+  s += r(6,12,20,2,P.parch);
+  s += r(6,25,20,2,P.slate);
+  s += r(14,12,4,15,P.parch);                                // vertical silk band
+  s += r(6,17,20,3,P.parch);                                 // horizontal silk band
+  s += r(15,12,2,15,'#fffaf0'); s += r(6,18,20,1,'#fffaf0'); // highlights
+  s += poly('15,15 18,18 15,21 12,18', T.seal);              // wax knot
+  s += r(23,20,3,2,P.bone);                                  // tag
+  s += r(24,22,2,5,P.brass);
+  for (let k=0;k<=i;k++) s += r(8+k*3,24,2,2,T.glow);
+  return s;
+}
+
+/* -------------------------------------------------------------------- coin */
+const COIN = {
+  /*  SOVEREIGN — a struck disc: dark rim, gold face, a bar-stamp and one highlight.
+      The rim is the whole trick: without it a coin has no thickness at this size. */
+  sovereign: () => [
+    disc(16,16,12, P.ink),
+    disc(16,16,11.6, P.brass),
+    disc(16,15.4,10, P.gold),
+    disc(15,14.6,8.4, '#f6d06a'),
+    /* the stamp: a shallow cross of bars, the way a mint marks a coin */
+    r(14,9,4,14,P.brass), r(9,14,14,4,P.brass),
+    r(15,10,2,12,'#e0b13f'), r(10,15,12,2,'#e0b13f'),
+    /* one cold highlight, top left — reads as a bevelled edge under any lighting */
+    r(9,9,4,2,P.glow), r(8,11,2,3,P.glow), r(10,8,2,2,P.white),
+    /* the rim's underside catches shade */
+    r(11,24,10,2,'#a8842f')
+  ].join(''),
+
+  /*  STACK — three coins side on, each a disc with a visible edge. The overlap is what
+      says "pile of money" rather than "one token". */
+  stack: () => [
+    /*  A PILE, NOT A BAR CHART. Each coin is 4px tall, one pixel narrower than the one under
+        it, and the gaps between them are shadow — that stack of thin bright edges is what
+        reads as money at 24px. */
+    r(6,27,20,1,P.ink),  r(6,23,20,1,P.ink),  r(7,19,18,1,P.ink),  r(8,15,16,1,P.ink),
+    slab(6,28,20,'#8a6d26','#6d5418','#3f3110'),
+    slab(6,24,20,'#a8842f','#8a6d26','#4d3c12'),
+    slab(7,20,18,'#d8ac48',P.brass,'#6d5418'),
+    slab(8,16,16,'#e8c66a',P.gold,'#8a6d26'),
+    slab(9,12,14,'#ffe9a8','#d8ac48','#7a5d1c'),
+    /* a struck face on the top coin — one bar and a rim, nothing more */
+    r(15,13,2,4,'#8a6d26'), r(11,13,1,4,'#8a6d26'), r(16,12,4,1,P.white)
+  ].join(''),
+
+  /*  MOTH-MARK — the house sigil stamped into a disc. The most lore, the least legible
+      at 24px, which is why it is the third option rather than the first. */
+  moth: () => [
+    disc(16,16,12, P.ink),
+    disc(16,16,11.6, '#8a6d26'),
+    disc(16,15.6,10, P.gold),
+    disc(15,15,8.6,'#d8ac48'),
+    poly('16,8 22,16 16,24 10,16', P.brass),
+    poly('16,10 20,16 16,22 12,16', '#7a5d1c'),
+    r(15,11,2,10,'#e8c66a'),
+    r(10,14,12,2,'#e8c66a'),
+    r(8,9,3,2,P.glow), r(9,8,2,2,P.white)
+  ].join('')
+};
+
+/* ------------------------------------------------------------------ thread */
+const THREAD = {
+  spool: () => [
+    r(10,6,12,3,P.bone), r(10,23,12,3,P.bone),
+    r(11,9,10,14,P.ink), r(11,9,10,14,P.verd),
+    r(12,10,8,2,P.teal), r(12,13,8,2,P.teal), r(12,16,8,2,P.teal), r(12,19,8,2,P.teal),
+    r(13,10,1,2,P.mint), r(13,13,1,2,P.mint), r(13,16,1,2,P.mint), r(13,19,1,2,P.mint),
+    r(19,12,3,1,P.mint), r(21,13,1,3,P.mint)
+  ].join(''),
+  skein: () => [
+    /*  A HANK: three loops gathered and tied. Fibre, not a vessel. */
+    r(9,6,14,21,P.ink),
+    r(10,7,4,19,P.verd), r(15,6,4,20,P.teal), r(20,7,3,19,P.verd),
+    r(10,7,1,19,P.mint), r(16,6,1,20,P.mint), r(21,7,1,19,P.mint),
+    r(11,9,3,2,P.mint), r(17,12,3,2,P.mint), r(12,17,3,2,P.mint),
+    r(8,14,17,4,'#2a2010'), r(9,15,15,2,P.brass), r(9,14,15,1,P.glow),
+    r(12,22,2,5,P.teal), r(18,22,2,4,P.verd)
+  ].join(''),
+
+  needle: () => [
+    /*  A NEEDLE, UPRIGHT, THREAD THROUGH THE EYE AND ONE CLEAN LOOP BELOW IT. */
+    r(14,3,4,22,P.ink),
+    r(15,3,2,22,P.steel), r(16,4,1,20,P.pale),
+    poly('14,25 18,25 16,29', P.steel),
+    r(15,9,3,3,P.ink),                                   // the eye
+    /* the loop: out of the eye, round, and away to a soft tail */
+    r(18,10,3,1,P.mint), r(21,11,2,4,P.teal), r(20,15,3,2,P.teal),
+    r(17,17,4,2,P.verd), r(14,18,4,2,P.mint), r(12,20,3,2,P.teal),
+    r(11,22,3,4,P.verd), r(12,26,3,2,P.verd)
+  ].join('')
+};
+
+/* --------------------------------------------------------------- materials */
+const MATS = {
+  leaves: () => [
+    /*  THREE GATHERED LEAVES, each a real teardrop with a vein. */
+    poly('9,26 5,20 7,13 11,12 12,19', '#4a2a12'),
+    poly('9,25 6,20 8,14 11,13 11,19', P.rust),
+    r(9,15,1,9,'#e08050'),
+    poly('23,26 27,19 25,12 21,13 21,20', '#4a2a12'),
+    poly('23,25 26,19 24,13 21,14 22,20', P.brass),
+    r(23,15,1,9,P.glow),
+    poly('16,24 12,18 13,10 19,10 20,18', '#12352c'),
+    poly('16,23 13,18 14,11 18,11 19,18', P.verd),
+    r(16,12,1,10,P.mint),
+    r(6,27,20,3,'#1a2129')
+  ].join(''),
+
+  shards: () => [
+    r(5,24,22,3,P.slate),
+    poly('8,24 12,14 16,24', P.ash), poly('9,24 12,16 15,24', P.steel),
+    poly('14,24 19,9 24,24', P.ash), poly('15,24 19,11 23,24', P.moth),
+    poly('5,24 8,17 11,24', P.deep), poly('6,24 8,19 10,24', P.ash),
+    r(19,12,1,3,P.pale), r(12,17,1,2,P.pale)
+  ].join(''),
+  scrolls: () => [
+    r(6,21,20,5,P.ink), r(7,20,18,5,P.bone), r(8,21,16,3,P.parch), r(9,22,14,1,P.bone),
+    r(8,15,16,5,P.ink), r(9,14,14,5,P.bone), r(10,15,12,3,P.parch), r(11,16,10,1,P.bone),
+    r(10,9,12,5,P.ink), r(11,8,10,5,P.bone), r(12,9,8,3,P.parch), r(13,10,6,1,P.bone),
+    r(7,20,2,5,P.brass), r(9,14,2,5,P.brass), r(11,8,2,5,P.brass)
+  ].join('')
+};
+
+/* -------------------------------------------------------------------- door */
+const DOOR = {
+  arch: () => [
+    r(6,10,20,18,P.ink), r(7,10,18,18,P.slate),
+    poly('7,10 25,10 22,6 10,6', P.ash),
+    r(10,12,12,16,P.ink), r(10,12,12,16,'#2a1c12'),
+    r(9,11,14,2,P.brass), r(9,28,14,1,P.ash),
+    r(14,18,4,10,P.brass), r(15,19,2,8,P.gold),
+    r(8,26,16,2,P.slate), r(11,28,10,2,P.deep)
+  ].join(''),
+  signpost: () => [
+    r(15,8,2,20,P.ink), r(16,8,1,20,P.bone),
+    r(6,10,17,6,P.ink), r(7,10,15,5,P.verd), r(8,11,13,3,P.teal),
+    r(9,12,11,1,P.mint),
+    r(18,18,8,5,P.ink), r(18,18,7,4,P.brass), r(19,19,5,2,P.gold),
+    r(13,26,6,4,P.ash), r(14,27,4,2,P.steel)
+  ].join(''),
+  lantern: () => [
+    r(15,4,2,7,P.ash), r(13,4,6,2,P.steel),
+    r(9,11,14,2,P.brass), r(10,13,12,12,'#3a2a12'), r(8,13,2,12,P.brass), r(22,13,2,12,P.brass),
+    r(11,14,10,9,P.gold), r(12,15,8,7,P.glow), r(15,16,2,5,P.white),
+    r(9,25,14,2,P.brass), r(11,27,10,2,P.deep)
+  ].join('')
+};
+
+/* ----------------------------------------------------------------- salvage */
+const SALV = {
+  hammer: () => [
+    /*  A SMITH'S HAMMER. Narrow head, long haft, wrapped grip — the first version was a broom. */
+    r(7,5,15,8,P.ink),
+    r(8,6,13,6,P.steel), r(9,6,11,4,P.moth), r(10,7,9,2,P.pale),
+    r(20,7,4,4,P.ash), r(21,8,2,2,P.steel),            // peen
+    r(8,11,13,2,'#4e5865'),
+    r(13,13,4,14,P.ink), r(14,13,2,14,P.brass), r(15,14,1,12,P.gold),
+    r(12,17,6,2,P.ash), r(12,22,6,2,P.ash),
+    r(12,27,6,3,P.ink), r(13,27,4,2,'#5a3f1a')
+  ].join(''),
+  blade: () => [
+    /*  A SWORD, BROKEN TWO THIRDS UP. The jagged break is the point of the icon. */
+    poly('12,4 20,4 18,17 14,17', P.ink),
+    poly('13,5 19,5 17,16 15,16', P.moth),
+    r(15,5,2,11,P.pale),
+    poly('14,17 18,17 19,14 16,19', '#3a4250'),         // the break
+    r(15,17,2,2,'#8f9bab'),
+    r(9,18,14,3,P.brass), r(10,19,12,1,P.gold),         // crossguard
+    r(14,21,4,6,'#3a2a18'), r(15,21,2,6,P.brass),       // grip
+    r(12,27,8,2,P.ash), r(13,28,6,2,P.ink)              // pommel
+  ].join(''),
+  crucible: () => [
+    poly('7,12 25,12 21,26 11,26', P.ink), poly('8,13 24,13 20,25 12,25', P.ash),
+    poly('10,14 22,14 19,24 13,24', P.rust),
+    r(13,16,6,3,P.crim), r(15,15,2,5,P.gold), r(14,20,4,2,P.glow),
+    r(6,26,20,2,P.deep), r(13,6,6,2,P.brass), r(14,8,4,2,P.glow)
+  ].join('')
+};
+
+/* ------------------------------------------------------------------- empty */
+const EMPTY = {
+  ring: () => [ r(8,8,16,2,P.ash), r(8,22,16,2,P.ash), r(8,8,2,16,P.ash), r(22,8,2,16,P.ash),
+                r(11,11,10,1,P.slate), r(11,20,10,1,P.slate) ].join(''),
+  void: () => [ r(9,9,14,14,P.ink), r(10,10,12,2,P.slate), r(10,20,12,2,P.slate),
+                r(10,10,2,12,P.slate), r(20,10,2,12,P.slate) ].join(''),
+  moth: () => [
+    /*  THE HOUSE SIGIL, DIMMED BUT NOT INVISIBLE. Wings spread, body, two antennae. */
+    poly('16,17 8,9 5,17 12,21', '#2a3341'), poly('16,17 24,9 27,17 20,21', '#2a3341'),
+    poly('16,17 9,11 7,17 13,20', P.ash), poly('16,17 23,11 25,17 19,20', P.ash),
+    r(15,12,2,12,P.steel), r(14,10,4,3,P.ash),
+    r(13,7,1,4,P.steel), r(18,7,1,4,P.steel),
+    r(15,24,2,3,P.ash)
+  ].join('')
+};
+
+const ROLES = [
+  { id:'crates', name:'THE FOUR CRATES', note:'One set, four tiers. The tier is a COUNT, not just a hue — bands, cracks or knots.',
+    opts:[
+      { id:'chained',   name:'Chained',   desc:'Banded chest, wax seal. 1/2/3 bands by tier.', draw:(i)=>crateChained(TIERS[i],i) },
+      { id:'reliquary', name:'Reliquary', desc:'Stone box, cut gem in the lid, cracks spread by tier.', draw:(i)=>crateReliquary(TIERS[i],i) },
+      { id:'silkwrap',  name:'Silk-wrapped', desc:'Parcel bound in thread, tag hanging. Knots by tier.', draw:(i)=>crateSilkWrap(TIERS[i],i) }
+    ]},
+  { id:'coin', name:'COIN', note:'Reads as money at 24px. The gold is the only saturated thing on the board.',
+    opts:[
+      { id:'sovereign', name:'Sovereign', desc:'A struck face — bars, not a portrait.', draw:()=>COIN.sovereign() },
+      { id:'stack',     name:'Stack',     desc:'Three coins, side on. Reads as a pile, not a token.', draw:()=>COIN.stack() },
+      { id:'moth',      name:'Moth-mark', desc:'The moth sigil in a struck ring.', draw:()=>COIN.moth() }
+    ]},
+  { id:'thread', name:'THREAD', note:'The crate loot and the salvage yield. It has to look wound.',
+    opts:[
+      { id:'spool', name:'Spool', desc:'Wound on a bobbin. The clearest read.', draw:()=>THREAD.spool() },
+      { id:'skein', name:'Skein', desc:'Loose hank, soft silhouette.', draw:()=>THREAD.skein() },
+      { id:'needle', name:'Needle', desc:'A needle with the thread still through its eye.', draw:()=>THREAD.needle() }
+    ]},
+  { id:'mats', name:'MATERIALS', note:'What the sell counter buys. Three registers: grown, broken, written.',
+    opts:[
+      { id:'leaves',  name:'Gathered',  desc:'Rust leaf, brass leaf, green leaf.', draw:()=>MATS.leaves() },
+      { id:'shards',  name:'Shards',    desc:'Broken stone and moth-pale glass.', draw:()=>MATS.shards() },
+      { id:'scrolls', name:'Written',   desc:'Bound receipts and ledgers.', draw:()=>MATS.scrolls() }
+    ]},
+  { id:'door', name:'THE CHOOSER', note:'The card that means "three counters".',
+    opts:[
+      { id:'arch',     name:'Gate',     desc:'An arch with a lit threshold.', draw:()=>DOOR.arch() },
+      { id:'signpost', name:'Signpost', desc:'A sign for each road.', draw:()=>DOOR.signpost() },
+      { id:'lantern',  name:'Lantern',  desc:'A lamp on a post — "come this way".', draw:()=>DOOR.lantern() }
+    ]},
+  { id:'salv', name:'SALVAGE', note:'What the salvage counter is for: taking things apart.',
+    opts:[
+      { id:'hammer',   name:'Hammer',   desc:'The smith\'s answer.', draw:()=>SALV.hammer() },
+      { id:'blade',    name:'Broken blade', desc:'A snapped sword, still held.', draw:()=>SALV.blade() },
+      { id:'crucible', name:'Crucible', desc:'Heat and a pour. The most lore.', draw:()=>SALV.crucible() }
+    ]},
+  { id:'empty', name:'EMPTY', note:'Shown when a counter has nothing on it. Should feel like a held breath.',
+    opts:[
+      { id:'ring', name:'Ring',  desc:'An open frame — nothing inside.', draw:()=>EMPTY.ring() },
+      { id:'void', name:'Void',  desc:'A dark plate with a lit edge.', draw:()=>EMPTY.void() },
+      { id:'moth', name:'Moth',  desc:'The house sigil, dimmed.', draw:()=>EMPTY.moth() }
+    ]}
+];
+
+if (typeof module !== 'undefined') module.exports = { P, ROLES, TIERS };
+
+
+/* ==== tiny renderer ==== */
+function svg(inner, size) {
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 32 32">'+inner+'</svg>';
+}
+
+/* ==== palette strip ==== */
+const PALLET = [
+  ['ink',P.ink],['deep',P.deep],['slate',P.slate],['ash',P.ash],['steel',P.steel],
+  ['bone',P.bone],['parch',P.parch],['white',P.white],
+  ['ox',P.ox],['crim',P.crim],['rust',P.rust],
+  ['brass',P.brass],['gold',P.gold],['glow',P.glow],
+  ['verd',P.verd],['teal',P.teal],['mint',P.mint],['moth',P.moth]
+];
+document.getElementById('pal').innerHTML = PALLET.map(([n,c]) =>
+  '<div class="sw"><i style="background:'+c+'"></i><span>'+n+'</span></div>').join('');
+
+/* ==== build the pickers ==== */
+const picks = {};
+ROLES.forEach((role, ri) => {
+  picks[role.id] = role.opts[0].id;
+  const sec = document.createElement('section');
+  sec.innerHTML = '<div class="shead"><span class="idx">'+String(ri+1).padStart(2,'0')+
+    '</span><h2>'+role.name+'</h2></div><p class="snote">'+role.note+'</p>'+
+    '<div class="opts c4">'+role.opts.map(o => {
+      const isCrate = role.id === 'crates';
+      const big = isCrate
+        ? TIERS.map((t,i)=>'<div><div class="ic big">'+svg(o.draw(i),60)+'</div>'+
+            '<div class="tiername">'+t.k+'</div></div>').join('')
+        : '<div class="ic big">'+svg(o.draw(),88)+'</div>';
+      const small = isCrate
+        ? TIERS.map((t,i)=>'<div class="cell">'+svg(o.draw(i),24)+'</div>').join('')
+        : '<div class="cell">'+svg(o.draw(),24)+'</div><div class="cell lg">'+svg(o.draw(),32)+'</div>';
+      return '<article class="opt" role="radio" aria-checked="'+(picks[role.id]===o.id)+
+        '" data-role="'+role.id+'" data-opt="'+o.id+'"><i class="tick">&#10003;</i>'+
+        '<div class="art'+(isCrate?' tiers':'')+'">'+big+'</div>'+
+        '<h3>'+o.name+'</h3><p>'+o.desc+'</p>'+
+        '<div class="tiny"><span>at card size</span><div class="row">'+small+'</div></div>'+
+        '</article>';
+    }).join('')+'</div>';
+  document.getElementById('sections').appendChild(sec);
+});
+
+document.addEventListener('click', (e) => {
+  const opt = e.target.closest('.opt'); if (!opt) return;
+  const role = opt.dataset.role;
+  document.querySelectorAll('.opt[data-role="'+role+'"]').forEach(el =>
+    el.setAttribute('aria-checked', el === opt ? 'true' : 'false'));
+  picks[role] = opt.dataset.opt;
+  drawBoard(); drawCopy();
+});
+
+/* ==== helpers to fetch a drawn icon by role+option ==== */
+function iconFor(roleId, tier) {
+  const role = ROLES.find(r => r.id === roleId);
+  const o = role.opts.find(o => o.id === picks[roleId]) || role.opts[0];
+  return o.draw(tier || 0);
+}
+
+/* ==== the two screens ==== */
+function card(title, desc, iconInner, sel) {
+  return '<div class="card'+(sel?' sel':'')+'">'+
+    '<div class="cap">'+(sel?'chosen':'open counter')+'</div>'+
+    '<div class="well">'+svg(iconInner, 64)+'</div>'+
+    '<h5>'+title+'</h5><div class="d">'+desc+'</div>'+
+    '<div class="btn">'+(sel?'chosen':'open counter')+'</div></div>';
+}
+function drawBoard() {
+  document.getElementById('boardA').innerHTML =
+    card('Buy crates', '0 held · four tiers, all of them always for sale', iconFor('door',0), true) +
+    card('Sell materials', 'empty · nothing to sell — salvage gear, then weave', iconFor('mats',0)) +
+    card('Salvage gear', 'empty · nothing to break down — bring gear', iconFor('salv',0));
+  document.getElementById('boardB').innerHTML =
+    ['frayed','even','fine','flawless'].map((t,i) =>
+      card(t.toUpperCase()+' CRATE', ['uncommon · 2,000 coins','rare · 8,000 coins',
+        'fine · 25,000 coins','flawless · 80,000 coins'][i], iconFor('crates', i))).join('') +
+    card('SIZE &times;5', 'how many crates one purchase brings', iconFor('empty',0)) +
+    card('GO · SELL', 'switch counter', iconFor('coin',0));
+}
+function drawCopy() {
+  const line = ROLES.map(r => r.id + ':' + picks[r.id]).join('  |  ');
+  document.getElementById('copyline').textContent =
+    'ICONS  ·  ' + line + '  |  plate:0';
+}
+drawBoard(); drawCopy();
+</script>
+</body></html>

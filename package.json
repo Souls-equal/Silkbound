@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "acorn": "^8.19.0",
+    "acorn-walk": "^8.3.5",
+    "astring": "^1.9.0",
+    "playwright": "^1.65.0",
+    "prettier": "^3.9.10",
+    "terser": "^5.51.2"
+  }
+}

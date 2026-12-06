@@ -1,0 +1,125 @@
+H O L L O W R E A C H  ·  T H E  S T E W A R D  &  T H E  G U I D E  ·  I N S T A L L
+=========================================================================
+
+Two halves, and you need both:
+
+    Hollowreach.zip      the pack   -> the boards' look AND their card art
+    HOLLOWREACH_...js    the code   -> the NPCs, the counters, the gesture, the hall
+                                     (THREE pastes: steward FIRST, guide AFTER him,
+                                     hall AFTER her — each chains onto the last)
+
+
+THE PACK
+-------------------------------------------------------------------------
+
+    Hollowreach.zip
+      Hollowreach/
+        css/hollowreach.css            the skin: panels, cards, plate, rail
+                                       (minified: 10,767 B; source in src/)
+        textures/*.png (15)            the fifteen card icons, and nothing else
+
+1. Download Hollowreach.zip and extract it.
+2. Drag the FOLDER Hollowreach onto Bloxd's texture pack box
+   (Options (O) -> Texture Pack -> Custom). Not the zip. The folder.
+3. No red error, and the name reads Hollowreach.
+
+WHY TEXTURES ARE BACK AFTER BEING REMOVED
+-------------------------------------------------------------------------
+
+In game a shop card's picture is an ITEM'S TEXTURE — the client projects it into an
+isometric cube with its own CSS. The API can only name an item and tint it; it cannot be
+handed a picture. So the only way to put our own art on a card is to ship a texture and
+have the code name that item.
+
+These fifteen RARE FISH are the items the card art lives on — fifteen slots, fifteen files:
+
+    alpha_moon_strongfish.png      Alpha Moon Strongfish    Frayed crate
+    basalt_pipefish.png            Basalt Pipefish          Even crate
+    coelacanth.png                 Coelacanth               Fine crate
+    boned_sturgeon.png             Boned Sturgeon           Flawless crate
+    channel_sawfish.png            Channel Sawfish          coins
+    eagle_ray.png                  Eagle Ray                thread
+    darter_shadow.png              Shadow Darter            SIZE cards
+    nomai_moray.png                Nomai Moray              BACK
+    murk_stingray.png              Murk Stingray            empty
+    blackwater_bream.png           Blackwater Bream         salvage
+    darter.png                     Darter                   a marked way (guide)
+    boomerang_fish.png             Boomerang Fish           clear the arrow (guide)
+    aether_minnow.png              Aether Minnow            what is thread (guide)
+    abyss_carp.png                 Abyss Carp               what are crates (guide)
+    bamboo_catfish.png             Bamboo Catfish           where do I start (guide)
+
+Her stew card reuses his coin texture on purpose — it points at the steward, so it
+wears his coin. One drawing, one meaning, two boards.
+
+The pack holds these fifteen and NOTHING ELSE. The 74 animation frames that used to be in
+here are deleted: the coin, crate and salvage animations were removed, so their frames
+were files no card could name. A PNG nothing names is dead weight in every download —
+and a leftover frame is exactly how the coin once flashed a crate.
+
+
+WHY FISH, AND NOT BLOCKS
+-------------------------------------------------------------------------
+
+The icons used to sit on `*_messy_stone` blocks, which meant that if you ever built
+with compressed messy stone your wall turned into a crate. That was the wrong trade.
+
+The vanilla lobbies do it the other way round: they spend ITEMS NOBODY HOLDS. A rare
+fish, a splash potion, an exotic arrow — a player has to fish one up before they ever
+see it, and when they do it is one icon in a bag, not a wall. Repainting it costs
+nothing. That is the rule now, and every item above is a real entry in the client's
+own catalogue (534 items, dumped to .docs/items.json).
+
+The file name is not a guess: it is each item's own `textureInfo`. That is the key the
+pack matches on, and it is not derivable from the item name — `Shadow Darter` is
+`darter_shadow`, `Boned Sturgeon` is `boned_sturgeon`.
+
+
+THE CODE
+-------------------------------------------------------------------------
+
+Paste HOLLOWREACH_STEWARD_WORLD_CODE.js into World Code, THEN
+HOLLOWREACH_GUIDE_WORLD_CODE.js, THEN HOLLOWREACH_HALL_WORLD_CODE.js.
+All three end with `null;` — leave it. Order matters: each chains onto the
+last, and pasting out of order leaves the later ones with nothing to stand on.
+
+    /steward stamp     must read  steward-2026-11-09-ac
+    /guide stamp       must read  guide-2026-11-09-b
+    /hall stamp        must read  hall-2026-11-09-n
+
+The hall's boards are mesh entities wearing name tags — they need no textures,
+so the pack does not change for them. Stand where they should go and type
+/hall place (the world's owner only) — he stands himself up with the boards,
+and the trophies, glints, and statues are engine meshes, not textures,
+so the pack is unchanged: still fifteen files.
+    /steward plate 1   name · role on one plate (default)
+    /steward plate 2   name only, larger
+    /steward plate 3   name and role as separate elements
+    /steward plate 0   the engine's own single-line tag
+    /steward reset     reverts plate, animation, prompt and guide in one go
+                       (also on the board: rail -> STEWARD · SETTINGS -> REVERT EVERYTHING)
+
+REJOIN AFTER PASTING. If the top-left log shows two "Hollowreach Steward ... loaded"
+lines with different build stamps, the world is running both pastes at once. Rejoin.
+
+Walking within 3 blocks makes him wave and start talking, one line at a time.
+He wears a two-line plate (THE EXCHANGE STEWARD / Crates · thread · coin) and the
+engine draws its E box beside the crosshair with our label, "Talk". A click on his
+body moves the conversation on; once he has finished, a click opens the counter.
+/steward opens it any time.
+
+    /steward prompt Trade         relabel the E box          (/steward prompt off removes it)
+    /steward clean                remove duplicate Stewards  (the two-paste ghost)
+    /steward guide                reset the 1/4-4/4 guide line
+    /steward tag off              engine's one-line name tag instead of the plate
+    /steward look                 which body he is, and the ones that can be spawned
+    /steward look Furnace Knight  swap the body, respawned where he stands
+    /steward skin carmen          back to the plain NPC, with that skin
+
+
+WITHOUT THE PACK
+-------------------------------------------------------------------------
+
+The NPCs, the counters, the gesture and every word on either board still work — but the
+cards draw their normal fish textures instead of our art, and the boards keep the
+client's blue styling. The icons are the pack's job; the code cannot do it alone.

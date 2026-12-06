@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Hollowreach · crate sigil, 3D</title>
+<style>
+  html,body{margin:0;height:100%;background:#05070a;color:#e8e2d2;overflow:hidden;
+            font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+  #stage{position:fixed;inset:0;overflow:hidden;perspective:2200px;perspective-origin:52% 46%;
+         background:radial-gradient(90% 70% at 52% 34%,#16202b 0%,#0b1118 46%,#05070a 78%,#04060a 100%)}
+  #world{position:absolute;left:52%;top:46%;width:0;height:0;transform-style:preserve-3d;
+         transition:transform .5s cubic-bezier(.22,.7,.24,1)}
+  .n{position:absolute;left:0;top:0;transform-style:preserve-3d}
+  .f{position:absolute;left:0;top:0;box-sizing:border-box;transform-origin:50% 50%}
+
+  .panel{position:fixed;top:14px;left:14px;width:322px;background:rgba(8,12,17,.92);
+         border:1px solid #222c38;border-radius:10px;padding:13px 14px;
+         box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .panel h1{margin:0 0 1px;font-size:12px;letter-spacing:.18em;color:#e6ba65}
+  .panel .sub{color:#6f7a88;font-size:10px;letter-spacing:.05em;margin-bottom:11px}
+  .lbl{display:block;color:#5f6a78;font-size:9px;letter-spacing:.16em;margin:0 0 5px}
+  .row{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+  button{background:#131a23;color:#c6cfda;border:1px solid #26303c;border-radius:6px;
+         padding:5px 9px;font:inherit;font-size:10px;letter-spacing:.06em;cursor:pointer;
+         transition:background .15s,border-color .15s,color .15s}
+  button:hover{border-color:#3d4b5b;color:#fff}
+  button.on{background:#e6ba65;border-color:#e6ba65;color:#141a22;font-weight:700}
+  ol.q{list-style:none;margin:0;padding:0}
+  ol.q li{display:flex;gap:8px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer;
+          border:1px solid transparent;transition:background .15s,border-color .15s}
+  ol.q li:hover{background:#0f1720;border-color:#202b37}
+  ol.q li.on{background:#151d26;border-color:#3a4757}
+  ol.q .sw{width:11px;height:11px;border-radius:3px;flex:0 0 11px}
+  ol.q b{font-size:10.5px;letter-spacing:.12em;color:#dbe3ec;font-weight:700}
+  ol.q i{font-style:normal;color:#5f6a78;font-size:9.5px;margin-left:auto}
+
+  #time{position:fixed;left:14px;right:14px;bottom:14px;background:rgba(8,12,17,.92);
+        border:1px solid #222c38;border-radius:10px;padding:11px 14px 13px;
+        box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  #time .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  #time .nm{color:#e6ba65;font-size:10.5px;letter-spacing:.16em;font-weight:700}
+  #time .tk{color:#5f6a78;font-size:10px}
+  #bar{position:relative;height:34px;background:#0b1117;border:1px solid #1c2631;border-radius:6px;
+       overflow:hidden;cursor:pointer}
+  #bar .band{position:absolute;top:0;bottom:0;border-right:1px solid #1e2833}
+  #bar .band span{position:absolute;left:7px;top:5px;font-size:9px;letter-spacing:.12em;color:#5d6a78}
+  #bar .ev{position:absolute;top:0;bottom:0;width:2px;background:#e6ba65;opacity:.5}
+  #bar .head{position:absolute;top:0;bottom:0;width:2px;background:#fff;
+             box-shadow:0 0 12px rgba(255,255,255,.8)}
+  #bar .fill{position:absolute;top:0;bottom:0;left:0;
+             background:linear-gradient(90deg,rgba(230,186,101,.05),rgba(230,186,101,.16))}
+  #events{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:10px;color:#5f6a78}
+  #events b{color:#e6ba65;font-weight:600}
+
+  #legend{position:fixed;right:14px;top:14px;width:264px;background:rgba(8,12,17,.92);
+          border:1px solid #222c38;border-radius:10px;padding:12px 13px;font-size:10.5px;
+          line-height:1.68;color:#7d8896;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  #legend h2{margin:0 0 7px;font-size:10px;letter-spacing:.16em;color:#c3ccd7;font-weight:700}
+  #legend b{color:#e6ba65;font-weight:600}
+  #legend .k{color:#9fd8c8}
+  #legend hr{border:0;border-top:1px solid #1c2631;margin:9px 0}
+  #plabel{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .tag{position:absolute;transform:translate(-50%,-50%);font-size:10px;letter-spacing:.06em;
+       color:#cfe0ee;background:rgba(6,10,14,.8);border:1px solid #2a3744;border-radius:5px;
+       padding:2px 6px;white-space:nowrap}
+  .tag b{color:#e6ba65;font-weight:600}
+</style>
+
+<div id="stage"><div id="world"></div></div>
+<div id="plabel"></div>
+
+<div class="panel">
+  <h1>HOLLOWREACH · CRATE SIGIL</h1>
+  <div class="sub">19 Box parts over a chest block · open/close in 28 ticks</div>
+  <span class="lbl">QUALITY</span>
+  <ol class="q" id="qlist"></ol>
+  <span class="lbl">VIEW</span>
+  <div class="row" id="views">
+    <button data-v="hero" class="on">hero</button>
+    <button data-v="front">front</button>
+    <button data-v="side">side</button>
+    <button data-v="top">top</button>
+    <button data-v="eye">eye level</button>
+  </div>
+  <div class="row">
+    <button id="play">▶ press</button>
+    <button id="labels">part names</button>
+  </div>
+</div>
+
+<div id="time">
+  <div class="hd"><span class="nm" id="phase">IDLE · SIGIL SPINNING</span>
+                  <span class="tk" id="tick">tick 0 / 36 · 50 ms per tick</span></div>
+  <div id="bar"></div>
+  <div id="events"></div>
+</div>
+
+<div id="legend">
+  <h2>WHAT IS BLOCK AND WHAT IS MESH</h2>
+  the <b>crate</b> is still the <span class="k">Chest</span> block — nothing about it changes
+  except the snap: slots cleared, <span class="k">setBlock Air</span>, <span class="k">setBlock Chest</span>,
+  then 36 slots filled. That one-tick replace is the dungeon move, and it is the only way code can
+  touch that block.<br>
+  <hr>
+  everything above it is mesh parts — the only thing that takes
+  <span class="k">setEntityRotation</span>, and the same type campaign 51's doors spin on.
+  The gem is eight boxes cut as a brilliant — culet, pavilion, girdle, crown, table —
+  all on one 45&deg; twist, so it steps like a stone instead of splintering.<br>
+  <hr>
+  <b>quality</b> is colour, size and spin only: no block names to get wrong.
+</div>
+
+<script>
+/* ============================================================ quality table
+   baked from HOLLOWREACH_CRATES_V1_CONFIG.json — the viewer never invents a number. */
+const Q = [{"quality":"FRAYED","price":40,"unit":"Bone","chest":"Chest","totem":0.5,"rgb":[207,199,180],"gem":0.28,"dir":1},{"quality":"EVEN","price":180,"unit":"Fur","chest":"Chest","totem":1.0,"rgb":[143,182,166],"gem":0.3,"dir":1},{"quality":"FINE","price":820,"unit":"Diamond Fragment","chest":"Chest","totem":5.0,"rgb":[131,209,193],"gem":0.32,"dir":1},{"quality":"FLAWLESS","price":4000,"unit":"Gold Fragment","chest":"Iron Chest","totem":15.0,"rgb":[230,186,101],"gem":0.38,"dir":-1}];
+
+/* the rig, in blocks, measured from the chest block's foot */
+const RIG = {
+  crate: {w:0.99, h:1.00, d:0.99},
+  glow:  {w:0.58, h:0.02, d:0.58, y:1.02},
+  iris:  {w:0.26, h:0.042, d:0.50, y:1.05, hingeX:0.26},
+  ring:  {r:0.27, w:0.52, th:0.022, d:0.028, y:1.50},
+  gimbal:{r:0.27, w:0.52, th:0.018, d:0.024, y:1.50},
+  gem:   {W:0.40, y:1.50}
+};
+
+/* the timeline, in ticks of 50 ms */
+const TL = {snap:2, open:7, fill:9, hold:20, close:8, end:28, loop:44};
+const IRIS_OPEN = 27;               // degrees at full open
+const IRIS_SLIDE = 0.155;           // and blocks it slides aside
+
+/* ============================================================ geometry helpers */
+const B = 340;
+const world = document.getElementById("world");
+const labelLayer = document.getElementById("plabel");
+const px = (v) => v * B;
+
+function node(parent, tx, ty, tz){
+  const d = document.createElement("div");
+  d.className = "n";
+  d.style.transform = "translate3d(" + tx + "px," + ty + "px," + tz + "px)";
+  parent.appendChild(d);
+  return d;
+}
+function faceEl(w, h, t, bg, extra){
+  const d = document.createElement("div");
+  d.className = "f";
+  d.style.width = w + "px"; d.style.height = h + "px";
+  d.style.transform = "translate(-50%,-50%) " + t;
+  d.style.background = bg;
+  if (extra) Object.assign(d.style, extra);
+  return d;
+}
+const numf = (v) => Math.round(v);
+function tintRGB(c, k){
+  k = k === undefined ? 1 : k;
+  return numf(c[0]*k) + "," + numf(c[1]*k) + "," + numf(c[2]*k);
+}
+/* a soft vertical falloff per face: this is the whole lighting model, and it is
+   what separates a polished crystal from a pile of flat boxes */
+function shade(c, k, soft){
+  soft = soft === undefined ? 0.22 : soft;
+  return "linear-gradient(180deg,rgba(" + tintRGB(c, k * (1 + soft)) + ",1) 0%," +
+         "rgba(" + tintRGB(c, k * (1 - soft)) + ",1) 100%)";
+}
+function emissive(c, k){
+  return "radial-gradient(circle at 50% 38%,rgba(255,255,255," + Math.min(1, k) + ") 0%," +
+         "rgba(" + tintRGB(c, 1.25) + "," + (k * 0.75) + ") 45%," +
+         "rgba(" + tintRGB(c, 0.9) + "," + (k * 0.4) + ") 100%)";
+}
+
+/* a box in blocks: centre (x, y up, z), size (w, h, d) */
+function box(parent, cx, cy, cz, w, h, d, col, opt){
+  opt = opt || {};
+  const g = node(parent, px(cx), px(-cy), px(cz));
+  const W = px(w), H = px(h), D = px(d);
+  const soft = opt.soft === undefined ? 0.22 : opt.soft;
+  const paint = (k) => opt.emissive ? emissive(col, opt.emissive) : shade(col, k, soft);
+  const add = (w2, h2, t, k) => {
+    const f = faceEl(w2, h2, t, paint(k), opt.faceStyle);
+    g.appendChild(f);
+    return f;
+  };
+  add(W, H, "translateZ(" + D/2 + "px)", 1.04);            // front
+  add(W, H, "translateZ(" + (-D/2) + "px) rotateY(180deg)", 0.72);
+  add(D, H, "rotateY(90deg) translateZ(" + W/2 + "px)", 0.86);
+  add(D, H, "rotateY(-90deg) translateZ(" + (-W/2) + "px)", 0.86);
+  add(W, D, "rotateX(-90deg) translateZ(" + H/2 + "px)", 0.62);
+  add(W, D, "rotateX(90deg) translateZ(" + H/2 + "px)", 1.16);
+  return g;
+}
+function pivot(parent, x, y, z){ return node(parent, px(x), px(-y), px(z)); }
+
+/* ============================================================ the display pad */
+(function pad(){
+  const ring = faceEl(px(4.6), px(4.6), "rotateX(90deg)",
+    "radial-gradient(circle,rgba(126,158,190,.13) 0%,rgba(96,126,156,.05) 48%,transparent 70%)");
+  ring.style.borderRadius = "50%";
+  node(world, 0, px(0.03), 0).appendChild(ring);
+
+  const sh = faceEl(px(1.7), px(1.7), "rotateX(90deg)",
+    "radial-gradient(circle,rgba(0,0,0,.9) 0%,rgba(0,0,0,.45) 44%,transparent 70%)");
+  sh.style.borderRadius = "50%";
+  node(world, 0, px(0.012), 0).appendChild(sh);
+})();
+
+/* ============================================================ the crate — a Chest block */
+const CRATE_WOOD = [128, 90, 56], CRATE_HI = [156, 112, 70], BRASS = [212, 176, 98], IRON = [86, 94, 106];
+const crateNode = node(world, 0, 0, 0);
+box(crateNode, 0, 0.40, 0, RIG.crate.w, 0.80, RIG.crate.d, CRATE_WOOD, {soft:0.16});
+box(crateNode, 0, 0.055, 0, 1.0, 0.11, 1.0, [74, 52, 34], {soft:0.14});
+const chestLidPivot = pivot(crateNode, 0, 0.80, -0.495);
+box(chestLidPivot, 0, 0.10, 0.495, RIG.crate.w, 0.20, RIG.crate.d, CRATE_HI, {soft:0.16});
+/* planks, straps, lock */
+[-0.24, 0.02, 0.28].forEach((y) => box(crateNode, 0, y, 0.497, 0.005, 0.005, 0.005, [70, 48, 30]));
+[-0.30, 0.30].forEach((x) => box(crateNode, x, 0.40, 0.497, 0.055, 0.80, 0.012, IRON, {soft:0.2}));
+box(crateNode, 0, 0.40, 0.503, 0.09, 0.72, 0.008, [96, 72, 50], {soft:0.12});
+box(crateNode, 0, 0.66, 0.512, 0.15, 0.19, 0.03, BRASS, {soft:0.28});
+box(crateNode, 0, 0.635, 0.528, 0.045, 0.075, 0.012, [34, 25, 16], {soft:0.1});
+box(crateNode, 0, 0.995, 0, 0.995, 0.03, 0.995, [92, 66, 44], {soft:0.12});
+
+const flashNode = pivot(world, 0, 0, 0);
+const flashBox = box(flashNode, 0, 0.50, 0, 1.04, 1.04, 1.04, [255, 246, 226], {emissive:0.55, soft:0.05});
+flashNode.style.display = "none";
+
+/* ============================================================ the sigil */
+const glowNode = pivot(world, 0, RIG.glow.y, 0);
+const glowPlate = box(glowNode, 0, 0, 0, RIG.glow.w, RIG.glow.h, RIG.glow.d, [255, 226, 182],
+  {emissive:0.6, soft:0.1});
+
+const irisLNode = pivot(world, -RIG.iris.hingeX, RIG.iris.y, 0);
+const irisRNode = pivot(world,  RIG.iris.hingeX, RIG.iris.y, 0);
+const irisL = box(irisLNode, RIG.iris.hingeX / 2 + 0.004, 0, 0, RIG.iris.w, RIG.iris.h, RIG.iris.d, [190, 190, 190], {soft:0.5});
+const irisR = box(irisRNode, -RIG.iris.hingeX / 2 - 0.004, 0, 0, RIG.iris.w, RIG.iris.h, RIG.iris.d, [190, 190, 190], {soft:0.5});
+
+/* the ring: four plates on the cardinal points, one part each, turning as a set */
+const ringNode = pivot(world, 0, RIG.ring.y, 0);
+const ringParts = [];
+[[ RIG.ring.r, 0], [-RIG.ring.r, 0], [0, RIG.ring.r], [0, -RIG.ring.r]].forEach((p, i) => {
+  const across = i < 2;
+  ringParts.push(box(ringNode, p[0], 0, p[1],
+    across ? RIG.ring.d : RIG.ring.w, RIG.ring.th, across ? RIG.ring.w : RIG.ring.d,
+    [200, 200, 200], {soft:0.3}));
+});
+
+/* the gimbal: the same square ring stood on edge, turning on the other axis */
+const gimbalNode = pivot(world, 0, RIG.gimbal.y, 0);
+const gimbalParts = [];
+[[ RIG.gimbal.r, 0], [-RIG.gimbal.r, 0], [0, RIG.gimbal.r], [0, -RIG.gimbal.r]].forEach((p, i) => {
+  const across = i < 2;
+  gimbalParts.push(box(gimbalNode, p[0], p[1], 0,
+    across ? RIG.gimbal.d : RIG.gimbal.w, across ? RIG.gimbal.w : RIG.gimbal.th,
+    RIG.gimbal.d, [200, 200, 200], {soft:0.3}));
+});
+
+const gemNode = pivot(world, 0, RIG.gem.y, 0);
+let gemFaces = [];
+/* a brilliant cut out of eight boxes — culet, pavilion, girdle, crown, table — all on
+   one 45 deg twist so the corners line up. Boxes only: this is the whole primitive
+   list Bloxd gives us (Box, BloxdBlock, Person, Leaderboard, ParticleEmitter). */
+/* width, height, offset, brightness, twist. the 45 deg layers nest inside the
+   square ones, so the silhouette steps in eighths instead of splintering. */
+const GEM_PROFILE = [
+  [0.10, 0.08, -0.50, 0.50],   // culet: nearly a point
+  [0.34, 0.14, -0.39, 0.62],
+  [0.62, 0.16, -0.24, 0.74],
+  [0.88, 0.16, -0.08, 0.88],
+  [1.00, 0.05,  0.03, 1.26],   // girdle: the bright band
+  [0.86, 0.16,  0.14, 0.96],   // crown
+  [0.58, 0.14,  0.29, 1.06],
+  [0.26, 0.08,  0.40, 1.14]    // table
+];
+function buildGem(size, col, boost){
+  boost = boost === undefined ? 1 : boost;
+  gemNode.innerHTML = "";
+  gemFaces = [];
+  const k = size / 0.40;
+  const S = RIG.gem.W * k;
+  GEM_PROFILE.forEach((p) => {
+    const g = box(gemNode, 0, p[2] * S, 0, p[0] * S, p[1] * S, p[0] * S, col, {soft: 0.34});
+    g.style.transform = "translate3d(0," + px(-p[2] * S) + "px,0) rotateY(45deg)";
+    repaint(g, col, p[3] * boost, 0.34);
+    gemFaces.push(g);
+  });
+}
+
+/* light on a part is painted on its faces, never with css filter or opacity:
+   either of those flattens a preserve-3d node and the part disappears. */
+function fadeFaces(g, v){
+  g.querySelectorAll(".f").forEach((f) => { f.style.opacity = String(v); });
+}
+function brighten(g, k, col){
+  repaint(g, col || g.dataset.col || [255, 226, 182], k, 0.1);
+}
+
+/* loot motes */
+const motes = [];
+for (let i = 0; i < 14; i++){
+  motes.push(box(world, 0, 0, 0, 0.075, 0.075, 0.075, [240, 230, 210], {emissive:0.5, soft:0.2}));
+}
+
+/* ============================================================ tint per quality */
+function tint(q){
+  buildGem(q.gem, q.rgb);
+  repaint(irisL, q.rgb, 0.56, 0.60);
+  repaint(irisR, q.rgb, 0.56, 0.60);
+  ringParts.forEach((g2) => repaint(g2, q.rgb, 0.50, 0.62));
+  gimbalParts.forEach((g2) => repaint(g2, q.rgb, 0.62, 0.62));
+  repaint(glowPlate, [255, 226, 182], 1, 0.1);
+  motes.forEach((m) => repaint(m, q.rgb, 1.1, 0.2));
+}
+/* light, not paint: a radial pool that fades out at the rim */
+function paintGlow(g, k){
+  g.querySelectorAll(".f").forEach((f) => {
+    f.style.background = "radial-gradient(circle at 50% 50%," +
+      "rgba(255,244,214," + (0.95 * k).toFixed(3) + ") 0%," +
+      "rgba(255,222,172," + (0.62 * k).toFixed(3) + ") 42%," +
+      "rgba(246,198,132," + (0.24 * k).toFixed(3) + ") 74%," +
+      "rgba(240,186,120,0) 100%)";
+  });
+}
+function repaint(g, col, k, soft){
+  const faces = g.querySelectorAll(".f");
+  faces.forEach((f, i) => {
+    const map = [1.04, 0.72, 0.86, 0.86, 0.62, 1.16];
+    const em = f.dataset.em === "1";
+    f.style.background = em ? emissive(col, k) : shade(col, k * map[i], soft);
+  });
+}
+
+/* ============================================================ timeline maths */
+const clamp01 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
+const smooth = (v) => { v = clamp01(v); return v * v * (3 - 2 * v); };
+const easeOut = (v) => 1 - Math.pow(1 - clamp01(v), 4);
+const easeInOut = (v) => { v = clamp01(v); return v < .5 ? 8*v*v*v*v : 1 - Math.pow(-2*v + 2, 4) / 2; };
+
+/* how open the crate is: 0 shut, 1 wide — a touch of overshoot, then settle */
+function aperture(t){
+  if (t <= TL.snap) return 0;
+  if (t <= TL.snap + TL.open){
+    const u = (t - TL.snap) / TL.open;
+    return clamp01(easeOut(u) + 0.045 * Math.sin(u * Math.PI));
+  }
+  if (t <= TL.hold) return 1;
+  if (t <= TL.hold + TL.close) return 1 - easeInOut((t - TL.hold) / TL.close);
+  return 0;
+}
+/* the spin is integrated once, so scrubbing lands on the same pose every time */
+const SPIN = (function(){
+  const step = 0.05, n = Math.ceil((TL.loop + 8) / step) + 2;
+  const gem = new Array(n), halo = new Array(n), gimbal = new Array(n);
+  let g1 = 0, g2 = 0, g3 = 0;
+  for (let i = 0; i < n; i++){
+    const t = i * step, k = aperture(t);
+    gem[i] = g1; halo[i] = g2; gimbal[i] = g3;
+    g1 += (7 + 15 * k) * step;
+    g2 -= (4.5 + 10 * k) * step;
+    g3 += (5.5 + 12 * k) * step;
+  }
+  return {step:step, gem:gem, halo:halo, gimbal:gimbal};
+})();
+function spinAt(t){
+  const i = Math.min(SPIN.gem.length - 1, Math.max(0, Math.round(t / SPIN.step)));
+  return {gem:SPIN.gem[i], halo:SPIN.halo[i], gimbal:SPIN.gimbal[i]};
+}
+/* an idle breath, in ticks: 9 s per cycle, deterministic under the scrub */
+function breath(t){ return Math.sin(t / 18 * Math.PI * 2); }
+
+function phaseName(t){
+  if (t < TL.snap) return "IDLE · SIGIL SPINNING";
+  if (t < TL.snap + TL.open) return "SNAP · BLOCK REPLACED · IRIS OPENING";
+  if (t < TL.fill) return "IRIS OPEN";
+  if (t < TL.hold) return "36 SLOTS FILLED · BURST";
+  if (t < TL.hold + TL.close) return "IRIS CLOSING";
+  return "SHUT · READY AGAIN";
+}
+
+/* ============================================================ draw one pose */
+function pose(t){
+  const q = Q[CUR];
+  const a = aperture(t);
+  const spin = spinAt(t);
+  const bob = breath(t) * 0.014;
+
+  /* the aperture splits left and right, eased, and settles without a jolt */
+  const iy = RIG.iris.y + bob * 0.4 + a * 0.03;
+  const ix = RIG.iris.hingeX + a * IRIS_SLIDE;
+  irisLNode.style.transform = "translate3d(" + px(-ix) + "px," + px(-iy) + "px,0)" +
+    " rotateZ(" + (-a * IRIS_OPEN) + "deg)";
+  irisRNode.style.transform = "translate3d(" + px(ix) + "px," + px(-iy) + "px,0)" +
+    " rotateZ(" + (a * IRIS_OPEN) + "deg)";
+
+  /* the ring turns one way, the gimbal the other: a gyroscope around the crystal */
+  const hy = RIG.ring.y + bob + a * 0.08;
+  ringNode.style.transform = "translate3d(0," + px(-hy) + "px,0)" +
+    " rotateX(" + (-a * 7) + "deg) rotateY(" + (spin.halo * q.dir) + "deg)";
+  gimbalNode.style.transform = "translate3d(0," + px(-hy) + "px,0)" +
+    " rotateX(" + (a * 9) + "deg) rotateZ(" + (spin.gimbal * q.dir) + "deg)";
+
+  /* the crystal rises, tilts into the light, and returns */
+  const gy = RIG.gem.y + bob * 1.6 + a * 0.20;
+  gemNode.style.transform = "translate3d(0," + px(-gy) + "px,0)" +
+    " rotateY(" + (spin.gem * q.dir) + "deg)" +
+    " rotateX(" + (-6 + a * 11) + "deg)";
+/* the crystal brightens as the mouth opens, quantised so it repaints four times at most */
+  const gq = Math.round(a * 4) / 4;
+  if (gemNode.dataset.k !== String(gq)){
+    gemNode.dataset.k = String(gq);
+    buildGem(q.gem * (1 + 0.05 * gq), q.rgb, 1 + 0.22 * gq);
+  }
+
+  /* the glow under the aperture breathes when idle and burns while open */
+  const gb = 0.30 + Math.max(0, breath(t) * 0.06) + a * 1.1;
+  const gk = Math.round(gb * 40) / 40;
+  if (glowPlate.dataset.k !== String(gk)){
+    glowPlate.dataset.k = String(gk);
+    paintGlow(glowPlate, 0.34 + gk * 0.72);
+  }
+
+  /* the chest pops on the block replace, then settles shut */
+  const pop = (t >= TL.snap - 0.7 && t <= TL.snap + 0.8)
+    ? Math.max(0, 1 - Math.abs(t - TL.snap) / 0.8) : 0;
+  chestLidPivot.style.transform = "translate3d(0," + px(-0.80) + "px," + px(-0.495) + "px)" +
+    " rotateX(" + (-pop * 16) + "deg)";
+  flashNode.style.display = pop > 0.02 ? "" : "none";
+  if (pop > 0.02) fadeFaces(flashBox, Math.pow(pop, 1.4) * 0.9);
+
+  /* loot motes: eased out of the aperture, fading as they rise */
+  for (let i = 0; i < motes.length; i++){
+    const born = TL.fill + (i % 5) * 0.55;
+    const life = 9.5;
+    const u = clamp01((t - born) / life);
+    const vis = u > 0 && u < 1;
+    motes[i].style.display = vis ? "" : "none";
+    if (!vis) continue;
+    const ang = (i / motes.length) * Math.PI * 2 + i * 0.9;
+    const rad = 0.10 + smooth(u) * 0.66;
+    const y = 1.14 + smooth(u) * 1.35;
+    motes[i].style.transform = "translate3d(" + px(Math.cos(ang) * rad) + "px," +
+      px(-y) + "px," + px(Math.sin(ang) * rad) + "px)" +
+      " rotateY(" + (u * 260 + i * 40) + "deg) rotateX(" + (u * 140) + "deg)";
+    fadeFaces(motes[i], Math.sin(Math.PI * u) * 0.95);
+  }
+
+  document.getElementById("phase").textContent = phaseName(t);
+  document.getElementById("tick").textContent =
+    "tick " + t.toFixed(1) + " / " + SPAN + " · 50 ms per tick";
+  document.querySelector("#bar .head").style.left = (t / SPAN * 100) + "%";
+  document.querySelector("#bar .fill").style.width = (t / SPAN * 100) + "%";
+
+  placeLabels();
+}
+
+/* ============================================================ labels */
+const LABELS = [
+  {name:"gem",   get:() => [-0.02, RIG.gem.y + 0.34 + 0.20 * aperture(T), 0], sub:"Box ×8 · brilliant cut"},
+  {name:"ring",  get:() => [0.62, RIG.ring.y + 0.06, 0], sub:"Box 0.24×0.032×0.042 ×4"},
+  {name:"gimbal",get:() => [-0.66, RIG.ring.y - 0.04, 0], sub:"Box 0.36×0.028×0.032"},
+  {name:"iris",  get:() => [-0.56, RIG.iris.y + 0.22 * aperture(T) + 0.02, 0.20], sub:"Box 0.25×0.045×0.50 ×2"},
+  {name:"glow",  get:() => [0.48, RIG.glow.y + 0.02, 0.32], sub:"Box 0.60×0.02×0.60"},
+  {name:"crate", get:() => [-0.80, 0.42, 0.44], sub:"Chest block"}
+];
+let showLabels = false;
+const labelEls = [];
+LABELS.forEach((l) => {
+  const d = document.createElement("div");
+  d.className = "tag";
+  d.innerHTML = "<b>" + l.name + "</b> " + l.sub;
+  d.style.display = "none";
+  labelLayer.appendChild(d);
+  labelEls.push(d);
+});
+function project(x, y, z){
+  const c = cam;
+  let p = [px(x) - px(c.tx), px(-y) + px(c.ty), px(z) - px(c.tz)];
+  const ry = c.y * Math.PI / 180, rx = -c.e * Math.PI / 180;
+  let q = [p[0] * Math.cos(ry) + p[2] * Math.sin(ry), p[1], -p[0] * Math.sin(ry) + p[2] * Math.cos(ry)];
+  q = [q[0], q[1] * Math.cos(rx) - q[2] * Math.sin(rx), q[1] * Math.sin(rx) + q[2] * Math.cos(rx)];
+  const zz = q[2] - c.d, sc = c.p / (c.p - zz);
+  return [innerWidth * 0.52 + q[0] * sc, innerHeight * 0.46 + q[1] * sc, zz];
+}
+function placeLabels(){
+  LABELS.forEach((l, i) => {
+    const d = labelEls[i];
+    if (!showLabels){ d.style.display = "none"; return; }
+    const at = l.get();
+    const p = project(at[0], at[1], at[2]);
+    d.style.display = "";
+    d.style.left = p[0] + "px";
+    d.style.top = p[1] + "px";
+  });
+}
+
+/* ============================================================ camera */
+const CAM = {
+  hero:  {y:-24, e:14, d:880, p:2200, tx:0, ty:0.96, tz:0},
+  front: {y:0,   e:6,  d:920, p:2200, tx:0, ty:0.98, tz:0},
+  side:  {y:-58, e:12, d:920, p:2200, tx:0, ty:0.98, tz:0},
+  top:   {y:0,   e:58, d:840, p:2200, tx:0, ty:0.88, tz:0},
+  eye:   {y:-8,  e:2,  d:900, p:2200, tx:0, ty:1.34, tz:0}
+};
+let cam = Object.assign({}, CAM.hero);
+const stage = document.getElementById("stage");
+function apply(){
+  stage.style.perspective = cam.p + "px";
+  world.style.transform =
+    "translateZ(" + (-cam.d) + "px) rotateX(" + (-cam.e) + "deg) rotateY(" + cam.y + "deg) " +
+    "translate3d(" + (-px(cam.tx)) + "px," + (px(cam.ty)) + "px," + (-px(cam.tz)) + "px)";
+  placeLabels();
+}
+document.querySelectorAll("#views button").forEach((b) =>
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#views button").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on");
+    cam = Object.assign({}, CAM[b.dataset.v]);
+    apply();
+  }));
+let drag = null;
+stage.addEventListener("pointerdown", (e) => {
+  if (e.target.closest(".panel,#time,#legend")) return;
+  drag = {x:e.clientX, y:e.clientY, cam:Object.assign({}, cam)};
+});
+addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  cam = Object.assign({}, drag.cam);
+  cam.y = drag.cam.y + (e.clientX - drag.x) * 0.26;
+  cam.e = Math.max(-18, Math.min(84, drag.cam.e - (e.clientY - drag.y) * 0.18));
+  apply();
+});
+addEventListener("pointerup", () => { drag = null; });
+stage.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  cam = Object.assign({}, cam, {d: Math.max(340, Math.min(3200, cam.d * Math.exp(e.deltaY * 0.001)))});
+  apply();
+}, {passive:false});
+
+/* ============================================================ quality list */
+const qlist = document.getElementById("qlist");
+let CUR = 0;
+Q.forEach((q, i) => {
+  const li = document.createElement("li");
+  if (i === 0) li.className = "on";
+  li.innerHTML = "<span class='sw' style='background:rgba(" + tintRGB(q.rgb) + ",1)'></span>" +
+    "<b>" + q.quality + "</b><i>" + q.price + "c · " + q.unit + "</i>";
+  li.addEventListener("click", () => {
+    CUR = i;
+    [...qlist.children].forEach((x, j) => x.classList.toggle("on", j === i));
+    tint(q);
+    pose(T);
+  });
+  qlist.appendChild(li);
+});
+
+/* ============================================================ the bar */
+const BAR = document.getElementById("bar");
+const SPAN = TL.end + 8;
+[["idle", 0, TL.snap], ["snap", TL.snap, TL.fill], ["open", TL.fill, TL.hold],
+ ["close", TL.hold, TL.end], ["idle", TL.end, SPAN]].forEach((b) => {
+  const d = document.createElement("div");
+  d.className = "band";
+  d.style.left = (b[1] / SPAN * 100) + "%";
+  d.style.width = ((b[2] - b[1]) / SPAN * 100) + "%";
+  d.innerHTML = "<span>" + b[0].toUpperCase() + "</span>";
+  BAR.appendChild(d);
+});
+[[TL.snap], [TL.fill], [TL.hold]].forEach((m) => {
+  const d = document.createElement("div");
+  d.className = "ev";
+  d.style.left = (m[0] / SPAN * 100) + "%";
+  BAR.appendChild(d);
+});
+BAR.appendChild(Object.assign(document.createElement("div"), {className:"fill"}));
+BAR.appendChild(Object.assign(document.createElement("div"), {className:"head"}));
+const head = BAR.querySelector(".head"), fill = BAR.querySelector(".fill");
+
+document.getElementById("events").innerHTML =
+  "<span><b>tick " + TL.snap + "</b> slots cleared · setBlock Air · setBlock Chest · sound</span>" +
+  "<span><b>tick " + TL.fill + "</b> 36 slots written · setStandardChestItemSlot</span>" +
+  "<span><b>tick " + TL.hold + "</b> iris closes · crate readies</span>";
+
+let T = 0, playing = false, last = 0;
+function frame(now){
+  if (playing){
+    if (!last) last = now;
+    T += (now - last) / 50;
+    last = now;
+    if (T > SPAN){ T = 0; playing = false; document.getElementById("play").textContent = "▶ press"; }
+    pose(T);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+BAR.addEventListener("pointerdown", (e) => {
+  const r = BAR.getBoundingClientRect();
+  T = Math.max(0, Math.min(SPAN, (e.clientX - r.left) / r.width * SPAN));
+  playing = false;
+  document.getElementById("play").textContent = "▶ press";
+  pose(T);
+});
+document.getElementById("play").addEventListener("click", () => {
+  T = 0; playing = true; last = 0;
+  document.getElementById("play").textContent = "❚❚ pause";
+  pose(T);
+});
+document.getElementById("labels").addEventListener("click", (e) => {
+  showLabels = !showLabels;
+  e.target.classList.toggle("on", showLabels);
+  placeLabels();
+});
+
+tint(Q[0]);
+apply();
+pose(0);
+</script>

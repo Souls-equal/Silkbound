@@ -1,0 +1,240 @@
+H O L L O W R E A C H  ·  T H E  S T E W A R D  ·  T E S T  P L A N
+=========================================================================
+Builds steward-2026-11-09-ac + guide-2026-11-09-b + hall-2026-11-09-n. Thin on purpose:
+this file is the test,
+not the history.
+History is in WHAT_CHANGED.md.
+
+1. INSTALL
+-------------------------------------------------------------------------
+1. Paste HOLLOWREACH_STEWARD_WORLD_CODE.js into World Code, THEN
+   HOLLOWREACH_GUIDE_WORLD_CODE.js, THEN HOLLOWREACH_HALL_WORLD_CODE.js. Order matters:
+   each chains onto the last, and pasting out of order leaves the later ones with nothing
+   to stand on. All three are ONE LINE of minified code: the steward 45,179 B
+   (109,150 B with comments), the guide 22,803 B (41,926 B with comments), the hall
+   22,222 B (41,176 B with comments). To read or edit any of them, the readable sources
+   are src/*.annotated.js — same behaviour, verified identical.
+2. LEAVE THE WORLD AND COME BACK. (Two "loaded" lines with different stamps in the
+   log means two copies are alive — rejoin until there is one.)
+3. /steward stamp   ->  steward-2026-11-09-ac
+   /guide stamp      ->  guide-2026-11-09-b  (answered in her dialogue panel, not chat)
+   /hall stamp       ->  hall-2026-11-09-n
+4. Drag the FOLDER Hollowreach (not the zip) onto the texture pack box.
+
+   The pack is FIFTEEN png files and nothing else: his ten card icons plus her five, and a
+   stylesheet that is minified too (29,999 -> 10,767 B). The zip is 10,512 B on disk.
+   The 74 animation frames are deleted with the animation, not shipped and ignored.
+
+2. WHAT TO LOOK AT, IN ORDER
+-------------------------------------------------------------------------
+A. THE ICONS
+     The four crates are a stone reliquary, cracked one more time per tier.
+     The coin is a struck moth. Thread is a needle. Materials are leaves.
+     The chooser's door is a lantern. Salvage is a hammer. An empty slot is a ring.
+     Her five: a waypost for a marked way, a bolted bone X for clear, a wound spool
+     for what thread is, a die for what crates are, and steps with a light on top for
+     where to start. Her stew card wears his coin on purpose — it points at him.
+   CHECK: every card reads at 24px, and no card shows a fish.
+
+A1. THE NAME IS COLOURED
+   His name is now a gradient — one colour per letter, because a name tag is a canvas and a
+   canvas takes one fillStyle per element. The box is still the engine's.
+     /steward name gold | ember | jade | frost | blood | violet | plain
+   CHECK: look at his tag. The name should sweep from pale to deep; the job line stays one
+          flat colour underneath it.
+
+A2. CRATES GIVE CRATES
+   Buying a crate used to charge you and pay out THREAD. It now pays out the crate on the card.
+   CHECK: buy a Frayed crate (press twice). The board's footer says "+1 FRAYED CRATE · you
+          hold 1 crates", and THE CRATE IS IN YOUR HOTBAR — it is a real item now, painted by
+          the pack, so it stacks next to your tools. The thread number must NOT move.
+   If your bag is full the purchase is refunded and the footer says BAG IS FULL.
+   Thread now comes from SALVAGE only.
+
+A3. THE CARDS ARE QUIET
+   Crate cards read "UNCOMMON · 2,000 coins" and nothing else — the loot range and the holding
+   count are gone. The three stands keep their own picture even when they are empty: coins on
+   SELL MATERIALS, the hammer on SALVAGE GEAR.
+
+A4. SELLING HAS SIZES TOO
+   The sell counter has a size row: 1 · 10 · 50 · ALL. "ALL" means everything you hold at the
+   moment you press.
+   CHECK: set 50, sell, watch 50 thread go for 100 coins. Then set ALL and clear the stack.
+
+B. THE COIN DOES NOT MOVE
+   Nothing on the board animates. No frame is written to any card on any screen, ever.
+   CHECK: sit on the chooser for ten seconds. The coin is a still coin.
+          /steward spin on does nothing — it is not a command any more.
+
+C. THE PLATE — THIS IS THE ONE THAT WAS WRONG
+   The big black bar across the screen is gone. Plate 0 no longer styles ANYTHING: it hands the
+   engine a name and a job and the engine draws the tag every other NPC in the game wears —
+   two tight boxes over his head.
+     /steward plate 0    the engine's own tag: name over occupation   (default, new)
+     /steward plate 1    our own dark box, gold border
+     /steward plate 2    both lines on one row
+     /steward plate 3    name only
+     /steward plate 4    the engine blue box, spelled out by hand
+   CHECK: look at him. It should be a small tag over his head, not a bar across the screen.
+
+C2. THE BOARD TITLE
+   On the counter chooser the words are centred in their field instead of hanging under the
+   artwork.
+   CHECK: open the board. CHOOSE A COUNTER sits in the middle of its panel.
+
+D. THE E BOX AND THE GUIDE
+   A new player gets 1/4 FIND THE STEWARD in the HUD; it advances to 4/4 and then
+   disappears for that player forever. The E prompt reads TALK, never "Question Mark".
+
+E. THE COUNTERS
+   The chooser is three counters: BUY CRATES, SELL MATERIALS, SALVAGE GEAR.
+   CHECK: all three open, all three go back, and every card answers a press —
+          even one you cannot afford (it says SHORT in the footer and in chat).
+
+E2. THE CHAT IS QUIET
+   Buying and selling no longer narrate in chat: the yes, the no and the "press again to
+   confirm" all happen in the board's own footer, which is where you are looking. Chat still
+   carries /steward command replies, the greeting and anything that happens with the board shut.
+   CHECK: buy something. One line in the board's footer, nothing in chat.
+
+F. THE LOG BOX IS QUIET
+   There is no "Log: steward: press ..." line any more — it was four lines per press. The chat
+   confirmations are still there ("SELL THREAD · +100 coins (50 thread)"), and /steward diag
+   still counts every press. Errors are still logged, once each.
+
+G. CLICKS — THE ONE THAT KEEPS COMING BACK
+   With the animation gone there is no per-tick write left in this file. If presses
+   are still lost:
+     /steward safe on     turns off the pump, the plate refresh, the guide and greetings
+     /steward diag        four numbers: menu toggles, card presses, world clicks, alt-actions
+   Tell me the numbers and whether safe mode changes anything. That separates "the press
+   never arrived" from "the press arrived and did nothing" — which we have never actually
+   established.
+
+G. THE SELL SIDE
+   SELL THREAD pays 2 coins a thread in lots of 500. A crate pays its own price back in
+   thread, so buying and selling is revenue-neutral by design.
+   CHECK: buy a Frayed crate (2000), you get 30-80 thread. Sell them and watch the coins.
+
+3. COMMANDS
+-------------------------------------------------------------------------
+   /steward place              put him where you stand
+   /steward stamp              the build stamp
+   /steward plate 0|1|2|3|4    0 vanilla (default) · 1 ours · 2 one line · 3 name only · 4 blue box
+   /steward name <preset>      gold · ember · jade · frost · blood · violet · plain
+   /steward stamp              should read  steward-2026-11-09-ac
+
+2b. B OPENS THE MENU; THE COUNTER IS LIT ONLY AT THE COUNTER  (new in -w)
+   a. Stand far from the Steward, well out of sight, and press B.
+      Expect: the menu opens, with no steward content in it — no buy/sell/salvage tabs,
+      no steward cards. B is never fought.
+   b. Type  steward  in chat from there.
+      Expect: one line telling you how many blocks away he is. No board.
+   c. Walk up to him (within about 4 blocks) and press B.
+      Expect: the menu opens WITH the steward's tabs in the rail. Standing at the
+      counter is what lights them.
+   d. Click him / hold E. Expect: the conversation, then the counter.
+   e. Walk away with the counter open.
+      Expect: it closes by itself, once, the moment you leave the counter's radius —
+      and a B menu opened out there carries no steward tabs afterwards.
+   f. Buy 10 Frayed, then 5 Flawless, then 1 Frayed (SIZE cards set the count).
+      Expect: the footer confirms the tier you bought — "you hold 11 FRAYED CRATES",
+      not 16.
+   g. Shut the menu at the counter and watch the green footer line on the open screen.
+      Expect: it stays 3 seconds, then disappears by itself.
+   h. Open the counter, shut it, and walk away at once.
+      Expect: the line clears the moment you leave his range — no 3-second wait.
+   i. Open SELL with crates in your bag.
+      Expect: a card per tier held — "10 held · sells for 1,400 coins each",
+      verb "SELL · …". The word "loss" appears nowhere. Set SIZE ALL, press twice:
+      coins arrive at 70% of buy, crates leave the bag.
+   j. Salvage a piece of gear to the end (two presses), or sell a material stack.
+      Expect: its card disappears from the counter at once; the other cards stay.
+   k. Open SELL and read the SIZE row.
+      Expect: "sell 1 per sale", "sell 10 per sale", "sell 50 per sale",
+      "sell everything per sale" — no "0 thread per sale" anywhere.
+   l. Open SELL with materials, thread and crates to your name.
+      Expect: every sellable sits above the SIZE row, and BACK is last — even for
+      a crate tier bought after you first opened the counter.
+   m. Open SALVAGE with gear in your bag.
+      Expect: every piece of gear sits above CHOOSE A COUNTER.
+   n. Open SELL with materials in your bag.
+      Expect: each card shows the item's own look — the stack's own texture, not
+      the thread art. No card shows a "?" box, and none shows the empty ring.
+   o. Walk into his range and strafe around him.
+      Expect: his head and body track you; his feet never move. Walk away past
+      4–5 blocks: he stands easy again. With two players near, he follows the
+      closer one.
+   /steward prompt on|off      the word beside the E
+   /steward safe on|off        every per-tick write at once
+   /steward diag               what actually arrived
+   /steward grant <n>          coins (world owner)
+   /steward reset              plate 0, prompt on, guide at 1/4
+   /steward look <body>        respawn him in another body
+   /steward guide off          hide the objective line
+
+   There is no settings card and no spin switch. Both were deleted rather than hidden.
+
+4. WHAT IS DELIBERATELY NOT HERE
+-------------------------------------------------------------------------
+   No animation of any kind. No settings screen. No proximity menu. No "Question Mark"
+   sprite fallbacks. No texture file serving two roles. No client UI we do not own.
+
+5. THE GUIDE  (her paste goes AFTER his)
+-------------------------------------------------------------------------
+   a. Look at her. Expect: a feminine skin (emma), her name in violet, her job
+      under it. /guide skin <name> changes the skin — default emma leo isabel
+      sanjay imara enoch sara carmen chef — respawned where she stands.
+   b. Walk up to her within 3 blocks.
+      Expect: she waves and talks IN THE DIALOGUE PANEL under your crosshair —
+      four lines, her name above them, nothing in chat. Click her (or E) to move
+      her on; the click past the last line opens her board. Walk away and back:
+      one line only, and the next click opens at once.
+   c. Press GO · THE STEWARD, then within 3 seconds press it again.
+      Expect: the first press lights a gold arrow at him; the second press moves
+      you there — a respawn at his counter, not a walk. Press twice with more
+      than 3 seconds between: the first press has expired and only re-arms.
+   d. Arrive at his counter with the arrow still up.
+      Expect: the arrow comes down by itself within 3 blocks of him, and she
+      says so in the dialogue panel — still nothing in chat.
+   e. With her board open, walk away from her.
+      Expect: it shuts by itself past her radius — the same curtain rule as his.
+   f. Stand at her board and press B.
+      Expect: the menu opens, and it carries no steward tabs — her board is not
+      his counter, and his guard ignores her presses even if one arrives.
+   g. Run every /guide command you know — place, where, mark, marks, clear,
+      skin, diag, stamp. Expect: EVERY reply in the dialogue panel. She sends
+      no chat message for anything, ever.
+      /guide stamp   ->  guide-2026-11-09-b
+
+6. THE HALL  (her paste goes AFTER the guide's; the boards need no textures)
+-------------------------------------------------------------------------
+   a. Stand where the boards should go, FACING where the figures should
+      stand, and type /hall place (owner only).
+      Expect: the Chronicler left-and-back in leo — gradient name, "Ask the ranks"
+      under your crosshair — then three boards in a row, every board its
+      colour: green MOST GAMEPLAY, gold MOST COINS, purple MOST EARNED. Ten
+      ranks each, medal rank / white name / coloured value, a big gold trophy
+      and a breathing tinted glint over every board — and the three richest
+      floating five blocks BEHIND the boards, faces turned to the front, #1
+      highest, biggest, and middle, in their own faces, renamed and refaced
+      every poll, plates reading MOST COINS under their names. No face
+      yet: a wizard waits the slot, tagged AWAITING A CHAMPION. Press G: the
+      lobby board shows everyone here with real faces, sorted purse-first.
+      /hall where repeats the origin, the entries per board, him, and them.
+   b. Sell something at the steward's counter, then wait for the 30-second poll.
+      Expect: your name climbs MOST COINS (wallet now) and MOST EARNED (lifetime
+      trade income — refunds and grants never count). Spend it all: MOST COINS
+      falls, MOST EARNED never does.
+   c. Idle in the world for a minute.
+      Expect: MOST GAMEPLAY banks your time and shows it as minutes, then hours.
+      Leave and come back: the total accumulates, it does not restart.
+   d. Walk up to him (he stands two left, two back of the first board, frozen — shove him all you like). Expect: he watches you, introduces himself in his posh
+      voice with his own flourish (clicks cycle his four lines forever —
+      "we're tracking you" is the third — never a board). Walk off: his voice
+      goes down. /hall skin <name> changes his face, same ten as theirs.
+   e. /hall diag   ->  hall-2026-11-09-n, chained 6/6, boards at the origin.
+   e. The gossip (slow, by design): a top-ten you carry spreads when you join
+      another lobby, and a fortune unseen for 30 days rots off the board. This
+      converges over days, not seconds — do not expect it in one session.
+      /hall stamp   ->  hall-2026-11-09-n

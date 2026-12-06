@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hollowreach · Shop Board UI Viewer</title>
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#141b24; --panel:#1a222d; --panel2:#202b38;
+    --line:#2b3644; --line2:#3a4859;
+    --txt:#d7dee8; --dim:#8a99aa; --faint:#5e6c7d;
+    --gold:#e3bd62; --green:#7ee08a; --red:#e06c6c; --blue:#6aa9e0; --violet:#b58ae0;
+    --accent:#e3bd62;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.5;}
+  body{
+    background-image:
+      radial-gradient(1100px 600px at 18% -10%, rgba(227,189,98,.09), transparent 60%),
+      radial-gradient(900px 520px at 92% 8%, rgba(106,169,224,.07), transparent 62%);
+    min-height:100vh;
+  }
+  a{color:var(--blue)}
+  .wrap{max-width:1240px;margin:0 auto;padding:26px 20px 70px;}
+
+  /* ---------------- top bar ---------------- */
+  header.top{
+    display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;
+    border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px;
+  }
+  .brand{display:flex;gap:14px;align-items:center}
+  .sigil{
+    width:46px;height:46px;border-radius:12px;flex:0 0 auto;
+    background:conic-gradient(from 210deg,#e3bd62,#8a6b2a,#4b5b6d,#e3bd62);
+    display:grid;place-items:center;font-size:22px;
+    box-shadow:0 0 0 1px rgba(227,189,98,.35), 0 6px 22px rgba(0,0,0,.45);
+  }
+  h1{font-size:21px;margin:0;letter-spacing:.02em}
+  .sub{color:var(--dim);font-size:13px;margin-top:2px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:var(--dim);background:var(--panel)}
+  .chip b{color:var(--gold);font-weight:600}
+
+  /* ---------------- layout ---------------- */
+  .grid{display:grid;grid-template-columns:290px 1fr;gap:22px;align-items:start}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+  /* ---------------- left: state panel ---------------- */
+  .panel{background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);border-radius:14px;padding:16px}
+  .panel h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+    margin:0 0 12px;font-weight:600}
+  .state-row{display:flex;justify-content:space-between;gap:10px;
+    padding:6px 0;border-bottom:1px dashed rgba(58,72,89,.5);font-size:13px}
+  .state-row:last-of-type{border-bottom:0}
+  .state-row span:first-child{color:var(--dim)}
+  .state-row span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+  .v-gold{color:var(--gold)} .v-green{color:var(--green)} .v-red{color:var(--red)}
+  .v-blue{color:var(--blue)} .v-violet{color:var(--violet)}
+  .mats{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
+  .mat{background:#0f151d;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:12px}
+  .mat b{display:block;color:var(--txt);font-size:13px}
+  .mat i{font-style:normal;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+  .note{color:var(--faint);font-size:11.5px;line-height:1.55;margin-top:12px}
+  .btnrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line2);
+    background:#202b38;color:var(--txt);padding:7px 12px;font-size:12.5px;transition:.14s}
+  button:hover{background:#2a3846;border-color:#4b5d72}
+  button:active{transform:translateY(1px)}
+  button.pri{background:linear-gradient(180deg,#e3bd62,#c9a24c);border-color:#f0d087;color:#241a06;font-weight:650}
+  button.pri:hover{filter:brightness(1.07)}
+  button.gh{background:transparent}
+
+  /* ---------------- right: the "in-game" screen ---------------- */
+  .stage{border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:linear-gradient(180deg,#18202b,#11161e);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+  .stage-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;
+    border-bottom:1px solid var(--line);background:#151d27}
+  .dots{display:flex;gap:6px}
+  .dots i{width:10px;height:10px;border-radius:50%;background:#39485a;display:block}
+  .dots i:first-child{background:#e06c6c}.dots i:nth-child(2){background:#e3bd62}.dots i:nth-child(3){background:#7ee08a}
+  .stage-title{font-weight:650;letter-spacing:.03em}
+  .stage-sub{color:var(--faint);font-size:12px}
+  .stage-body{padding:22px}
+  .screen-head{margin-bottom:18px}
+  .screen-head h3{margin:0;font-size:19px;letter-spacing:.04em;color:var(--accent)}
+  .screen-head p{margin:3px 0 0;color:var(--dim);font-size:13px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+  .card{
+    position:relative;border:1px solid var(--line2);border-radius:13px;padding:14px;
+    background:linear-gradient(180deg,#212c3a,#1a222d);cursor:pointer;
+    transition:transform .14s,border-color .14s,box-shadow .14s;
+    display:flex;flex-direction:column;min-height:146px;
+  }
+  .card:hover:not(.locked){transform:translateY(-3px);border-color:var(--gold);
+    box-shadow:0 12px 26px rgba(0,0,0,.45)}
+  .card.locked{cursor:not-allowed;opacity:.62;
+    background:linear-gradient(180deg,#1a212a,#151b23)}
+  .card.locked:hover{transform:none;border-color:var(--line2)}
+  .card.selected{border-color:var(--green);box-shadow:0 0 0 1px rgba(126,224,138,.3) inset}
+  .card.nav{border-style:dashed;background:linear-gradient(180deg,#1b2430,#171e27)}
+  .card-top{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .icon{
+    width:38px;height:38px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;
+    font-size:19px;background:#0e141c;border:1px solid var(--line2);
+  }
+  .card-title{font-weight:650;font-size:14.5px;letter-spacing:.03em;line-height:1.25}
+  .card-desc{color:var(--dim);font-size:12.5px;flex:1}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}
+  .lockmsg{font-size:11px;letter-spacing:.06em;color:var(--red);text-transform:uppercase}
+  .lockmsg.sealed{color:var(--faint)}
+  .btn{min-width:82px;text-align:center;font-size:11.5px;letter-spacing:.1em;font-weight:700;
+    padding:6px 11px;border-radius:7px;border:1px solid var(--line2);background:#0f151d;color:var(--dim)}
+  .card:not(.locked):hover .btn{background:var(--gold);color:#241a06;border-color:#f0d087}
+  .card.selected .btn{background:rgba(126,224,138,.14);color:var(--green);border-color:rgba(126,224,138,.4)}
+  .btn.sealed{background:transparent;color:var(--faint)}
+  .ribbon{position:absolute;top:10px;right:10px;font-size:10px;letter-spacing:.1em;
+    padding:3px 8px;border-radius:999px;background:rgba(230,108,108,.14);color:var(--red);
+    border:1px solid rgba(230,108,108,.35)}
+
+  .footer-line{margin-top:18px;padding:11px 14px;border-radius:10px;
+    background:#0e141c;border:1px solid var(--line);color:var(--green);font-size:13px;
+    display:flex;align-items:center;gap:9px}
+  .footer-line::before{content:"▸";color:var(--faint)}
+
+  /* ---------------- nav tabs ---------------- */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 13px;
+    border-radius:999px;border:1px solid var(--line2);background:#151d27;color:var(--dim);cursor:pointer;transition:.14s}
+  .tab:hover{color:var(--txt);border-color:#4b5d72}
+  .tab.on{background:rgba(227,189,98,.12);border-color:var(--gold);color:var(--gold);font-weight:650}
+
+  /* ---------------- api log ---------------- */
+  .log{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;
+    color:var(--dim);background:#0b1017;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;max-height:190px;overflow:auto;margin-top:10px}
+  .log div{padding:1px 0;white-space:pre-wrap;word-break:break-word}
+  .log .k{color:var(--blue)} .log .s{color:var(--green)} .log .w{color:var(--gold)}
+  .log .x{color:var(--red)}
+
+  /* ---------------- explainer ---------------- */
+  .how{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .how .panel h2{color:var(--gold)}
+  .how ol,.how ul{margin:0;padding-left:18px;color:var(--dim);font-size:13px}
+  .how li{margin-bottom:7px}
+  .how code{background:#0e141c;border:1px solid var(--line);border-radius:5px;
+    padding:1px 5px;font-size:12px;color:var(--green)}
+  .how .k{color:var(--gold);font-weight:650}
+  .callout{border-left:3px solid var(--gold);background:rgba(227,189,98,.07);
+    padding:11px 14px;border-radius:0 9px 9px 0;margin-top:13px;font-size:13px;color:var(--dim)}
+  .callout b{color:var(--txt)}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="sigil">🕸</div>
+      <div>
+        <h1>Hollowreach · Shop Board UI</h1>
+        <div class="sub">Interactive viewer — four NPC screens, one renderer. Mirrors <code>HOLLOWREACH_SHOP_BOARD_LAB_WORLD_CODE.js</code> exactly.</div>
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip">Shop Board Lab <b>61/61</b></div>
+      <div class="chip">Campaign 28 <b>510,403 B</b></div>
+      <div class="chip">Economy <b>spec-locked</b></div>
+      <div class="chip">Next build <b>v3 rebase</b></div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <!-- ============ LEFT ============ -->
+    <aside>
+      <div class="panel">
+        <h2>Player state · DB <code>hollowreach_shop_board</code></h2>
+        <div id="stateBox"></div>
+        <div class="btnrow">
+          <button class="gh" id="btnReset">↺ Reset lab state</button>
+          <button class="gh" id="btnChat">⌨ type "board"</button>
+        </div>
+        <div class="note">Every click here is a real card click in Bloxd: <b>onPlayerBoughtShopItem</b> fires, the state mutates, <b>sbRender</b> redraws the screen, <b>sbSave</b> writes the DB.</div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <h2>API call log</h2>
+        <div class="log" id="log"></div>
+      </div>
+    </aside>
+
+    <!-- ============ RIGHT ============ -->
+    <main>
+      <div class="tabs" id="tabs"></div>
+
+      <div class="stage">
+        <div class="stage-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div>
+            <div class="stage-title" id="stageTitle">CHAPTER WARDEN</div>
+            <div class="stage-sub" id="stageSub">shop category <code>hr_warden</code></div>
+          </div>
+          <div style="margin-left:auto;color:var(--faint);font-size:11.5px">Bloxd shop panel</div>
+        </div>
+        <div class="stage-body">
+          <div class="screen-head">
+            <h3 id="headTitle">CHOOSE YOUR CHAPTER</h3>
+            <p id="headDesc">Three chapters, five difficulties.</p>
+          </div>
+          <div class="cards" id="cards"></div>
+          <div class="footer-line" id="footer"></div>
+        </div>
+      </div>
+
+      <!-- ============ EXPLAINER ============ -->
+      <section class="how">
+        <div class="panel">
+          <h2>How a card becomes a click</h2>
+          <ol>
+            <li><code>sbCards(id, cat)</code> builds the card list for the current category.</li>
+            <li><code>configureShopCategoryForPlayer</code> sets the panel title + description.</li>
+            <li>Each card → <code>createShopItemForPlayer</code> with <code>cost:0</code>, <code>canBuy</code>, <code>buyButtonText</code>.</li>
+            <li>Click → <code>onPlayerBoughtShopItem(id, cat, key, item, input)</code>.</li>
+            <li><code>hit.act()</code> mutates state → <code>sbRender</code> → <code>sbSave</code> → <code>sbFoot</code>.</li>
+          </ol>
+          <div class="callout"><b>Sealed cards still fire.</b> <code>canBuy:false</code> does not stop the event — so the handler checks <code>hit.soon || !hit.act</code> and only <i>explains</i>, never mutates.</div>
+        </div>
+
+        <div class="panel">
+          <h2>Why nav cards exist</h2>
+          <p style="margin:0 0 10px;color:var(--dim);font-size:13px">A native Bloxd shop has <b>no page concept</b> — one category is one flat list of items. To make four screens out of one, every screen ends with three nav cards whose key is <code>go:&lt;category&gt;</code>.</p>
+          <p style="margin:0;color:var(--dim);font-size:13px">The handler sees the prefix, calls <code>sbOpen(id, key.slice(3))</code>, and the campaign already does exactly this when it re-opens a shop after its confirm flow — so the pattern is proven, not invented.</p>
+          <div class="callout"><b>Rule learned the hard way:</b> in a card UI <i>every visible choice is a card</i>. A game event like "difficulty cleared" must get its <b>own card</b> — it can never ride along on a selection click. That is why the Warden shows a separate <b>MARK … CLEARED</b> card.</div>
+        </div>
+
+        <div class="panel">
+          <h2>Why this solves the economy</h2>
+          <ul>
+            <li><b>Warden</b> makes the 3-chapter cut visible and seals Ch III honestly.</li>
+            <li><b>Crate Keeper</b> shows the "9 / 10 held" counter — the whole loop, no tutorial.</li>
+            <li><b>Forge</b> makes the cumulative rule obvious: cards grey out <i>in order</i>.</li>
+            <li><b>Binding</b> is single-select — one silk binding at a time.</li>
+          </ul>
+          <div class="callout"><b>Hard rule kept:</b> crates are <b>found, never bought</b>. The card pays coins to <i>open</i> crates you already hold. The spec text says crates are bought outright — that contradiction is still open and must be settled before the economy is coded.</div>
+        </div>
+
+        <div class="panel">
+          <h2>Next step in Bloxd</h2>
+          <ul>
+            <li>Create an <b>empty private world</b>.</li>
+            <li>Paste <code>HOLLOWREACH_SHOP_BOARD_LAB_WORLD_CODE.js</code> into World Code, activate.</li>
+            <li>Rejoin, or type <b>board</b> in chat to reopen.</li>
+            <li>Click through all four screens and watch the API log above mirror it.</li>
+          </ul>
+          <div class="callout"><b>Not yet proven in a live world:</b> mesh, panel pixels, icon names, physics, and DB persistence are untested. The 61/61 harness proves <i>logic</i> against a fake API — including refuse / throw / throwAll / missing failure modes.</div>
+        </div>
+      </section>
+
+      <footer>
+        Hollowreach · Moonweaver · viewer mirrors the shop-board lab's card list, gating rules and handler order. Local sample data — no backend, no API key.
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   Mirrors HOLLOWREACH_SHOP_BOARD_LAB_WORLD_CODE.js
+   ========================================================================== */
+const CAT = { warden:"hr_warden", keeper:"hr_keeper", smith:"hr_smith", bind:"hr_bind" };
+const CAT_NAME = { warden:"CHAPTER WARDEN", keeper:"CRATE KEEPER", smith:"FORGE SMITH", bind:"BINDING" };
+const DIFFS = ["EASY","NORMAL","HARD","BRUTAL","TORMENT"];
+const CRATES = [
+  { k:"frayed",   t:"FRAYED CRATE",   icon:"▦", cost:2000,  mat:"thread 30-80",   hue:"#8a99aa" },
+  { k:"even",     t:"EVEN CRATE",     icon:"▤", cost:8000,  mat:"thread 100-250", hue:"#7ee08a" },
+  { k:"fine",     t:"FINE CRATE",     icon:"▨", cost:25000, mat:"thread 300-700", hue:"#6aa9e0" },
+  { k:"flawless", t:"FLAWLESS CRATE", icon:"✦", cost:80000, mat:"thread 800-2000",hue:"#e3bd62" }
+];
+const WEAVE = [
+  { t:1, thread:3, mats:{tether:1},                  label:"1 Tether Shard",                  icon:"⛓" },
+  { t:2, thread:5, mats:{tether:2, veil:1},          label:"2 Tether · 1 Veil",               icon:"⛓" },
+  { t:3, thread:7, mats:{tether:3, veil:2, bell:1},  label:"3 Tether · 2 Veil · 1 Bell",     icon:"⛓" },
+  { t:4, thread:9, mats:{tether:4, veil:3, bell:2, unrung:1}, label:"4 T · 3 V · 2 B · 1 U", icon:"✦" }
+];
+const SKILLS = [
+  { k:"spear",  i:"🗡", t:"SILKSPEAR",      d:"A taut silk spear along the lane. 1 Silk, 12s.", soon:false },
+  { k:"snare",  i:"✂", t:"SILK SNARE",      d:"Binds a foe for two seconds. No damage.",       soon:false },
+  { k:"charge", i:"⚡", t:"NEEDLE CHARGE",   d:"Hold still, gather, release. Glasswright's gift.",soon:true  }
+];
+const CHAPTERS = [
+  { n:"I · BENEATH THE MOSS", d:"Where the cage fell, to the Brass Seamer." },
+  { n:"II · THE GLASS AND THE BELL", d:"The Tether Widow and the Glasswright." },
+  { n:"III · THE THRONE OF TOMORROW", d:"Veilmother, and the future wearing your face." }
+];
+
+let st, cur = "warden";
+const START = {
+  ch:1, diff:0, unlock:[true,false,false,false,false],
+  crate:{frayed:3, even:1, fine:0, flawless:0},
+  thread:26, coins:4200, mat:{tether:2, veil:0, bell:0, unrung:0},
+  tier:0, binding:null
+};
+
+const logEl = document.getElementById("log");
+function log(kind, msg){
+  const d = document.createElement("div");
+  d.innerHTML = '<span class="'+(kind||"")+'">' + msg + '</span>';
+  logEl.appendChild(d);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+/* ---- state helpers ---- */
+function save(){ log("s","api.setPlayerDbValue(id, 'hollowreach_shop_board', …)  → saved"); }
+function deficit(w){
+  const need=[];
+  if(st.thread < w.thread) need.push((w.thread-st.thread)+" more thread");
+  for(const m in w.mats) if((st.mat[m]||0) < w.mats[m]) need.push((w.mats[m]-(st.mat[m]||0))+" more "+m);
+  return need;
+}
+
+/* ---- the card list — same order & rules as sbCards() ---- */
+function sbCards(cat){
+  const out=[];
+  if(cat===CAT.warden){
+    for(let i=0;i<3;i++){
+      out.push({ key:"ch"+(i+1), icon:"📖", title:CHAPTERS[i].n, desc:CHAPTERS[i].d,
+        soon:i===2, lock:"SEALED · coming soon",
+        act: st.ch===(i+1) ? null : (function(n){return function(){st.ch=n;};})(i+1) });
+    }
+    for(let i=0;i<5;i++){
+      const open=st.unlock[i], prev=DIFFS[Math.max(0,i-1)];
+      out.push({ key:"d"+i, icon:"🧱", title:DIFFS[i],
+        desc: open ? (st.diff===i ? "Current difficulty." : "Clear "+prev+" to unlock.") : "Clear "+prev+" to unlock.",
+        soon:!open, lock:"LOCKED · clear "+prev,
+        act:(open && st.diff!==i) ? (function(n){return function(){st.diff=n;};})(i) : null });
+    }
+    const canClear = st.diff+1<5 && !st.unlock[st.diff+1];
+    out.push({ key:"clear", icon:"🪙", title:"MARK "+DIFFS[st.diff]+" CLEARED",
+      desc: canClear ? "Lab stand-in for finishing a run. Unlocks "+DIFFS[st.diff+1]+"."
+                     : "This chapter is already clear to its highest difficulty.",
+      soon:!canClear, lock:"ALREADY CLEARED THROUGH "+DIFFS[st.diff],
+      act: canClear ? function(){ st.unlock[st.diff+1]=true; } : null });
+  }
+  if(cat===CAT.keeper){
+    for(const c of CRATES){
+      const have=st.crate[c.k]||0, can=have>=10 && st.coins>=c.cost;
+      out.push({ key:c.k, icon:c.icon, title:c.t,
+        desc: have+" / 10 held · opens for "+c.cost+" coins · "+c.mat,
+        soon:!can,
+        lock: have<10 ? "NEED 10 · you hold "+have : "NEED "+(c.cost-st.coins)+" more coins",
+        act: can ? (function(k,cost){return function(){
+          st.crate[k]-=10; st.coins-=cost; st.thread+=40; };})(c.k,c.cost) : null });
+    }
+  }
+  if(cat===CAT.smith){
+    for(const w of WEAVE){
+      const need = st.tier===w.t-1 ? deficit(w) : ["weave T"+(w.t-1)+" first"];
+      const ok = need.length===0;
+      out.push({ key:"t"+w.t, icon:w.icon, title:"WEAVE T"+w.t,
+        desc:w.thread+" thread + "+w.label, soon:!ok, lock:"NEED "+need.join(" · "),
+        act: ok ? (function(ww){return function(){
+          st.thread-=ww.thread; for(const m in ww.mats) st.mat[m]-=ww.mats[m]; st.tier=ww.t; };})(w) : null });
+    }
+  }
+  if(cat===CAT.bind){
+    for(const s of SKILLS){
+      out.push({ key:s.k, icon:s.i, title:s.t, desc:s.d, soon:s.soon,
+        lock:"SEALED · defeat the Glasswright",
+        act:(!s.soon && st.binding!==s.k) ? (function(k){return function(){st.binding=k;};})(s.k) : null });
+    }
+  }
+  const order=[CAT.warden,CAT.keeper,CAT.smith,CAT.bind];
+  for(const c of order) if(c!==cat)
+    out.push({ key:"go:"+c, icon:"🧭", title:"GO · "+CAT_NAME[c], desc:"Open another board.",
+      soon:false, lock:"", nav:c, act:null });
+  return out;
+}
+
+function headOf(cat){
+  if(cat===CAT.warden) return ["CHOOSE YOUR CHAPTER","Three chapters, five difficulties."];
+  if(cat===CAT.keeper) return ["CRATE KEEPER","Ten of a kind opens one. Crates are a coin sink."];
+  if(cat===CAT.smith)  return ["FORGE SMITH","Weave thread and boss materials into one piece."];
+  return ["CHOOSE YOUR BINDING","One binding at a time. Change it at any rest."];
+}
+function footOf(cat){
+  if(cat===CAT.warden) return "Chapter "+st.ch+" · difficulty "+DIFFS[st.diff];
+  if(cat===CAT.keeper) return st.coins+" coins · "+(st.crate.frayed+st.crate.even+st.crate.fine+st.crate.flawless)+" crates held";
+  if(cat===CAT.smith)  return "Weave T"+st.tier+" · "+st.thread+" thread";
+  return st.binding ? "You are bound to "+st.binding.toUpperCase()+"." : "Nothing bound yet. Pick a card.";
+}
+
+/* ---- render ---- */
+function render(){
+  const head = headOf(cur);
+  document.getElementById("headTitle").textContent = head[0];
+  document.getElementById("headDesc").textContent = head[1];
+  document.getElementById("stageTitle").textContent = CAT_NAME[cur];
+  document.getElementById("stageSub").innerHTML = "shop category <code>"+cur+"</code>";
+  document.getElementById("footer").textContent = footOf(cur);
+
+  const wrap = document.getElementById("cards");
+  wrap.innerHTML = "";
+  const cards = sbCards(cur);
+  for(const c of cards){
+    const chosen = c.key==="ch"+st.ch || c.key==="d"+st.diff || c.key===st.binding || c.key==="t"+st.tier;
+    const label = c.soon ? "SEALED" : (chosen ? "SELECTED" : (c.nav ? "OPEN" : "SELECT"));
+    const el = document.createElement("div");
+    el.className = "card" + (c.soon||!c.act && !c.nav ? " locked":"") + (chosen?" selected":"") + (c.nav?" nav":"");
+    el.innerHTML =
+      (c.soon && !c.nav ? '<div class="ribbon">'+(c.lock.startsWith("SEALED")?"SEALED":"LOCKED")+'</div>' : "") +
+      '<div class="card-top"><div class="icon">'+c.icon+'</div><div class="card-title">'+c.title+'</div></div>' +
+      '<div class="card-desc">'+c.desc+'</div>' +
+      '<div class="card-foot">'+
+        (c.soon ? '<div class="lockmsg sealed">'+c.lock+'</div>' : (!c.act&&!c.nav ? '<div class="lockmsg">'+ (chosen?"already selected":"choose another first") +'</div>' : '<div class="lockmsg" style="color:var(--faint)">'+(c.nav?"nav card":"available")+'</div>'))+
+        '<div class="btn'+(c.soon?" sealed":"")+'">'+label+'</div>'+
+      '</div>';
+    el.addEventListener("click", ()=>click(c));
+    wrap.appendChild(el);
+  }
+
+  // tabs
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML="";
+  for(const c of ["warden","keeper","smith","bind"]){
+    const b=document.createElement("div");
+    b.className="tab"+(c===cur?" on":"");
+    b.textContent=CAT_NAME[c];
+    b.addEventListener("click",()=>{ cur=c; render(); });
+    tabs.appendChild(b);
+  }
+  renderState();
+}
+
+function renderState(){
+  const held = st.crate.frayed+st.crate.even+st.crate.fine+st.crate.flawless;
+  const rows = [
+    ["Chapter", st.ch, "v-gold"],
+    ["Difficulty", DIFFS[st.diff], "v-green"],
+    ["Coins", st.coins.toLocaleString(), "v-gold"],
+    ["Thread", st.thread, "v-blue"],
+    ["Crates held", held, "v-violet"],
+    ["Weave tier", "T"+st.tier, "v-blue"],
+    ["Binding", st.binding ? st.binding.toUpperCase() : "none", st.binding?"v-green":""],
+  ];
+  let h = rows.map(r=>'<div class="state-row"><span>'+r[0]+'</span><span class="'+r[2]+'">'+r[1]+'</span></div>').join("");
+  h += '<div class="mats">'+
+    ["tether","veil","bell","unrung"].map(m=>'<div class="mat"><i>'+m+'</i><b>'+(st.mat[m]||0)+'</b></div>').join("")+
+    "</div>";
+  h += '<div class="mats">'+
+    CRATES.map(c=>'<div class="mat"><i>'+c.k+'</i><b>'+(st.crate[c.k]||0)+' / 10</b></div>').join("")+
+    "</div>";
+  document.getElementById("stateBox").innerHTML=h;
+}
+
+/* ---- the click handler, mirroring onPlayerBoughtShopItem ---- */
+function click(c){
+  if(c.nav){
+    log("k","onPlayerBoughtShopItem → key 'go:"+c.nav+"'");
+    log("w","sbOpen(id, '"+c.nav+"')  →  openShop(id, false, '"+c.nav+"', true)");
+    cur=c.nav; render(); return;
+  }
+  if(c.soon || !c.act){
+    log("x","SEALED / already-selected → handler returns, state unchanged");
+    log("w","api.sendMessage(id, '"+c.title+" · "+(c.lock||"already selected")+"', {color:'red'})");
+    render(); return;
+  }
+  c.act();
+  log("s","act() applied → "+c.title);
+  log("s","sbRender(id, '"+cur+"')  →  sbSave(id)  →  sbFoot(id, cat)");
+  render();
+}
+
+/* ---- buttons ---- */
+document.getElementById("btnReset").addEventListener("click",()=>{
+  st = JSON.parse(JSON.stringify(START));
+  cur = "warden";
+  log("w","api.setPlayerDbValue(...)  → lab state reset");
+  render();
+});
+document.getElementById("btnChat").addEventListener("click",()=>{
+  log("k","onPlayerChat(id, 'board')  →  sbLoad(id); sbOpen(id, '"+cur+"')");
+  render();
+});
+
+/* ---- boot ---- */
+st = JSON.parse(JSON.stringify(START));
+log("w","api.configureShopCategoryForPlayer(id, '"+CAT.warden+"', {customTitle, description, sortPriority:90})");
+log("s","api.createShopItemForPlayer(...) × "+(sbCards(CAT.warden).length)+" cards");
+log("w","api.openShop(id, false, '"+CAT.warden+"', true)");
+log("s","api.sendOverShopInfo(id, '"+footOf("warden")+"')");
+render();
+</script>
+</body>
+</html>

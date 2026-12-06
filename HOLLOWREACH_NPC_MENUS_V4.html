@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollowreach · NPC Menus</title>
+<style>
+  :root{
+    --bg:#0b100e; --bg2:#0f1613; --panel:#131b18; --panel2:#18221e;
+    --line:#25322c; --line2:#33443b;
+    --txt:#e6e0cf; --dim:#8fa396; --faint:#5d6f65;
+    --gold:#e3bd62; --gold-d:#8a6b2a; --green:#7ee08a; --red:#d9986f;
+    --silk:#c1e4df; --violet:#b58ae0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--txt);
+    font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  body{background-image:
+    radial-gradient(1100px 560px at 12% -8%, rgba(227,189,98,.08), transparent 62%),
+    radial-gradient(900px 500px at 96% 4%, rgba(193,228,223,.05), transparent 64%);
+    min-height:100vh}
+  .wrap{max-width:1400px;margin:0 auto;padding:20px 18px 64px}
+
+  header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;
+    border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+  h1{margin:0;font-size:15px;letter-spacing:.22em;font-weight:700}
+  .sub{color:var(--dim);font-size:11.5px;max-width:82ch;margin-top:6px}
+  .sub b{color:var(--txt);font-weight:600}
+
+  /* state strip */
+  .strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;
+    padding:5px 11px;font-size:11px;color:var(--dim);letter-spacing:.04em}
+  .chip b{color:var(--gold);font-weight:700}
+  .chip i{color:var(--silk);font-style:normal}
+
+  .grid{display:grid;grid-template-columns:186px minmax(0,1fr) 372px;gap:16px;align-items:start}
+  @media (max-width:1180px){ .grid{grid-template-columns:186px minmax(0,1fr)} .spec{grid-column:1/-1} }
+  @media (max-width:760px){ .grid{grid-template-columns:1fr} .rail{grid-column:1} }
+
+  /* rail */
+  .rail{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+  .rail h2{margin:0;padding:9px 12px;font-size:10px;letter-spacing:.18em;color:var(--faint);
+    border-bottom:1px solid var(--line);font-weight:600}
+  .rail button{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;
+    color:var(--dim);font:inherit;font-size:11.5px;letter-spacing:.06em;padding:9px 12px;cursor:pointer}
+  .rail button:hover{background:var(--panel2);color:var(--txt)}
+  .rail button[aria-current="true"]{border-left-color:var(--gold);background:var(--panel2);color:var(--txt);font-weight:700}
+  .rail .tag{display:block;font-size:9.5px;color:var(--faint);letter-spacing:.08em;margin-top:2px}
+  .rail .note{padding:9px 12px;font-size:10px;color:var(--faint);border-top:1px solid var(--line);line-height:1.5}
+
+  /* the rendered panel */
+  .stage{position:relative;border:1px solid var(--line);border-radius:10px;background:
+    linear-gradient(180deg,#0f1815,#0a0f0d 72%);overflow:hidden;min-height:560px;
+    display:flex;flex-direction:column}
+  .stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:8px 12px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.16em;color:var(--faint)}
+  .shop{display:grid;grid-template-columns:132px 1fr;flex:1;min-height:0}
+  .side{border-right:1px solid var(--line);padding:8px 0;background:rgba(0,0,0,.18)}
+  .side div{padding:6px 11px;font-size:10px;letter-spacing:.1em;color:var(--faint)}
+  .side div.on{color:var(--txt);background:#1b2622;border-left:2px solid var(--gold)}
+  .main{padding:14px 16px 70px;overflow:auto;max-height:640px}
+  .head{text-align:center;font-size:11.5px;letter-spacing:.2em;color:#f0e7d2;margin:2px 0 4px}
+  .blurb{text-align:center;font-size:10.5px;color:var(--dim);margin:0 0 14px}
+  .row{display:grid;grid-template-columns:40px 1fr 104px;gap:11px;align-items:center;
+    border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:8px;background:#111917;
+    cursor:pointer;transition:border-color .14s,transform .14s}
+  .row:hover{border-color:var(--line2);transform:translateX(1px)}
+  .row.sel{border-color:var(--gold);box-shadow:0 0 0 1px rgba(227,189,98,.25) inset}
+  .row.sealed{opacity:.66}
+  .ico{width:38px;height:38px;border-radius:6px;background:#1c2622;display:grid;place-items:center;
+    font-size:16px;color:var(--silk)}
+  .rt{font-size:11.5px;letter-spacing:.09em;font-weight:700}
+  .rd{font-size:10.5px;color:var(--dim);margin-top:2px}
+  .btn{border:1px solid #39473f;border-radius:5px;padding:7px 4px;text-align:center;
+    font-size:9.5px;letter-spacing:.1em;color:var(--txt);background:#1a2320;white-space:nowrap}
+  .btn.sel{background:var(--gold);border-color:var(--gold);color:#0b100e;font-weight:800}
+  .btn.sealed{background:transparent;border-color:var(--red);color:var(--red)}
+  .footer{position:absolute;left:0;right:0;bottom:0;background:#1f7a44;color:#eafff0;
+    font-size:11.5px;letter-spacing:.04em;padding:7px 12px;text-align:center;transition:background .18s}
+  .footer.warn{background:#7a3f24}
+  .coins{position:absolute;left:11px;bottom:36px;font-size:11px;color:var(--gold);letter-spacing:.06em}
+
+  /* spec column */
+  .spec{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 15px}
+  .spec h3{margin:0 0 3px;font-size:12px;letter-spacing:.14em;color:var(--txt)}
+  .spec .who{font-size:10.5px;color:var(--faint);letter-spacing:.06em;margin-bottom:11px}
+  .spec h4{margin:15px 0 6px;font-size:9.5px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+  .spec p{margin:0 0 8px;font-size:11px;color:var(--dim);line-height:1.55}
+  .spec p b{color:var(--txt);font-weight:600}
+  .spec code{background:#0d1411;border:1px solid var(--line);border-radius:4px;padding:1px 4px;
+    font-size:10px;color:var(--silk)}
+  .kv{width:100%;border-collapse:collapse;font-size:10.5px;margin:2px 0 6px}
+  .kv td{padding:3px 0;vertical-align:top;color:var(--dim)}
+  .kv td:first-child{color:var(--faint);width:88px;letter-spacing:.04em}
+  .kv td b{color:var(--txt);font-weight:600}
+  ul.pts{margin:4px 0 8px;padding-left:15px;font-size:11px;color:var(--dim)}
+  ul.pts li{margin-bottom:4px}
+  ul.pts b{color:var(--txt);font-weight:600}
+  .warnline{border-left:2px solid var(--red);padding:2px 0 2px 9px;color:var(--dim);font-size:10.5px;margin:8px 0}
+  .foot{padding:22px 0 0;color:var(--dim);font-size:11px;max-width:96ch}
+  .foot h6{color:var(--txt);font-size:11px;letter-spacing:.16em;margin:18px 0 6px}
+  .foot b{color:var(--txt);font-weight:600}
+</style>
+
+<style>
+/* ============================================================================
+   NPC MENUS — flare pass
+   ----------------------------------------------------------------------------
+   The service rows already have the reference's structure:
+
+       .row > .ico (icon) + [ .rt (title) / .rd (subtitle) ] + .btn (action)
+
+   which is the same shape as Bloxd's
+   `.CustomIcon > .UiItemIcon + .CustomIconDescription + .IconKeyboardButtonHelper`.
+   Same card language, same numbers, as HOLLOWREACH_UI_V4.css PART C:
+   86px card, detached 5px tab, 52px icon, 15/800 uppercase title, 13/700 subtitle,
+   40px amber badge.
+   ============================================================================ */
+
+.row {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 52px 1fr 60px !important;
+  gap: 18px !important;
+  align-items: center !important;
+  height: 86px !important;
+  box-sizing: border-box !important;
+  padding: 0 24px !important;
+  margin: 0 0 16px 9px !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-radius: 3px !important;
+  background: linear-gradient(103deg, #0b131b 0%, #14202b 44%, #1d2e3b 100%) !important;
+  box-shadow: 0 14px 26px -16px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+  overflow: visible !important;
+  transition: transform 120ms cubic-bezier(.22,.61,.36,1), box-shadow 120ms cubic-bezier(.22,.61,.36,1) !important;
+}
+
+.row::before {
+  content: "" !important;
+  position: absolute !important;
+  left: -9px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 5px !important;
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #ffd23f 0%, #ffb914 46%, #e09a05 100%) !important;
+  box-shadow: 0 0 10px rgba(255, 185, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+.row:nth-of-type(3n+2)::before {
+  background: linear-gradient(180deg, #9dc0ee 0%, #7ca0e0 46%, #4f7bc0 100%) !important;
+  box-shadow: 0 0 10px rgba(124, 160, 224, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+.row:nth-of-type(3n+3)::before {
+  background: linear-gradient(180deg, #d2695f 0%, #c2453d 46%, #93302a 100%) !important;
+  box-shadow: 0 0 10px rgba(194, 69, 61, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+.row:hover {
+  transform: translateX(3px) !important;
+  box-shadow: 0 18px 32px -16px rgba(0, 0, 0, 0.98), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+}
+
+.row .ico {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 0 !important;
+  background: none !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 0 !important;              /* the painted svg replaces the glyph */
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65)) !important;
+}
+.row .ico svg { display: block !important; }
+
+.row .rt {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #eef2f6 !important;
+  line-height: 1.24 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95) !important;
+}
+.row .rd {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  color: #c2cdd7 !important;
+  margin-top: 1px !important;
+  line-height: 1.3 !important;
+}
+
+.row .btn {
+  width: 60px !important;
+  height: 40px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  border: 2px solid #e8b53a !important;
+  border-radius: 8px !important;
+  background: rgba(9, 13, 18, 0.72) !important;
+  color: #f0bd3c !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+.row .btn.sel { background: rgba(232, 181, 58, 0.16) !important; color: #ffe6a3 !important; }
+.row .btn.sealed {
+  border-color: #c2453d !important;
+  color: #e08b8b !important;
+  background: rgba(194, 69, 61, 0.12) !important;
+}
+.row.sel {
+  border-color: rgba(255, 210, 63, 0.35) !important;
+  box-shadow: 0 14px 26px -16px rgba(0, 0, 0, 0.95), inset 0 0 0 1px rgba(255, 210, 63, 0.20) !important;
+}
+.row.sealed { opacity: 0.62 !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>HOLLOWREACH · NPC MENUS</h1>
+      <div class="sub">Five service screens from <b>HOLLOWREACH_ECONOMY_SPEC §8</b>, built with the native shop API
+      (<code>configureShopCategoryForPlayer</code> · <code>createShopItemForPlayer</code> · <code>openShop</code> ·
+      <code>sendOverShopInfo</code>). Click cards: selectable ones change state, sealed ones explain why.
+      Everything here is mirrored in <b>HOLLOWREACH_SHOP_BOARD_LAB_WORLD_CODE.js</b> (76/76 checks).</div>
+    </div>
+  </header>
+
+  <div class="strip" id="strip"></div>
+
+  <div class="grid">
+
+    <nav class="rail" id="rail">
+      <h2>SERVICES</h2>
+      <div id="railbtns"></div>
+      <div class="note">The rest bench is the sixth screen. It is not an NPC — it lives at a bench, which is
+      why it is listed apart.</div>
+    </nav>
+
+    <section class="stage">
+      <div class="stage-top"><span>NATIVE SHOP PANEL — approximate</span><span id="stagecat">—</span></div>
+      <div class="shop">
+        <div class="side" id="side"></div>
+        <div class="main">
+          <div class="head" id="head">—</div>
+          <div class="blurb" id="blurb">—</div>
+          <div id="rows"></div>
+        </div>
+      </div>
+      <div class="coins" id="coins"></div>
+      <div class="footer" id="footer">—</div>
+    </section>
+
+    <aside class="spec" id="spec"></aside>
+  </div>
+
+  <div class="foot">
+    <h6>HOW THE FIVE FIT TOGETHER</h6>
+    <p><b>The Guide is the index.</b> Every other screen ends with a route back to it, so the sanctuary reads as one
+    building rather than five unrelated panels. <b>One screen per NPC, 3–6 cards is the comfort zone</b>; past a dozen, it should have been two screens.
+    The Chapter Warden is the one deliberate exception — chapters and difficulty must be read together
+    (<code>Chapter II · HARD</code> is a single decision), so it runs to eight decision cards plus routes.</p>
+    <p><b>Sealed beats hidden, always.</b> <code>canBuy:false</code> still fires the click, so every locked card names
+    its unlock condition in the button and repeats it in the green bar when pressed. That is a free tutorial on
+    every screen, paid for in one string.</p>
+    <p><b>The footer is state, not instructions.</b> <code>Weave T2 · 26 thread</code> · <code>9 / 10 held</code> ·
+    <code>Chapter II · HARD</code>. Instructions belong on the cards.</p>
+    <p><b>Item keys are save keys.</b> Once a build ships, <code>cr_2</code> and <code>t3</code> are written into player
+    saves. Rename them and every save breaks.</p>
+
+    <h6>WHAT THIS COSTS, AND WHERE IT GOES</h6>
+    <p>Campaign 28 has <b>1,597 bytes</b> of headroom. Rest bench (Binding) is roughly <b>+900 B net</b> because it
+    deletes the existing three-option <code>fMenu</code> — that one fits today. The other four need real systems that
+    Campaign 28 does not have: <b>difficulty</b> (0 occurrences), <b>thread</b>, <b>boss materials</b>,
+    <b>crates</b>, <b>per-kill coin income</b>. Those are v3, not a patch.</p>
+
+    <h6>HONEST LIMITS</h6>
+    <p>No screen here has been pasted into a world. The lab proves call sequence and gating arithmetic against a fake
+    api; it cannot prove the panel's pixels, the icon rendering, whether <code>sendOverShopInfo</code> draws the green
+    bar, or mobile layout. Card tilt, painted art and custom fonts in your reference screenshot belong to the lobby
+    plugin layer and are <b>not reachable</b> from World Code.</p>
+  </div>
+</div>
+
+<script>
+/* ================================================================= data + state */
+const S = {
+  ch: 2, diff: 2,
+  unlock: { 1:[true,true,true,false,false], 2:[true,true,false,false,false], 3:[true,false,false,false,false] },
+  crates: { cr_1: 9, cr_2: 10, cr_3: 4, cr_4: 0 },
+  coins: 12480, thread: 26,
+  mat: { tether: 2, veil: 1, bell: 0, unrung: 0 },
+  tier: 1, binding: "snare", best: "8:42"
+};
+const DIFFS = ["EASY","NORMAL","HARD","BRUTAL","TORMENT"];
+const CRATES = [
+  { k:"cr_1", icon:"▤", t:"FRAYED CRATE",   cost:2000,  loot:"thread 30–80" },
+  { k:"cr_2", icon:"▥", t:"EVEN CRATE",     cost:8000,  loot:"thread 100–250" },
+  { k:"cr_3", icon:"▦", t:"FINE CRATE",     cost:25000, loot:"thread 300–700" },
+  { k:"cr_4", icon:"▧", t:"FLAWLESS CRATE", cost:80000, loot:"thread 800–2,000" }
+];
+const WEAVE = [
+  { t:1, thread:3, mats:{tether:1},                          label:"1 Tether Shard" },
+  { t:2, thread:5, mats:{tether:2,veil:1},                    label:"2 Tether · 1 Veil Heart" },
+  { t:3, thread:7, mats:{tether:3,veil:2,bell:1},             label:"3 T · 2 V · 1 Bell Bronze" },
+  { t:4, thread:9, mats:{tether:4,veil:3,bell:2,unrung:1},    label:"4 T · 3 V · 2 B · 1 Unrung" }
+];
+const CHAPTERS = [
+  { k:"ch_1", n:"I · BENEATH THE MOSS",       d:"Where the cage fell, to the Brass Seamer.", soon:false },
+  { k:"ch_2", n:"II · THE GLASS AND THE BELL",d:"The Tether Widow and the Glasswright.",      soon:false },
+  { k:"ch_3", n:"III · THE THRONE OF TOMORROW",d:"Veilmother, and the future wearing your face.", soon:true }
+];
+
+const SCREENS = {
+  guide:   { name:"SANCTUARY GUIDE",  tag:"info + travel", head:"SANCTUARY GUIDE",
+             blurb:"Information and travel. Every other service is here.",
+             foot:()=>`Networth ${(S.coins+S.thread).toLocaleString()} · best clear ${S.best}` },
+  warden:  { name:"CHAPTER WARDEN",   tag:"chapters + difficulty", head:"CHOOSE YOUR CHAPTER",
+             blurb:"Three chapters, five difficulties. Clear one to unlock the next.",
+             foot:()=>`Chapter ${S.ch} · difficulty ${DIFFS[S.diff]}` },
+  keeper:  { name:"CRATE KEEPER",     tag:"the coin sink", head:"CRATE KEEPER",
+             blurb:"Ten of a kind opens one. Crates are a coin sink, not a source.",
+             foot:()=>`${S.coins.toLocaleString()} coins · ${Object.values(S.crates).reduce((a,b)=>a+b,0)} crates held` },
+  smith:   { name:"FORGE SMITH",      tag:"weaving", head:"FORGE SMITH",
+             blurb:"Weave thread and boss materials into one piece. It is never replaced.",
+             foot:()=>`Weave T${S.tier} · ${S.thread} thread · ${S.mat.tether} Tether` },
+  steward: { name:"EXCHANGE STEWARD", tag:"buy · sell · salvage", head:"EXCHANGE STEWARD",
+             blurb:"Buy, sell and salvage. Nothing is soulbound.",
+             foot:()=>`Floor prices active · nothing is soulbound` },
+  bench:   { name:"REST BENCH",       tag:"not an NPC", head:"CHOOSE YOUR BINDING",
+             blurb:"One binding at a time. Change it at any rest.",
+             foot:()=>S.binding ? `You are bound to ${S.binding==="spear"?"SILKSPEAR":"SILK SNARE"}.` : "Nothing bound yet. Pick a card." }
+};
+const ORDER = ["guide","warden","keeper","smith","steward","bench"];
+
+let cur = "guide";
+
+/* ================================================================= card builders
+   Mirrors sbCards() in the lab: {key, icon, title, desc, soon, lock, act, nav, sel} */
+function deficit(w){
+  const need=[];
+  if(S.thread < w.thread) need.push(`${w.thread-S.thread} more thread`);
+  for(const m in w.mats) if((S.mat[m]||0) < w.mats[m]) need.push(`${w.mats[m]-(S.mat[m]||0)} more ${m}`);
+  return need;
+}
+function cards(id){
+  const out=[];
+  if(id==="guide"){
+    out.push({key:"net", icon:"◈", title:"NETWORTH",
+      desc:`${(S.coins+S.thread).toLocaleString()} · coins held + all thread woven or carried.`});
+    out.push({key:"rec", icon:"◷", title:"BEST CLEAR", desc:`${S.best} · fastest finished run.`});
+    // routes to the four services come from the generic nav row below
+  }
+  if(id==="warden"){
+    CHAPTERS.forEach((c,i)=>out.push({
+      key:c.k, icon:"❖", title:c.n, desc:c.d, soon:c.soon,
+      lock:"SEALED · coming soon", sel:S.ch===i+1,
+      act:S.ch===i+1||c.soon?null:()=>{S.ch=i+1} }));
+    const un=S.unlock[S.ch];
+    DIFFS.forEach((d,i)=>out.push({
+      key:"df_"+i, icon:"▩", title:d,
+      desc: un[i] ? (S.diff===i?"Current difficulty.":`Clear ${DIFFS[Math.max(0,i-1)]} to unlock.`)
+                  : `Clear ${DIFFS[Math.max(0,i-1)]} to unlock.`,
+      soon:!un[i], lock:`LOCKED · clear ${DIFFS[Math.max(0,i-1)]}`, sel:S.diff===i,
+      act:(un[i]&&S.diff!==i)?()=>{S.diff=i}:null }));
+  }
+  if(id==="keeper"){
+    CRATES.forEach(c=>{
+      const have=S.crates[c.k], torment=c.k!=="cr_4"||S.diff===4;
+      const can=have>=10&&S.coins>=c.cost&&torment;
+      out.push({key:c.k, icon:c.icon, title:c.t,
+        desc:`${have} / 10 held · opens for ${c.cost.toLocaleString()} coins · ${c.loot}`,
+        soon:!can,
+        lock: !torment ? "TORMENT ONLY · flawless crates never drop below it"
+            : have<10 ? `NEED 10 · you hold ${have}`
+            : `NEED ${(c.cost-S.coins).toLocaleString()} more coins`,
+        act: can?()=>{S.crates[c.k]-=10; S.coins-=c.cost; S.thread+=40;}:null});
+    });
+  }
+  if(id==="smith"){
+    WEAVE.forEach(w=>{
+      const need = S.tier===w.t-1 ? deficit(w) : [`weave T${w.t-1} first`];
+      const ok = need.length===0;
+      out.push({key:"t"+w.t, icon:w.t===4?"✦":"▣", title:`WEAVE T${w.t}`,
+        desc:`${w.thread} thread + ${w.label}`, soon:!ok, lock:need.join(" · "), sel:S.tier===w.t,
+        act: ok?()=>{S.thread-=w.thread; for(const m in w.mats) S.mat[m]-=w.mats[m]; S.tier=w.t;}:null});
+    });
+  }
+  if(id==="steward"){
+    out.push({key:"sell", icon:"▤", title:"SELL GEAR",
+      desc:"The floor price is always paid. Nothing is soulbound.", act:()=>{}});
+    out.push({key:"salvage", icon:"✂", title:"SALVAGE",
+      desc:"Break one piece down · 50% of its thread returns.", act:()=>{S.thread+=1}});
+    const conv = S.mat.tether>=1 && S.mat.veil>=1 && S.mat.bell>=1;
+    out.push({key:"conv", icon:"⚒", title:"CONVERT · 1 T + 1 V + 1 B",
+      desc: conv?"Three materials become 1 Unrung Shard.":"Needs 1 Tether, 1 Veil and 1 Bell.",
+      soon:!conv, lock:"NEED 1 TETHER · 1 VEIL · 1 BELL",
+      act: conv?()=>{S.mat.tether--;S.mat.veil--;S.mat.bell--;S.mat.unrung++;}:null});
+    out.push({key:"floor", icon:"▦", title:"FLOOR PRICE",
+      desc:"What the Steward pays for each tier. Guarantees old gear keeps value."});
+  }
+  if(id==="bench"){
+    [{k:"spear",i:"✧",t:"SILKSPEAR",d:"A taut silk spear along the lane. 1 Silk, 12s.",soon:false},
+     {k:"snare",i:"✂",t:"SILK SNARE",d:"Binds a foe for two seconds. No damage.",soon:false},
+     {k:"charge",i:"⚔",t:"NEEDLE CHARGE",d:"Hold still, gather, release. The Glasswright's gift.",soon:true}
+    ].forEach(s=>out.push({key:s.k, icon:s.i, title:s.t, desc:s.d, soon:s.soon,
+      lock:"SEALED · defeat the Glasswright", sel:S.binding===s.k,
+      act:(!s.soon&&S.binding!==s.k)?()=>{S.binding=s.k}:null}));
+  }
+  const skip = id==="guide" ? ["guide","bench"] : [id];
+  ORDER.filter(x=>!skip.includes(x)).forEach(x=>out.push({
+    key:"go:"+x, icon:"▸", title:"GO · "+SCREENS[x].name, desc:SCREENS[x].tag, nav:x}));
+  return out;
+}
+
+/* ================================================================= spec copy */
+const SPEC = {
+  guide: {
+    who:"The first screen a player sees in the sanctuary",
+    body:`<p><b>Purpose:</b> be the index, not the destination. Every other service is one card away, so nobody has to
+    learn where the Forge is — they learn the Guide.</p>
+    <p><b>Networth</b> is the only read-only card that earns its place: <code>coins + all thread (held or woven)</code>.
+    It is the score, so it belongs on the front page.</p>`,
+    rules:[["Cards","2 info + 4 routes"],
+           ["Footer","networth + best clear"],
+           ["Actions","none but navigation"],
+           ["Where","sanctuary spawn"]],
+    notes:`<ul class="pts">
+      <li><b>No buying here.</b> The moment the Guide sells something it stops being an index.</li>
+      <li><b>Route back.</b> Every other screen gets a <code>GO · SANCTUARY GUIDE</code> card, which is what makes five
+      panels feel like one building.</li>
+      </ul>`
+  },
+  warden: {
+    who:"Stands outside chapter content, at the sanctuary",
+    body:`<p><b>Purpose:</b> two decisions in one place — which chapter, and at what difficulty — and it is the only
+    place either can change (spec §6.4).</p>
+    <p>Difficulty is <b>per chapter</b>, so the five difficulty cards always describe the <i>currently selected
+    chapter</i>. That is why the chapter row is above them.</p>`,
+    rules:[["Cards","3 chapters + 5 difficulties"],
+           ["Chain","clear N−1 to unlock N"],
+           ["Footer","chapter · difficulty"],
+           ["Where","sanctuary, before the pads"]],
+    notes:`<ul class="pts">
+      <li><b>Chapter III ships sealed:</b> a grey card reading <code>SEALED · coming soon</code> is a better trailer
+      than any text, and it is the honest state of the build.</li>
+      <li><b>Clamping:</b> the spec says players must not flip to Easy for a boss and back to Torment for trash —
+      so difficulty changes here, with a cooldown, and the card should say so in its description.</li>
+      </ul>
+      <div class="warnline">Campaign 28 has <b>no difficulty system at all</b> (0 occurrences). This screen cannot
+      be a patch; it needs v3.</div>`
+  },
+  keeper: {
+    who:"The only place crates open",
+    body:`<p><b>Purpose:</b> be the coin sink and the ceremony. Ten crates of a kind opens one, and every tier is
+    negative expected value on purpose (spec §4.4).</p>
+    <p>The card carries the whole loop in one line: <code>9 / 10 held · opens for 2,000 coins · thread 30–80</code>.
+    That single string is why this screen needs no tutorial.</p>`,
+    rules:[["Cards","4 tiers, one line each"],
+           ["Gate","10 crates + coins"],
+           ["Flawless","Torment only"],
+           ["Footer","coins · crates held"]],
+    notes:`<ul class="pts">
+      <li><b>The grey state is the design.</b> A player is sealed from crates most of the time, so the sealed card
+      must look deliberate, not broken.</li>
+      <li><b>Opening is an event</b> (spec §4.6): Frayed = instant puff, Even = short sound, Fine = staged reveal,
+      Flawless = full ceremony with bells. That is <code>api.playParticleEffect</code> plus staged reveals — a
+      different system from this panel, triggered by the same click.</li>
+      <li><b>Never sell crates here.</b> Found only; the opening cost is already the sink.</li>
+      </ul>`
+  },
+  smith: {
+    who:"Weaving, attributes, windings — hard cap T4",
+    body:`<p><b>Purpose:</b> make the Chapter I piece permanent. Every tier consumes <b>every previous tier's
+    materials plus its own</b>, which is the anti-obsolescence lock the whole economy leans on.</p>
+    <p>Four cards, in order, greying out from the bottom up. The cumulative rule is hard to explain in prose and
+    obvious as four cards that unlock in sequence.</p>`,
+    rules:[["Cards","4 weave tiers"],
+           ["Rule","cumulative materials"],
+           ["Cap","T4, hard"],
+           ["Footer","current tier · thread"]],
+    notes:`<ul class="pts">
+      <li><b>Show the deficit, not the recipe.</b> <code>NEED 4 more Tether Shard</code> reads faster than listing
+      the full cost again, and it is what the player is actually missing.</li>
+      <li><b>Attributes are a second screen</b> at the same NPC: six names × four rarities, apply cost by armour tier
+      (500 / 2,000 / 8,000 / 30,000). Do not put twelve attribute cards on the weaving screen.</li>
+      <li><b>Flaws are still</b> <code>[OPEN]</code> in the spec. If they ship, the unpick action belongs here.</li>
+      </ul>`
+  },
+  steward: {
+    who:"Buy, sell, salvage",
+    body:`<p><b>Purpose:</b> guarantee that old gear always has value, at any population. The floor price is the
+    phase-1 answer; the player market is phase 2.</p>
+    <p><b>Nothing is soulbound</b> — that is a decision made now so it does not have to be retrofitted later, and
+    the footer repeats it on every visit.</p>`,
+    rules:[["Cards","sell · salvage · convert · prices"],
+           ["Salvage","50% thread returned"],
+           ["Market","phase 2, shop API"],
+           ["Footer","floor active"]],
+    notes:`<ul class="pts">
+      <li><b>Convert</b> is the spec's own pressure valve: <code>1 Tether + 1 Veil + 1 Bell → 1 Unrung Shard</code>.
+      It gives surplus materials a use and softens the prestige grind.</li>
+      <li><b>Market warning:</b> build the player market on <code>createShopItem</code>/<code>updateShopItemForPlayer</code>,
+      <b>never</b> on a direct swap — the DB has no compare-and-swap, so a naive trade can duplicate items.</li>
+      </ul>`
+  },
+  bench: {
+    who:"Not an NPC — a bench. Same component, different fiction.",
+    body:`<p><b>Purpose:</b> replace the existing three-option menu at <code>p03_glRest</code> with the same card
+    language as the NPCs, so the sanctuary and the road share one interface.</p>
+    <p>This is the only screen that fits Campaign 28 today. It deletes more text than it adds.</p>`,
+    rules:[["Cards","2 open + 1 sealed"],
+           ["Trigger","E at a bench"],
+           ["Footer","your binding"],
+           ["Cost","≈ +900 B net"]],
+    notes:`<ul class="pts">
+      <li><b>It replaces this exact</b> <code>fMenu</code>: <code>Equip Silkspear</code> / <code>Equip Silk Snare</code> /
+      <code>Continue</code>. The third option disappears — the player closes with Q, as everywhere else.</li>
+      <li><b>NEEDLE CHARGE stays sealed</b> until the Glasswright, and says so. That is a spoiler-free promise
+      instead of a locked ability the player cannot see.</li>
+      </ul>
+      <div class="warnline">Never bind a card to W or S. That was the bug that walked players off the play plane.</div>`
+  }
+};
+
+/* ================================================================= render */
+const $ = s => document.querySelector(s);
+
+function renderStrip(){
+  $("#strip").innerHTML =
+    `<span class="chip">COINS <b>${S.coins.toLocaleString()}</b></span>`+
+    `<span class="chip">THREAD <b>${S.thread}</b></span>`+
+    `<span class="chip">TETHER <i>${S.mat.tether}</i></span>`+
+    `<span class="chip">VEIL <i>${S.mat.veil}</i></span>`+
+    `<span class="chip">BELL <i>${S.mat.bell}</i></span>`+
+    `<span class="chip">UNRUNG <i>${S.mat.unrung}</i></span>`+
+    `<span class="chip">WEAVE <b>T${S.tier}</b></span>`+
+    `<span class="chip">CH ${S.ch} · ${DIFFS[S.diff]}</span>`+
+    `<span class="chip">BINDING <b>${S.binding?S.binding.toUpperCase():"none"}</b></span>`;
+}
+
+function renderRail(){
+  $("#railbtns").innerHTML = ORDER.map(k=>{
+    const s = SCREENS[k];
+    return `<button data-go="${k}" aria-current="${k===cur}">${s.name}<span class="tag">${s.tag}</span></button>`;
+  }).join("");
+  $("#railbtns").querySelectorAll("button").forEach(b=>
+    b.onclick = ()=>{ cur = b.dataset.go; render(); });
+}
+
+function foot(msg, warn){
+  const el=$("#footer");
+  el.textContent = msg || SCREENS[cur].foot();
+  el.classList.toggle("warn", !!warn);
+}
+
+function render(){
+  const sc = SCREENS[cur], list = cards(cur);
+  $("#stagecat").textContent = cur.toUpperCase();
+  $("#head").textContent = sc.head;
+  $("#blurb").textContent = sc.blurb;
+  $("#coins").textContent = `◎ ${S.coins.toLocaleString()}`;
+  $("#side").innerHTML =
+    `<div>SERVICES</div>` +
+    ORDER.filter(k=>k!=="bench").map(k=>`<div class="${k===cur?"on":""}">${SCREENS[k].name}</div>`).join("") +
+    `<div>UTILITIES</div><div>WORLD BUILDER</div>`;
+
+  $("#rows").innerHTML = list.map((c,i)=>{
+    const cls = c.sel ? "sel" : (c.soon ? "sealed" : "");
+    const btn = c.soon ? "sealed" : (c.sel ? "sel" : "");
+    const label = c.soon ? "SEALED" : (c.sel ? "SELECTED" : (c.nav ? "OPEN" : "SELECT"));
+    return `<div class="row ${cls}" data-i="${i}">
+      <div class="ico">${c.icon}</div>
+      <div><div class="rt">${c.title}</div><div class="rd">${c.desc}</div></div>
+      <div class="btn ${btn}">${label}</div></div>`;
+  }).join("");
+
+  $("#rows").querySelectorAll(".row").forEach(el=>{
+    el.onclick = ()=>{
+      const c = list[+el.dataset.i];
+      if(c.nav){ cur=c.nav; render(); return; }
+      if(c.soon || !c.act){ foot(`${c.title} · ${c.lock||"already selected"}`, true); return; }
+      c.act(); render(); foot();
+    };
+  });
+
+  const sp = SPEC[cur];
+  $("#spec").innerHTML = `
+    <h3>${SCREENS[cur].name}</h3>
+    <div class="who">${sp.who}</div>
+    ${sp.body}
+    <h4>SCREEN RULES</h4>
+    <table class="kv">${sp.rules.map(([a,b])=>`<tr><td>${a}</td><td><b>${b}</b></td></tr>`).join("")}</table>
+    <h4>NOTES</h4>
+    ${sp.notes}`;
+
+  renderStrip();
+}
+
+renderRail();
+render();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9a7749"/><stop offset="1" stop-color="#4a3319"/>
+  </linearGradient>
+  <linearGradient id="g-iron" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e2eaf1"/><stop offset="0.55" stop-color="#96a3af"/><stop offset="1" stop-color="#5a6773"/>
+  </linearGradient>
+  <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffeaa0"/><stop offset="0.5" stop-color="#f2c13f"/><stop offset="1" stop-color="#a9760c"/>
+  </linearGradient>
+  <linearGradient id="g-cream" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d3d9de"/>
+  </linearGradient>
+  <linearGradient id="g-slate" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4a6076"/><stop offset="1" stop-color="#16222e"/>
+  </linearGradient>
+  <linearGradient id="g-blood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e5847a"/><stop offset="1" stop-color="#8f2b25"/>
+  </linearGradient>
+  <linearGradient id="g-parch" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f7f1e2"/><stop offset="1" stop-color="#cbbb9a"/>
+  </linearGradient>
+</defs>
+<symbol id="hr-shop" viewBox="0 0 48 48">
+  <path d="M25.5 8.5 40 15.5a3 3 0 0 1 1.6 3.6l-1 4.1a2.6 2.6 0 0 1-3.2 1.9l-2.6-.7-12.4 12.4a4 4 0 0 1-2.8 1.2H9.4a2.4 2.4 0 0 1-2.4-2.4v-10a4 4 0 0 1 1.2-2.8L20.6 10a3 3 0 0 1 4.9-1.5z"
+        fill="url(#g-gold)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="36.4" cy="20.5" r="3.1" fill="#0e1a25" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/>
+  <path d="M15.5 26.5 16 34l7.5.5" fill="none" stroke="#8a5f08" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+  <path d="M22 12.6 34.5 18.4" stroke="#fff7d6" stroke-width="2.4" opacity=".65" stroke-linecap="round"/>
+</symbol><symbol id="hr-contract" viewBox="0 0 48 48">
+  <rect x="9" y="9" width="30" height="33" rx="3.4" fill="url(#g-parch)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="17" y="5.5" width="14" height="7" rx="2.4" fill="url(#g-iron)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/>
+  <g stroke="#8a7c62" stroke-width="2.6" stroke-linecap="round">
+    <path d="M15 20h18M15 26h18M15 32h10"/>
+  </g>
+  <circle cx="31" cy="34" r="6" fill="url(#g-blood)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/>
+  <path d="M31 28.6v-2.4M31 39.4v2.6" stroke="#6d1f1a" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="29.2" cy="32" r="1.5" fill="#ffd7cf" opacity=".6"/>
+</symbol><symbol id="hr-party" viewBox="0 0 48 48">
+  <circle cx="16.5" cy="15.5" r="7.4" fill="url(#g-cream)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M3.5 41c0-7.4 6-12.2 13-12.2S29.5 33.6 29.5 41z" fill="url(#g-slate)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="33.5" cy="18.5" r="6.2" fill="#c3d1de" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"/>
+  <path d="M23 41c0-6.2 4.6-10 10.5-10S44 34.8 44 41z" fill="#30455a" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"/>
+</symbol><symbol id="hr-coin" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="15" fill="url(#g-gold)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="9.5" fill="none" stroke="#a8790d" stroke-width="2.2" opacity=".85"/>
+  <path d="M14.5 17a11.5 11.5 0 0 1 8.5-4.6" stroke="#fff6cc" stroke-width="3" fill="none" stroke-linecap="round"/>
+</symbol><symbol id="hr-crate" viewBox="0 0 48 48">
+  <rect x="7" y="13" width="34" height="27" rx="2" fill="url(#g-wood)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M7 20h34M7 33h34" stroke="#2b1c0e" stroke-width="2.4" opacity=".7"/>
+  <rect x="19" y="8" width="10" height="8" rx="2" fill="url(#g-iron)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/>
+  <circle cx="24" cy="27" r="4" fill="url(#g-gold)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/>
+</symbol><symbol id="hr-anvil" viewBox="0 0 48 48">
+  <path d="M9 17h21.5l-2 6.4h2.6c.4 4.6 2.6 6.6 5.4 7.8H15.6c3.2-1.2 4.8-3.2 4.8-6.6H9z" fill="url(#g-iron)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19.4 31.2h9.2l1.6 4.4h-12.4z" fill="#6d7a86" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/>
+  <rect x="11" y="35.4" width="26" height="6.4" rx="2.2" fill="url(#g-iron)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M12.5 19.4h16.6" stroke="#ffffff" stroke-width="2.6" opacity=".6" stroke-linecap="round"/>
+</symbol><symbol id="hr-trophy" viewBox="0 0 48 48">
+  <path d="M15 9h18v8.5a9 9 0 0 1-18 0z" fill="url(#g-gold)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M15 11.5h-4.5v3.2a5.4 5.4 0 0 0 5 5.2M33 11.5h4.5v3.2a5.4 5.4 0 0 1-5 5.2"
+        fill="none" stroke="#c9931f" stroke-width="2.6" stroke-linecap="round"/>
+  <rect x="21" y="25.5" width="6" height="6" fill="#c9931f" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/>
+  <rect x="13" y="31.5" width="22" height="6" rx="2" fill="url(#g-gold)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M19 13.6c0-2 1.4-3 3-3" stroke="#fff7d6" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85"/>
+</symbol><symbol id="hr-route" viewBox="0 0 48 48">
+  <path d="M10 24 26 10v9h12v10H26v9z" fill="url(#g-cream)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M10 24 26 10v9" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".6"/>
+</symbol><symbol id="hr-sword" viewBox="0 0 48 48">
+  <path d="M24 4 30 13.5V27H18V13.5z" fill="url(#g-iron)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"/>
+  <path d="M24 6.4 27.4 12h-6.8z" fill="#f4fafd" opacity=".85"/>
+  <rect x="11" y="26.5" width="26" height="5.6" rx="2.8" fill="url(#g-gold)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"/>
+  <rect x="20.6" y="32" width="6.8" height="8.6" rx="2.2" fill="url(#g-wood)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"/>
+  <circle cx="24" cy="42.6" r="3.8" fill="url(#g-gold)" stroke="#101820" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"/>
+</symbol></svg>
+<script>
+(function () {
+  var MAP = {"◈": "hr-coin", "◷": "hr-trophy", "▸": "hr-route", "⚒": "hr-anvil", "✂": "hr-sword", "❖": "hr-crate", "▤": "hr-shop", "▥": "hr-contract", "▦": "hr-party", "▧": "hr-crate", "▩": "hr-anvil", "✦": "hr-coin", "▣": "hr-crate"};
+  function paint() {
+    document.querySelectorAll('.row .ico').forEach(function (el) {
+      if (el.dataset.painted) return;
+      var ch = (el.textContent || '').trim();
+      var sid = MAP[ch];
+      if (!sid) return;
+      el.innerHTML = '<svg width="48" height="48" aria-hidden="true"><use href="#' + sid + '"/></svg>';
+      el.dataset.painted = '1';
+    });
+  }
+  new MutationObserver(paint).observe(document.body, { childList: true, subtree: true });
+  paint();
+})();
+</script>
+</body>
+</html>

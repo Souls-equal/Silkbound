@@ -1,0 +1,15 @@
+each sign sits on the block in front of its station block.
+one station per sign, in this order along the wall:
+
+  01 BUILD     Press to / BUILD THE FORGE
+  02 WEAVE     Press to / WEAVE SCREEN
+  03 ATTRS     Press to / ATTRIBUTES SCREEN
+  04 FIRST     Press to / STAGE FIRST STITCH
+  05 LAST      Press to / STAGE LAST STITCH
+  06 WEAVE     Press to / WEAVE
+  07 APPLY     Press to / APPLY
+  08 STAND     Press to / LEAVE THE FORGE
+  09 DIAG      Press to / READ THE BOARD
+
+the dungeon saves label their stations the same way ("press to buy", "Press to execute"),
+because a code block has no readable face of its own.

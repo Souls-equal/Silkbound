@@ -1,0 +1,77 @@
+{
+  "crate1": {
+    "stem": "alpha_moon_strongfish",
+    "role": "crates",
+    "tier": 0
+  },
+  "crate2": {
+    "stem": "basalt_pipefish",
+    "role": "crates",
+    "tier": 1
+  },
+  "crate3": {
+    "stem": "coelacanth",
+    "role": "crates",
+    "tier": 2
+  },
+  "crate4": {
+    "stem": "boned_sturgeon",
+    "role": "crates",
+    "tier": 3
+  },
+  "coins": {
+    "stem": "channel_sawfish",
+    "role": "coin",
+    "tier": null
+  },
+  "thread": {
+    "stem": "eagle_ray",
+    "role": "thread",
+    "tier": null
+  },
+  "stack": {
+    "stem": "darter_shadow",
+    "role": "mats",
+    "tier": null
+  },
+  "back": {
+    "stem": "nomai_moray",
+    "role": "door",
+    "tier": null
+  },
+  "empty": {
+    "stem": "murk_stingray",
+    "role": "empty",
+    "tier": null
+  },
+  "salv": {
+    "stem": "blackwater_bream",
+    "role": "salv",
+    "tier": null
+  },
+  "gway": {
+    "stem": "darter",
+    "role": "way",
+    "tier": null
+  },
+  "gclear": {
+    "stem": "boomerang_fish",
+    "role": "clear",
+    "tier": null
+  },
+  "gthread": {
+    "stem": "aether_minnow",
+    "role": "qthread",
+    "tier": null
+  },
+  "gcrates": {
+    "stem": "abyss_carp",
+    "role": "qcrates",
+    "tier": null
+  },
+  "gstart": {
+    "stem": "bamboo_catfish",
+    "role": "qstart",
+    "tier": null
+  }
+}

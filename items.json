@@ -1,0 +1,2672 @@
+{
+"abyssCarp": [
+"Abyss Carp",
+"Item",
+"abyss_carp"
+],
+"acorn": [
+"Acorn",
+"Chargeable",
+"acorn"
+],
+"acornJelly": [
+"Acorn Jelly",
+"Chargeable",
+"acorn_jelly"
+],
+"aetherMinnow": [
+"Aether Minnow",
+"Item",
+"aether_minnow"
+],
+"alphaMoonStrongfish": [
+"Alpha Moon Strongfish",
+"Item",
+"alpha_moon_strongfish"
+],
+"ammo": [
+"Ammo",
+"Item",
+"ammo"
+],
+"apple": [
+"Apple",
+"Chargeable",
+"apple"
+],
+"armoredCar": [
+"Armored Car",
+"Item",
+"armored_car"
+],
+"armouredSearobin": [
+"Armoured Searobin",
+"Item",
+"armoured_searobin"
+],
+"arrow": [
+"Arrow",
+"Item",
+"arrow"
+],
+"arrowOfAuraXp": [
+"Arrow of Aura XP",
+"Item",
+"aura_xp_arrow"
+],
+"arrowOfBrainRot": [
+"Arrow of Brain Rot",
+"Item",
+"brain_rot_arrow"
+],
+"arrowOfDefense": [
+"Arrow of Defense",
+"Item",
+"defense_arrow"
+],
+"arrowOfDoubleJump": [
+"Arrow of Double Jump",
+"Item",
+"double_jump_arrow"
+],
+"arrowOfHaste": [
+"Arrow of Haste",
+"Item",
+"haste_arrow"
+],
+"arrowOfHeatResistance": [
+"Arrow of Heat Resistance",
+"Item",
+"heat_resistance_arrow"
+],
+"arrowOfInstantDamage": [
+"Arrow of Instant Damage",
+"Item",
+"instant_damage_arrow"
+],
+"arrowOfInstantHealing": [
+"Arrow of Instant Healing",
+"Item",
+"heal_arrow"
+],
+"arrowOfInvisibility": [
+"Arrow of Invisibility",
+"Item",
+"invisibility_arrow"
+],
+"arrowOfJumping": [
+"Arrow of Jumping",
+"Item",
+"jump_arrow"
+],
+"arrowOfKnockback": [
+"Arrow of Knockback",
+"Item",
+"knockback_arrow"
+],
+"arrowOfMilk": [
+"Arrow of Milk",
+"Item",
+"milk_arrow"
+],
+"arrowOfMiningYield": [
+"Arrow of Mining Yield",
+"Item",
+"mining_yield_arrow"
+],
+"arrowOfPoison": [
+"Arrow of Poison",
+"Item",
+"poison_arrow"
+],
+"arrowOfRegeneration": [
+"Arrow of Regeneration",
+"Item",
+"regen_arrow"
+],
+"arrowOfShield": [
+"Arrow of Shield",
+"Item",
+"shield_arrow"
+],
+"arrowOfSlowness": [
+"Arrow of Slowness",
+"Item",
+"slowness_arrow"
+],
+"arrowOfSpeed": [
+"Arrow of Speed",
+"Item",
+"speed_arrow"
+],
+"arrowOfStrength": [
+"Arrow of Strength",
+"Item",
+"strength_arrow"
+],
+"arrowOfWeakness": [
+"Arrow of Weakness",
+"Item",
+"weakness_arrow"
+],
+"arrowOfXRayVision": [
+"Ray Vision",
+"Item",
+"x_ray_vision_arrow"
+],
+"artisanShears": [
+"Artisan Shears",
+"Tool",
+"artisan_shears"
+],
+"ashLionfish": [
+"Ash Lionfish",
+"Item",
+"ash_lionfish"
+],
+"auraXpFragment": [
+"Aura XP Fragment",
+"Chargeable",
+"aura_xp_fragment"
+],
+"auraXpOrb": [
+"Aura XP Orb",
+"Chargeable",
+"aura_xp_orb"
+],
+"auraXpPotion": [
+"Aura XP Potion",
+"Chargeable",
+"aura_xp_potion"
+],
+"auraXpPotionII": [
+"Aura XP Potion II",
+"Chargeable",
+"aura_xp_potion"
+],
+"bakedPotato": [
+"Baked Potato",
+"Chargeable",
+"baked_potato"
+],
+"ball": [
+"Ball",
+"Item",
+"ball"
+],
+"bambooCatfish": [
+"Bamboo Catfish",
+"Item",
+"bamboo_catfish"
+],
+"banana": [
+"Banana",
+"Chargeable",
+"banana"
+],
+"barefrostToothfish": [
+"Barefrost Toothfish",
+"Item",
+"barefrost_toothfish"
+],
+"barnacleJaw": [
+"Barnaclejaw",
+"Item",
+"barnaclejaw"
+],
+"basaltPipefish": [
+"Basalt Pipefish",
+"Item",
+"basalt_pipefish"
+],
+"beefStew": [
+"Beef Stew",
+"Item",
+"beef_stew"
+],
+"beetroot": [
+"Beetroot",
+"Chargeable",
+"beetroot"
+],
+"blackWoodBoots": [
+"Black Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"blackWoodChestplate": [
+"Black Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"blackWoodGauntlets": [
+"Black Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"blackWoodHelmet": [
+"Black Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"blackWoodLeggings": [
+"Black Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"blackfinIcefish": [
+"Blackfin Icefish",
+"Item",
+"blackfin_icefish"
+],
+"blackwaterBream": [
+"Blackwater Bream",
+"Item",
+"blackwater_bream"
+],
+"blackwaterLeviathan": [
+"Blackwater Leviathan",
+"Item",
+"blackwater_leviathan"
+],
+"blindingPebble": [
+"Blinding Pebble",
+"Item",
+"blinding_pebble"
+],
+"blueWoodBoots": [
+"Blue Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"blueWoodChestplate": [
+"Blue Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"blueWoodGauntlets": [
+"Blue Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"blueWoodHelmet": [
+"Blue Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"blueWoodLeggings": [
+"Blue Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"boat": [
+"Boat",
+"Item",
+"oak_boat"
+],
+"bombfish": [
+"Bombfish",
+"Item",
+"bombfish"
+],
+"bone": [
+"Bone",
+"Item",
+"bone"
+],
+"boneMeal": [
+"Bone Meal",
+"Item",
+"bone_meal"
+],
+"bonedSturgeon": [
+"Boned Sturgeon",
+"Item",
+"boned_sturgeon"
+],
+"book": [
+"Book",
+"Item",
+"book"
+],
+"boomerangFish": [
+"Boomerang Fish",
+"Item",
+"boomerang_fish"
+],
+"boulderBass": [
+"Boulder Bass",
+"Item",
+"boulder_bass"
+],
+"bouncyBomb": [
+"Bouncy Bomb",
+"Item",
+"bouncy_bomb"
+],
+"bowl": [
+"Bowl",
+"Item",
+"bowl"
+],
+"bowlOfRice": [
+"Bowl of Rice",
+"Chargeable",
+"bowl_of_rice"
+],
+"brainRotPotion": [
+"Brain Rot Potion",
+"Chargeable",
+"brain_rot_potion"
+],
+"bread": [
+"Bread",
+"Chargeable",
+"bread"
+],
+"brimstoneSpikefish": [
+"Brimstone Spikefish",
+"Item",
+"brimstone_spikefish"
+],
+"brownWoodBoots": [
+"Brown Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"brownWoodChestplate": [
+"Brown Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"brownWoodGauntlets": [
+"Brown Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"brownWoodHelmet": [
+"Brown Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"brownWoodLeggings": [
+"Brown Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"bucket": [
+"Bucket",
+"Item",
+"bucket"
+],
+"bullShark": [
+"Bull Shark",
+"Item",
+"bull_shark"
+],
+"carrot": [
+"Carrot",
+"Chargeable",
+"carrot"
+],
+"caughtFish": [
+"Caught Fish",
+"Chargeable",
+"caught_fish"
+],
+"channelSawfish": [
+"Channel Sawfish",
+"Item",
+"channel_sawfish"
+],
+"chaosPotion": [
+"Chaos Potion",
+"Chargeable",
+"chaos_potion"
+],
+"cheese": [
+"Cheese",
+"Chargeable",
+"cheese"
+],
+"cherry": [
+"Cherry",
+"Chargeable",
+"cherry"
+],
+"chicken": [
+"Chicken",
+"Item",
+"chicken"
+],
+"chiliPepper": [
+"Chili Pepper",
+"Chargeable",
+"chili_pepper"
+],
+"cinderLeviathan": [
+"Cinder Leviathan",
+"Item",
+"cinder_leviathan"
+],
+"coal": [
+"Coal",
+"Item",
+"coal"
+],
+"coastalMullet": [
+"Coastal Mullet",
+"Item",
+"coastal_mullet"
+],
+"coconut": [
+"Coconut",
+"Item",
+"coconut"
+],
+"coelacanth": [
+"Coelacanth",
+"Item",
+"coelacanth"
+],
+"coleslaw": [
+"Coleslaw",
+"Item",
+"coleslaw"
+],
+"cookedMutton": [
+"Cooked Mutton",
+"Chargeable",
+"cooked_mutton"
+],
+"cookedPorkchop": [
+"Cooked Porkchop",
+"Chargeable",
+"cooked_porkchop"
+],
+"cookedVenison": [
+"Cooked Venison",
+"Chargeable",
+"cooked_venison"
+],
+"corn": [
+"Corn",
+"Chargeable",
+"corn"
+],
+"cornbread": [
+"Cornbread",
+"Chargeable",
+"cornbread"
+],
+"cotton": [
+"Cotton",
+"Item",
+"cotton"
+],
+"cowsMilk": [
+"s Milk",
+"Chargeable",
+"cows_milk"
+],
+"crackedCoconut": [
+"Cracked Coconut",
+"Chargeable",
+"cracked_coconut"
+],
+"crownedFlameAngelfish": [
+"Crowned Flame Angelfish",
+"Item",
+"crowned_flame_angelfish"
+],
+"crystalizedWheatfish": [
+"Crystalized Wheatfish",
+"Item",
+"crystalized_wheatfish"
+],
+"cyanWoodBoots": [
+"Cyan Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"cyanWoodChestplate": [
+"Cyan Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"cyanWoodGauntlets": [
+"Cyan Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"cyanWoodHelmet": [
+"Cyan Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"cyanWoodLeggings": [
+"Cyan Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"darter": [
+"Darter",
+"Chargeable",
+"darter"
+],
+"datePudding": [
+"Date Pudding",
+"Chargeable",
+"date_pudding"
+],
+"dates": [
+"Dates",
+"Chargeable",
+"dates"
+],
+"deepwaterLanternfish": [
+"Deepwater Lanternfish",
+"Item",
+"deepwater_lanternfish"
+],
+"defensePotion": [
+"Defense Potion",
+"Chargeable",
+"defense_potion"
+],
+"defensePotionII": [
+"Defense Potion II",
+"Chargeable",
+"defense_potion"
+],
+"diamond": [
+"Diamond",
+"Item",
+"diamond"
+],
+"diamondAxe": [
+"Diamond Axe",
+"Tool",
+"diamond_axe"
+],
+"diamondBoomerang": [
+"Diamond Boomerang",
+"Tool",
+"diamond_boomerang"
+],
+"diamondBoots": [
+"Diamond Boots",
+"Armour",
+"diamond_boots"
+],
+"diamondChestplate": [
+"Diamond Chestplate",
+"Armour",
+"diamond_chestplate"
+],
+"diamondClub": [
+"Diamond Club",
+"Tool",
+"diamond_club"
+],
+"diamondCrossbowCharged": [
+"Diamond Crossbow Charged",
+"Chargeable",
+"diamond_crossbow_charged"
+],
+"diamondDagger": [
+"Diamond Dagger",
+"Tool",
+"diamond_dagger"
+],
+"diamondFragment": [
+"Diamond Fragment",
+"Item",
+"diamond_fragment"
+],
+"diamondGauntlets": [
+"Diamond Gauntlets",
+"Armour",
+"diamond_gauntlets"
+],
+"diamondHangGlider": [
+"Diamond Hang Glider",
+"Item",
+"hang_glider_diamond"
+],
+"diamondHelmet": [
+"Diamond Helmet",
+"Armour",
+"diamond_helmet"
+],
+"diamondHoe": [
+"Diamond Hoe",
+"Tool",
+"diamond_hoe"
+],
+"diamondLeggings": [
+"Diamond Leggings",
+"Armour",
+"diamond_leggings"
+],
+"diamondMace": [
+"Diamond Mace",
+"Tool",
+"diamond_mace"
+],
+"diamondMiningDrill": [
+"Diamond Mining Drill",
+"Item",
+"off_roader"
+],
+"diamondPickaxe": [
+"Diamond Pickaxe",
+"Tool",
+"diamond_pickaxe"
+],
+"diamondSpade": [
+"Diamond Spade",
+"Tool",
+"diamond_shovel"
+],
+"diamondSpear": [
+"Diamond Spear",
+"Tool",
+"diamond_spear"
+],
+"diamondSword": [
+"Diamond Sword",
+"Tool",
+"diamond_sword"
+],
+"diamondWhip": [
+"Diamond Whip",
+"Tool",
+"diamond_whip"
+],
+"doubleJumpPotion": [
+"Double Jump Potion",
+"Chargeable",
+"double_jump_potion"
+],
+"drifticeCapelin": [
+"Driftice Capelin",
+"Item",
+"driftice_capelin"
+],
+"driftwoodCatfish": [
+"Driftwood Catfish",
+"Item",
+"driftwood_catfish"
+],
+"eagleRay": [
+"Eagle Ray",
+"Item",
+"eagle_ray"
+],
+"egg": [
+"Egg",
+"Item",
+"egg"
+],
+"eldertideLeviathan": [
+"Eldertide Leviathan",
+"Item",
+"eldertide_leviathan"
+],
+"electricEel": [
+"Electric Eel",
+"Item",
+"electric_eel"
+],
+"emberChub": [
+"Ember Chub",
+"Item",
+"ember_chub"
+],
+"embermarkWrasse": [
+"Embermark Wrasse",
+"Item",
+"embermark_wrasse"
+],
+"emptyBottle": [
+"Empty Bottle",
+"Item",
+"empty_bottle"
+],
+"eviotaVader": [
+"Eviota Vader",
+"Item",
+"eviota_vader"
+],
+"fertiliser": [
+"Fertiliser",
+"Item",
+"fertiliser"
+],
+"fireball": [
+"Fireball",
+"Item",
+"fireball"
+],
+"firecracker": [
+"Firecracker",
+"Item",
+"firecracker"
+],
+"firecrackerPebble": [
+"Firecracker Pebble",
+"Item",
+"firecracker_pebble"
+],
+"fishFillet": [
+"Fish Fillet",
+"Chargeable",
+"fish_fillet"
+],
+"fishNChips": [
+"Fish N Chips",
+"Item",
+"fish_n_chips"
+],
+"floorCreator": [
+"Floor Creator",
+"Item",
+"floor_creator"
+],
+"fragGrenade": [
+"Frag Grenade",
+"Item",
+"frag_grenade"
+],
+"friedRice": [
+"Fried Rice",
+"Item",
+"fried_rice"
+],
+"frostHerring": [
+"Frost Herring",
+"Item",
+"frost_herring"
+],
+"frostWolfEel": [
+"Frost Wolf Eel",
+"Item",
+"frost_wolf_eel"
+],
+"frostpaintNotie": [
+"Frostpaint Notie",
+"Item",
+"frostpaint_notie"
+],
+"frozenGrenadier": [
+"Frozen Grenadier",
+"Item",
+"frozen_grenadier"
+],
+"fur": [
+"Fur",
+"Item",
+"fur"
+],
+"furChestplate": [
+"Fur Chestplate",
+"Armour",
+"fur_chestplate"
+],
+"gameDevFish": [
+"Game Dev Fish",
+"Item",
+"ellie_fish"
+],
+"giantGrouper": [
+"Giant Grouper",
+"Item",
+"giant_grouper"
+],
+"giantMoray": [
+"Giant Moray",
+"Item",
+"giant_moray"
+],
+"giantStingray": [
+"Giant Stingray",
+"Item",
+"giant_stingray"
+],
+"giantTrevally": [
+"Giant Trevally",
+"Item",
+"giant_trevally"
+],
+"glacialLanternfish": [
+"Glacial Lanternfish",
+"Item",
+"glacial_lanternfish"
+],
+"glacialSilverfish": [
+"Glacial Silverfish",
+"Item",
+"glacial_silverfish"
+],
+"goldAxe": [
+"Gold Axe",
+"Tool",
+"golden_axe"
+],
+"goldBar": [
+"Gold Bar",
+"Item",
+"gold_ingot"
+],
+"goldBoomerang": [
+"Gold Boomerang",
+"Tool",
+"gold_boomerang"
+],
+"goldBoots": [
+"Gold Boots",
+"Armour",
+"golden_boots"
+],
+"goldCarrot": [
+"Gold Carrot",
+"Chargeable",
+"gold_carrot"
+],
+"goldChestplate": [
+"Gold Chestplate",
+"Armour",
+"golden_chestplate"
+],
+"goldClub": [
+"Gold Club",
+"Tool",
+"gold_club"
+],
+"goldCoin": [
+"Gold Coin",
+"Item",
+"gold_coin"
+],
+"goldCrop": [
+"Gold Crop",
+"Item",
+"gold_crop"
+],
+"goldCrossbowCharged": [
+"Gold Crossbow Charged",
+"Chargeable",
+"gold_crossbow_charged"
+],
+"goldDagger": [
+"Gold Dagger",
+"Tool",
+"gold_dagger"
+],
+"goldFragment": [
+"Gold Fragment",
+"Item",
+"gold_fragment"
+],
+"goldGauntlets": [
+"Gold Gauntlets",
+"Armour",
+"golden_gauntlets"
+],
+"goldHangGlider": [
+"Gold Hang Glider",
+"Item",
+"hang_glider_gold"
+],
+"goldHelmet": [
+"Gold Helmet",
+"Armour",
+"golden_helmet"
+],
+"goldHoe": [
+"Gold Hoe",
+"Tool",
+"golden_hoe"
+],
+"goldLeggings": [
+"Gold Leggings",
+"Armour",
+"golden_leggings"
+],
+"goldMace": [
+"Gold Mace",
+"Tool",
+"gold_mace"
+],
+"goldMelonSlice": [
+"Gold Melon Slice",
+"Chargeable",
+"glistering_melon_slice"
+],
+"goldMiningDrill": [
+"Gold Mining Drill",
+"Item",
+"off_roader"
+],
+"goldPickaxe": [
+"Gold Pickaxe",
+"Tool",
+"golden_pickaxe"
+],
+"goldSpade": [
+"Gold Spade",
+"Tool",
+"golden_shovel"
+],
+"goldSpear": [
+"Gold Spear",
+"Tool",
+"gold_spear"
+],
+"goldSword": [
+"Gold Sword",
+"Tool",
+"golden_sword"
+],
+"goldWatermelonSlice": [
+"Gold Watermelon Slice",
+"Chargeable",
+"glistering_watermelon_slice"
+],
+"goldWhip": [
+"Gold Whip",
+"Tool",
+"gold_whip"
+],
+"golemEye": [
+"Golem Eye",
+"Item",
+"golem_eye"
+],
+"golemPickaxe": [
+"Golem Pickaxe",
+"Tool",
+"golem_pickaxe"
+],
+"grassSnapper": [
+"Grass Snapper",
+"Item",
+"grass_snapper"
+],
+"grayWoodBoots": [
+"Gray Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"grayWoodChestplate": [
+"Gray Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"grayWoodGauntlets": [
+"Gray Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"grayWoodHelmet": [
+"Gray Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"grayWoodLeggings": [
+"Gray Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"greenStrongfish": [
+"Green Strongfish",
+"Item",
+"strongfish_green"
+],
+"greenWoodBoots": [
+"Green Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"greenWoodChestplate": [
+"Green Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"greenWoodGauntlets": [
+"Green Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"greenWoodHelmet": [
+"Green Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"greenWoodLeggings": [
+"Green Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"greenfinLoach": [
+"Greenfin Loach",
+"Item",
+"greenfin_loach"
+],
+"grenadeLauncher": [
+"Grenade Launcher",
+"FullAuto",
+"grenade_launcher"
+],
+"hastePotion": [
+"Haste Potion",
+"Chargeable",
+"haste_potion"
+],
+"hastePotionII": [
+"Haste Potion II",
+"Chargeable",
+"haste_potion"
+],
+"hatchetfish": [
+"Hatchetfish",
+"Item",
+"hatchetfish"
+],
+"heatResistancePotion": [
+"Heat Resistance Potion",
+"Chargeable",
+"heat_resistance_potion"
+],
+"heatwarpFlounder": [
+"Heatwarp Flounder",
+"Item",
+"heatwarp_flounder"
+],
+"hovercraft": [
+"Hovercraft",
+"Item",
+"hovercraft"
+],
+"iceBridge": [
+"Ice Bridge",
+"Item",
+"ice_bridge"
+],
+"iceSpinedNotothenia": [
+"Ice Spined Notothenia",
+"Item",
+"ice_spined_notothenia"
+],
+"iceball": [
+"Iceball",
+"Item",
+"iceball"
+],
+"iceshelfSkate": [
+"Iceshelf Skate",
+"Item",
+"iceshelf_skate"
+],
+"icySculpin": [
+"Icy Sculpin",
+"Item",
+"icy_sculpin"
+],
+"instantDamagePotion": [
+"Instant Damage Potion",
+"Chargeable",
+"instant_damage_potion"
+],
+"instantDamagePotionII": [
+"Instant Damage Potion II",
+"Chargeable",
+"instant_damage_potion"
+],
+"instantHealingPotion": [
+"Instant Healing Potion",
+"Chargeable",
+"heal_potion"
+],
+"instantHealingPotionII": [
+"Instant Healing Potion II",
+"Chargeable",
+"heal_potion"
+],
+"invisibilityPotion": [
+"Invisibility Potion",
+"Chargeable",
+"invisibility_potion"
+],
+"ironAxe": [
+"Iron Axe",
+"Tool",
+"iron_axe"
+],
+"ironBar": [
+"Iron Bar",
+"Item",
+"iron_ingot"
+],
+"ironBoomerang": [
+"Iron Boomerang",
+"Tool",
+"iron_boomerang"
+],
+"ironBoots": [
+"Iron Boots",
+"Armour",
+"iron_boots"
+],
+"ironChestplate": [
+"Iron Chestplate",
+"Armour",
+"iron_chestplate"
+],
+"ironClub": [
+"Iron Club",
+"Tool",
+"iron_club"
+],
+"ironCrossbowCharged": [
+"Iron Crossbow Charged",
+"Chargeable",
+"iron_crossbow_charged"
+],
+"ironDagger": [
+"Iron Dagger",
+"Tool",
+"iron_dagger"
+],
+"ironFragment": [
+"Iron Fragment",
+"Item",
+"iron_fragment"
+],
+"ironGauntlets": [
+"Iron Gauntlets",
+"Armour",
+"iron_gauntlets"
+],
+"ironHangGlider": [
+"Iron Hang Glider",
+"Item",
+"hang_glider_iron"
+],
+"ironHelmet": [
+"Iron Helmet",
+"Armour",
+"iron_helmet"
+],
+"ironHoe": [
+"Iron Hoe",
+"Tool",
+"iron_hoe"
+],
+"ironLeggings": [
+"Iron Leggings",
+"Armour",
+"iron_leggings"
+],
+"ironMace": [
+"Iron Mace",
+"Tool",
+"iron_mace"
+],
+"ironMiningDrill": [
+"Iron Mining Drill",
+"Item",
+"off_roader"
+],
+"ironPickaxe": [
+"Iron Pickaxe",
+"Tool",
+"iron_pickaxe"
+],
+"ironSpade": [
+"Iron Spade",
+"Tool",
+"iron_shovel"
+],
+"ironSpear": [
+"Iron Spear",
+"Tool",
+"iron_spear"
+],
+"ironSword": [
+"Iron Sword",
+"Tool",
+"iron_sword"
+],
+"ironWhip": [
+"Iron Whip",
+"Tool",
+"iron_whip"
+],
+"jumpPotion": [
+"Jump Potion",
+"Chargeable",
+"jump_potion"
+],
+"jumpPotionII": [
+"Jump Potion II",
+"Chargeable",
+"jump_potion"
+],
+"jungleSpinefish": [
+"Jungle Spinefish",
+"Item",
+"jungle_spinefish"
+],
+"knightHeart": [
+"Knight Heart",
+"Item",
+"knight_heart"
+],
+"knightSword": [
+"Knight Sword",
+"Tool",
+"knight_sword"
+],
+"knockbackPotion": [
+"Knockback Potion",
+"Chargeable",
+"knockback_potion"
+],
+"lavaBucket": [
+"Lava Bucket",
+"Item",
+"lava_bucket"
+],
+"lavaflowTrout": [
+"Lavaflow Trout",
+"Item",
+"lavaflow_trout"
+],
+"lavawakeSlopefish": [
+"Lavawake Slopefish",
+"Item",
+"lavawake_slopefish"
+],
+"leather": [
+"Leather",
+"Item",
+"leather"
+],
+"lettuce": [
+"Lettuce",
+"Item",
+"lettuce"
+],
+"lightBlueCar": [
+"Light Blue Car",
+"Item",
+"light_blue_car"
+],
+"lightBlueWoodBoots": [
+"Light Blue Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"lightBlueWoodChestplate": [
+"Light Blue Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"lightBlueWoodGauntlets": [
+"Light Blue Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"lightBlueWoodHelmet": [
+"Light Blue Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"lightBlueWoodLeggings": [
+"Light Blue Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"lightGrayWoodBoots": [
+"Light Gray Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"lightGrayWoodChestplate": [
+"Light Gray Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"lightGrayWoodGauntlets": [
+"Light Gray Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"lightGrayWoodHelmet": [
+"Light Gray Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"lightGrayWoodLeggings": [
+"Light Gray Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"limeWoodBoots": [
+"Lime Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"limeWoodChestplate": [
+"Lime Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"limeWoodGauntlets": [
+"Lime Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"limeWoodHelmet": [
+"Lime Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"limeWoodLeggings": [
+"Lime Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"lunite": [
+"Lunite",
+"Item",
+"lunite"
+],
+"magentaWoodBoots": [
+"Magenta Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"magentaWoodChestplate": [
+"Magenta Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"magentaWoodGauntlets": [
+"Magenta Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"magentaWoodHelmet": [
+"Magenta Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"magentaWoodLeggings": [
+"Magenta Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"magmaSardinella": [
+"Magma Sardinella",
+"Item",
+"magma_sardinella"
+],
+"magmaTrout": [
+"Magma Trout",
+"Item",
+"magma_trout"
+],
+"manglerCatfish": [
+"Mangler Catfish",
+"Item",
+"mangler_catfish"
+],
+"mango": [
+"Mango",
+"Item",
+"mango"
+],
+"mangroveHerring": [
+"Mangrove Herring",
+"Item",
+"mangrove_herring"
+],
+"maplePlanksBridge": [
+"Maple Planks Bridge",
+"Item",
+"maple_planks_bridge"
+],
+"marbledMorayCod": [
+"Marbled Moray Cod",
+"Item",
+"marbled_moray_cod"
+],
+"meatyBone": [
+"Meaty Bone",
+"Chargeable",
+"meaty_bone"
+],
+"medkit": [
+"Medkit",
+"Item",
+"medkit"
+],
+"melonSlice": [
+"Melon Slice",
+"Chargeable",
+"melon_slice"
+],
+"messyStoneBridge": [
+"Messy Stone Bridge",
+"Item",
+"messy_stone_bridge"
+],
+"militaryBoots": [
+"Military Boots",
+"Armour",
+"military_boots"
+],
+"militaryChestplate": [
+"Military Chestplate",
+"Armour",
+"military_chestplate"
+],
+"militaryGauntlets": [
+"Military Gauntlets",
+"Armour",
+"military_gauntlets"
+],
+"militaryHelmet": [
+"Military Helmet",
+"Armour",
+"military_helmet"
+],
+"militaryLeggings": [
+"Military Leggings",
+"Armour",
+"military_leggings"
+],
+"milkPotion": [
+"Milk Potion",
+"Chargeable",
+"milk_potion"
+],
+"miningGrenade": [
+"Mining Grenade",
+"Item",
+"mining_grenade"
+],
+"miningYieldPotion": [
+"Mining Yield Potion",
+"Chargeable",
+"mining_yield_potion"
+],
+"miningYieldPotionII": [
+"Mining Yield Potion II",
+"Chargeable",
+"mining_yield_potion"
+],
+"mirebackCarp": [
+"Mireback Carp",
+"Item",
+"mireback_carp"
+],
+"mobCatcher": [
+"Mob Catcher",
+"Item",
+"mob_catcher"
+],
+"moltenLotellaCod": [
+"Molten Lotella Cod",
+"Item",
+"molten_lotella_cod"
+],
+"moonStrongfish": [
+"Moon Strongfish",
+"Item",
+"strongfish_moon"
+],
+"moonfish": [
+"Moonfish",
+"Item",
+"moonfish"
+],
+"moonlitBoomerangFish": [
+"Moonlit Boomerang Fish",
+"Item",
+"moonlit_boomerang_fish"
+],
+"moonstone": [
+"Moonstone",
+"Item",
+"moonstone"
+],
+"moonstoneAxe": [
+"Moonstone Axe",
+"Tool",
+"moonstone_axe"
+],
+"moonstoneBoomerang": [
+"Moonstone Boomerang",
+"Tool",
+"moonstone_boomerang"
+],
+"moonstoneClub": [
+"Moonstone Club",
+"Tool",
+"moonstone_club"
+],
+"moonstoneDagger": [
+"Moonstone Dagger",
+"Tool",
+"moonstone_dagger"
+],
+"moonstoneFragment": [
+"Moonstone Fragment",
+"Item",
+"moonstone_fragment"
+],
+"moonstoneMace": [
+"Moonstone Mace",
+"Tool",
+"moonstone_mace"
+],
+"moonstoneMiningDrill": [
+"Moonstone Mining Drill",
+"Item",
+"off_roader"
+],
+"moonstoneOrb": [
+"Moonstone Orb",
+"Item",
+"moonstone_orb"
+],
+"moonstonePickaxe": [
+"Moonstone Pickaxe",
+"Tool",
+"moonstone_pickaxe"
+],
+"moonstonePupfish": [
+"Moonstone Pupfish",
+"Chargeable",
+"moonstone_pupfish"
+],
+"moonstoneRemote": [
+"Moonstone Remote",
+"Item",
+"moonstone_remote"
+],
+"moonstoneRemoteExplosive": [
+"Moonstone Remote Explosive",
+"Item",
+"moonstone_remote_explosive"
+],
+"moonstoneSpear": [
+"Moonstone Spear",
+"Tool",
+"moonstone_spear"
+],
+"moonstoneWhip": [
+"Moonstone Whip",
+"Tool",
+"moonstone_whip"
+],
+"mossbackArapaima": [
+"Mossback Arapaima",
+"Item",
+"mossback_arapaima"
+],
+"mudbellyTilapia": [
+"Mudbelly Tilapia",
+"Chargeable",
+"mudbelly_tilapia"
+],
+"mudlinePerch": [
+"Mudline Perch",
+"Item",
+"mudline_perch"
+],
+"murkStingray": [
+"Murk Stingray",
+"Item",
+"murk_stingray"
+],
+"murkborneRay": [
+"Murkborne Ray",
+"Item",
+"murkborne_ray"
+],
+"nameTag": [
+"Name Tag",
+"Item",
+"name_tag"
+],
+"needlefish": [
+"Needlefish",
+"Item",
+"needlefish"
+],
+"nomaiMoray": [
+"Nomai Moray",
+"Item",
+"nomai_moray"
+],
+"northernWolffish": [
+"Northern Wolffish",
+"Item",
+"northern_wolffish"
+],
+"oarfish": [
+"Oarfish",
+"Item",
+"oarfish"
+],
+"oats": [
+"Oats",
+"Chargeable",
+"oats"
+],
+"offRoader": [
+"Off Roader",
+"Item",
+"off_roader"
+],
+"omelette": [
+"Omelette",
+"Item",
+"omelette"
+],
+"onion": [
+"Onion",
+"Item",
+"onion"
+],
+"orangeWoodBoots": [
+"Orange Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"orangeWoodChestplate": [
+"Orange Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"orangeWoodGauntlets": [
+"Orange Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"orangeWoodHelmet": [
+"Orange Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"orangeWoodLeggings": [
+"Orange Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"paleiceRockcod": [
+"Paleice Rockcod",
+"Item",
+"paleice_rockcod"
+],
+"pear": [
+"Pear",
+"Chargeable",
+"pear"
+],
+"pearlescentMoonfish": [
+"Pearlescent Moonfish",
+"Item",
+"pearlescent_moonfish"
+],
+"pebble": [
+"Pebble",
+"Item",
+"pebble"
+],
+"permafrostHalibut": [
+"Permafrost Halibut",
+"Item",
+"permafrost_halibut"
+],
+"pinkWoodBoots": [
+"Pink Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"pinkWoodChestplate": [
+"Pink Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"pinkWoodGauntlets": [
+"Pink Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"pinkWoodHelmet": [
+"Pink Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"pinkWoodLeggings": [
+"Pink Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"pithead": [
+"Pithead",
+"Item",
+"pithead"
+],
+"plum": [
+"Plum",
+"Chargeable",
+"plum"
+],
+"poisonPotion": [
+"Poison Potion",
+"Chargeable",
+"poison"
+],
+"poisonPotionII": [
+"Poison Potion II",
+"Chargeable",
+"poison"
+],
+"polarflashElectron": [
+"Polarflash Electron",
+"Item",
+"polarflash_electron"
+],
+"poop": [
+"Poop",
+"Item",
+"poop"
+],
+"porridge": [
+"Porridge",
+"Chargeable",
+"porridge"
+],
+"pumpkinPie": [
+"Pumpkin Pie",
+"Chargeable",
+"pumpkin_pie"
+],
+"purpleWoodBoots": [
+"Purple Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"purpleWoodChestplate": [
+"Purple Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"purpleWoodGauntlets": [
+"Purple Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"purpleWoodHelmet": [
+"Purple Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"purpleWoodLeggings": [
+"Purple Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"pyroclastEel": [
+"Pyroclast Eel",
+"Item",
+"pyroclast_eel"
+],
+"pyroscaleGrouper": [
+"Pyroscale Grouper",
+"Item",
+"pyroscale_grouper"
+],
+"rainbowFirecracker": [
+"Rainbow Firecracker",
+"Item",
+"firecracker_rainbow"
+],
+"rainbowFirecrackerPebble": [
+"Rainbow Firecracker Pebble",
+"Item",
+"firecracker_pebble_rainbow"
+],
+"rainbowGuppy": [
+"Rainbow Guppy",
+"Item",
+"rainbow_guppy"
+],
+"rawBeef": [
+"Raw Beef",
+"Chargeable",
+"raw_beef"
+],
+"rawGold": [
+"Raw Gold",
+"Item",
+"raw_gold"
+],
+"rawIron": [
+"Raw Iron",
+"Item",
+"raw_iron"
+],
+"rawMutton": [
+"Raw Mutton",
+"Chargeable",
+"raw_mutton"
+],
+"rawPorkchop": [
+"Raw Porkchop",
+"Chargeable",
+"raw_porkchop"
+],
+"rawPotato": [
+"Raw Potato",
+"Chargeable",
+"raw_potato"
+],
+"rawVenison": [
+"Raw Venison",
+"Chargeable",
+"raw_venison"
+],
+"redCabbage": [
+"Red Cabbage",
+"Item",
+"red_cabbage"
+],
+"redPyreside": [
+"Red Pyreside",
+"Item",
+"red_pyreside"
+],
+"redSnapper": [
+"Red Snapper",
+"Item",
+"red_snapper"
+],
+"redStrongfish": [
+"Red Strongfish",
+"Item",
+"strongfish_red"
+],
+"redWoodBoots": [
+"Red Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"redWoodChestplate": [
+"Red Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"redWoodGauntlets": [
+"Red Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"redWoodHelmet": [
+"Red Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"redWoodLeggings": [
+"Red Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"reedglassMinnow": [
+"Reedglass Minnow",
+"Item",
+"reedglass_minnow"
+],
+"reefSardine": [
+"Reef Sardine",
+"Item",
+"reef_sardine"
+],
+"regenerationPotion": [
+"Regeneration Potion",
+"Chargeable",
+"regen_potion"
+],
+"regenerationPotionII": [
+"Regeneration Potion II",
+"Chargeable",
+"regen_potion"
+],
+"reinforcedBall": [
+"Reinforced Ball",
+"Item",
+"reinforced_ball"
+],
+"reinforcedPebble": [
+"Reinforced Pebble",
+"Item",
+"reinforced_pebble"
+],
+"rimesnoutedLancetfish": [
+"Rimesnouted Lancetfish",
+"Item",
+"rimesnouted_lancetfish"
+],
+"roastDinner": [
+"Roast Dinner",
+"Item",
+"roast_dinner"
+],
+"rootFlounder": [
+"Root Flounder",
+"Item",
+"root_flounder"
+],
+"rootPerch": [
+"Root Perch",
+"Item",
+"root_perch"
+],
+"rotslabEel": [
+"Rotslab Eel",
+"Item",
+"rotslab_eel"
+],
+"rottenBrain": [
+"Rotten Brain",
+"Chargeable",
+"rotten_brain"
+],
+"rottenFlesh": [
+"Rotten Flesh",
+"Chargeable",
+"rotten_flesh"
+],
+"rpg": [
+"Obby RPG",
+"FullAuto",
+"rpg"
+],
+"rustScad": [
+"Rust Scad",
+"Item",
+"rust_scad"
+],
+"saddle": [
+"Saddle",
+"Item",
+"saddle"
+],
+"salad": [
+"Salad",
+"Item",
+"salad"
+],
+"sandbellyPiranha": [
+"Sandbelly Piranha",
+"Chargeable",
+"sandbelly_piranha"
+],
+"scorchedSunfish": [
+"Scorched Sunfish",
+"Item",
+"scorched_sunfish"
+],
+"scoredDace": [
+"Scored Dace",
+"Item",
+"scored_dace"
+],
+"seahorse": [
+"Seahorse",
+"Item",
+"seahorse"
+],
+"shadebackRay": [
+"Shadeback Ray",
+"Item",
+"shadeback_ray"
+],
+"shadowDarter": [
+"Shadow Darter",
+"Item",
+"darter_shadow"
+],
+"shears": [
+"Shears",
+"Tool",
+"shears"
+],
+"sheepsMilk": [
+"s Milk",
+"Chargeable",
+"sheeps_milk"
+],
+"shieldPotion": [
+"Shield Potion",
+"Chargeable",
+"shield_potion"
+],
+"shieldPotionII": [
+"Shield Potion II",
+"Chargeable",
+"shield_potion"
+],
+"silverDragonfish": [
+"Silver Dragonfish",
+"Item",
+"silver_dragonfish"
+],
+"slownessPotion": [
+"Slowness Potion",
+"Chargeable",
+"slowness_potion"
+],
+"slownessPotionII": [
+"Slowness Potion II",
+"Chargeable",
+"slowness_potion"
+],
+"smokeGrenade": [
+"Smoke Grenade",
+"Item",
+"smoke_grenade"
+],
+"snakehead": [
+"Snakehead",
+"Item",
+"snakehead"
+],
+"snowHaddock": [
+"Snow Haddock",
+"Item",
+"snow_haddock"
+],
+"snowball": [
+"Snowball",
+"Item",
+"snowball"
+],
+"snowdash": [
+"Snowdash",
+"FullAuto",
+"snowdash"
+],
+"speedPotion": [
+"Speed Potion",
+"Chargeable",
+"speed_potion"
+],
+"speedPotionII": [
+"Speed Potion II",
+"Chargeable",
+"speed_potion"
+],
+"speedboat": [
+"Speedboat",
+"Item",
+"speedboat"
+],
+"spikedBoots": [
+"Spiked Boots",
+"Armour",
+"spiked_boots"
+],
+"spinedStickleback": [
+"Spined Stickleback",
+"Item",
+"spined_stickleback"
+],
+"spiritSaddle": [
+"Spirit Saddle",
+"Item",
+"spirit_saddle"
+],
+"splashAuraXpPotion": [
+"Splash Aura XP Potion",
+"Item",
+"splash_aura_xp_potion"
+],
+"splashAuraXpPotionII": [
+"Splash Aura XP Potion II",
+"Item",
+"splash_aura_xp_potion"
+],
+"splashBrainRotPotion": [
+"Splash Brain Rot Potion",
+"Item",
+"splash_brain_rot_potion"
+],
+"splashDefensePotion": [
+"Splash Defense Potion",
+"Item",
+"splash_defense_potion"
+],
+"splashDefensePotionII": [
+"Splash Defense Potion II",
+"Item",
+"splash_defense_potion"
+],
+"splashDoubleJumpPotion": [
+"Splash Double Jump Potion",
+"Item",
+"splash_double_jump_potion"
+],
+"splashHastePotion": [
+"Splash Haste Potion",
+"Item",
+"splash_haste_potion"
+],
+"splashHastePotionII": [
+"Splash Haste Potion II",
+"Item",
+"splash_haste_potion"
+],
+"splashHeatResistancePotion": [
+"Splash Heat Resistance Potion",
+"Item",
+"splash_heat_resistance_potion"
+],
+"splashInstantDamagePotion": [
+"Splash Instant Damage Potion",
+"Item",
+"splash_instant_damage_potion"
+],
+"splashInstantDamagePotionII": [
+"Splash Instant Damage Potion II",
+"Item",
+"splash_instant_damage_potion"
+],
+"splashInstantHealingPotion": [
+"Splash Instant Healing Potion",
+"Item",
+"splash_heal_potion"
+],
+"splashInstantHealingPotionII": [
+"Splash Instant Healing Potion II",
+"Item",
+"splash_heal_potion"
+],
+"splashInvisibilityPotion": [
+"Splash Invisibility Potion",
+"Item",
+"splash_invisibility_potion"
+],
+"splashJumpPotion": [
+"Splash Jump Potion",
+"Item",
+"splash_jump_potion"
+],
+"splashJumpPotionII": [
+"Splash Jump Potion II",
+"Item",
+"splash_jump_potion"
+],
+"splashKnockbackPotion": [
+"Splash Knockback Potion",
+"Item",
+"splash_knockback_potion"
+],
+"splashKnockbackPotionII": [
+"Splash Knockback Potion II",
+"Item",
+"splash_knockback_potion"
+],
+"splashMilkPotion": [
+"Splash Milk Potion",
+"Item",
+"splash_milk_potion"
+],
+"splashMiningYieldPotion": [
+"Splash Mining Yield Potion",
+"Item",
+"splash_mining_yield_potion"
+],
+"splashMiningYieldPotionII": [
+"Splash Mining Yield Potion II",
+"Item",
+"splash_mining_yield_potion"
+],
+"splashPoisonPotion": [
+"Splash Poison Potion",
+"Item",
+"splash_poison"
+],
+"splashPoisonPotionII": [
+"Splash Poison Potion II",
+"Item",
+"splash_poison"
+],
+"splashRegenerationPotion": [
+"Splash Regeneration Potion",
+"Item",
+"splash_regen_potion"
+],
+"splashRegenerationPotionII": [
+"Splash Regeneration Potion II",
+"Item",
+"splash_regen_potion"
+],
+"splashShieldPotion": [
+"Splash Shield Potion",
+"Item",
+"splash_shield_potion"
+],
+"splashShieldPotionII": [
+"Splash Shield Potion II",
+"Item",
+"splash_shield_potion"
+],
+"splashSlownessPotion": [
+"Splash Slowness Potion",
+"Item",
+"splash_slowness_potion"
+],
+"splashSlownessPotionII": [
+"Splash Slowness Potion II",
+"Item",
+"splash_slowness_potion"
+],
+"splashSpeedPotion": [
+"Splash Speed Potion",
+"Item",
+"splash_speed_potion"
+],
+"splashSpeedPotionII": [
+"Splash Speed Potion II",
+"Item",
+"splash_speed_potion"
+],
+"splashStrengthPotion": [
+"Splash Strength Potion",
+"Item",
+"splash_strength_potion"
+],
+"splashStrengthPotionII": [
+"Splash Strength Potion II",
+"Item",
+"splash_strength_potion"
+],
+"splashWeaknessPotion": [
+"Splash Weakness Potion",
+"Item",
+"splash_weakness_potion"
+],
+"splashWeaknessPotionII": [
+"Splash Weakness Potion II",
+"Item",
+"splash_weakness_potion"
+],
+"splashXRayVisionPotion": [
+"Ray Vision Potion",
+"Item",
+"splash_x_ray_vision_potion"
+],
+"steak": [
+"Steak",
+"Chargeable",
+"steak"
+],
+"stick": [
+"Stick",
+"Item",
+"stick"
+],
+"stoneAxe": [
+"Stone Axe",
+"Tool",
+"stone_axe"
+],
+"stoneBoomerang": [
+"Stone Boomerang",
+"Tool",
+"stone_boomerang"
+],
+"stoneClub": [
+"Stone Club",
+"Tool",
+"stone_club"
+],
+"stoneCrossbowCharged": [
+"Stone Crossbow Charged",
+"Chargeable",
+"stone_crossbow_charged"
+],
+"stoneDagger": [
+"Stone Dagger",
+"Tool",
+"stone_dagger"
+],
+"stoneGrouper": [
+"Stone Grouper",
+"Item",
+"stone_grouper"
+],
+"stoneHoe": [
+"Stone Hoe",
+"Tool",
+"stone_hoe"
+],
+"stoneMace": [
+"Stone Mace",
+"Tool",
+"stone_mace"
+],
+"stonePickaxe": [
+"Stone Pickaxe",
+"Tool",
+"stone_pickaxe"
+],
+"stoneSpade": [
+"Stone Spade",
+"Tool",
+"stone_shovel"
+],
+"stoneSpear": [
+"Stone Spear",
+"Tool",
+"stone_spear"
+],
+"stoneSword": [
+"Stone Sword",
+"Tool",
+"stone_sword"
+],
+"stoneWhip": [
+"Stone Whip",
+"Tool",
+"stone_whip"
+],
+"strengthPotion": [
+"Strength Potion",
+"Chargeable",
+"strength_potion"
+],
+"strengthPotionII": [
+"Strength Potion II",
+"Chargeable",
+"strength_potion"
+],
+"stuffedPepper": [
+"Stuffed Pepper",
+"Item",
+"stuffed_pepper"
+],
+"sumpbackCarp": [
+"Sumpback Carp",
+"Item",
+"sumpback_carp"
+],
+"sunsetMinnow": [
+"Sunset Minnow",
+"Item",
+"sunset_minnow"
+],
+"superRpg": [
+"Super RPG",
+"FullAuto",
+"super_rpg"
+],
+"sushi": [
+"Sushi",
+"Item",
+"sushi"
+],
+"tarpon": [
+"Tarpon",
+"Item",
+"tarpon"
+],
+"teleportationPotion": [
+"Teleportation Potion",
+"Chargeable",
+"teleportation_potion"
+],
+"threadfinBream": [
+"Threadfin Bream",
+"Item",
+"threadfin_bream"
+],
+"tomato": [
+"Tomato",
+"Item",
+"tomato"
+],
+"toxinBall": [
+"Toxin Ball",
+"Item",
+"toxin_ball"
+],
+"triPointedNeedlefish": [
+"Pointed Needlefish",
+"Item",
+"tri_pointed_needlefish"
+],
+"truffle": [
+"Truffle",
+"Chargeable",
+"truffle"
+],
+"truffleOil": [
+"Truffle Oil",
+"Chargeable",
+"truffle_oil"
+],
+"updraft": [
+"Updraft",
+"FullAuto",
+"updraft"
+],
+"vegetableSoup": [
+"Vegetable Soup",
+"Item",
+"veg_soup"
+],
+"volcanicCatfish": [
+"Volcanic Catfish",
+"Item",
+"volcanic_catfish"
+],
+"volcanicSemperi": [
+"Volcanic Semperi",
+"Item",
+"volcanic_semperi"
+],
+"waterBottle": [
+"Water Bottle",
+"Chargeable",
+"water_bottle"
+],
+"waterBucket": [
+"Water Bucket",
+"Item",
+"water_bucket"
+],
+"watermelonSlice": [
+"Watermelon Slice",
+"Chargeable",
+"watermelon_slice"
+],
+"weaknessPotion": [
+"Weakness Potion",
+"Chargeable",
+"weakness_potion"
+],
+"weaknessPotionII": [
+"Weakness Potion II",
+"Chargeable",
+"weakness_potion"
+],
+"wheatfish": [
+"Wheatfish",
+"Chargeable",
+"wheatfish"
+],
+"whiteWoodBoots": [
+"White Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"whiteWoodChestplate": [
+"White Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"whiteWoodGauntlets": [
+"White Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"whiteWoodHelmet": [
+"White Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"whiteWoodLeggings": [
+"White Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"woodAxe": [
+"Wood Axe",
+"Tool",
+"wooden_axe"
+],
+"woodBoomerang": [
+"Wood Boomerang",
+"Tool",
+"wood_boomerang"
+],
+"woodBoots": [
+"Wood Boots",
+"Armour",
+"wood_boots"
+],
+"woodChestplate": [
+"Wood Chestplate",
+"Armour",
+"wood_chestplate"
+],
+"woodClub": [
+"Wood Club",
+"Tool",
+"wood_club"
+],
+"woodCrossbowCharged": [
+"Wood Crossbow Charged",
+"Chargeable",
+"wood_crossbow_charged"
+],
+"woodDagger": [
+"Wood Dagger",
+"Tool",
+"wood_dagger"
+],
+"woodGauntlets": [
+"Wood Gauntlets",
+"Armour",
+"wood_gauntlets"
+],
+"woodHangGlider": [
+"Wood Hang Glider",
+"Item",
+"hang_glider"
+],
+"woodHelmet": [
+"Wood Helmet",
+"Armour",
+"wood_helmet"
+],
+"woodHoe": [
+"Wood Hoe",
+"Tool",
+"wooden_hoe"
+],
+"woodLeggings": [
+"Wood Leggings",
+"Armour",
+"wood_leggings"
+],
+"woodMace": [
+"Wood Mace",
+"Tool",
+"wood_mace"
+],
+"woodPickaxe": [
+"Wood Pickaxe",
+"Tool",
+"wooden_pickaxe"
+],
+"woodSpade": [
+"Wood Spade",
+"Tool",
+"wooden_shovel"
+],
+"woodSpear": [
+"Wood Spear",
+"Tool",
+"wood_spear"
+],
+"woodSword": [
+"Wood Sword",
+"Tool",
+"wooden_sword"
+],
+"woodWhip": [
+"Wood Whip",
+"Tool",
+"wood_whip"
+],
+"worldBuilderWand": [
+"WorldBuilder Wand",
+"Item",
+"worldbuilder_wand"
+],
+"xRayVisionPotion": [
+"Ray Vision Potion",
+"Chargeable",
+"x_ray_vision_potion"
+],
+"yellowWoodBoots": [
+"Yellow Wood Boots",
+"GrayscaleArmour",
+"wood_boots"
+],
+"yellowWoodChestplate": [
+"Yellow Wood Chestplate",
+"GrayscaleArmour",
+"wood_chestplate"
+],
+"yellowWoodGauntlets": [
+"Yellow Wood Gauntlets",
+"GrayscaleArmour",
+"wood_gauntlets"
+],
+"yellowWoodHelmet": [
+"Yellow Wood Helmet",
+"GrayscaleArmour",
+"wood_helmet"
+],
+"yellowWoodLeggings": [
+"Yellow Wood Leggings",
+"GrayscaleArmour",
+"wood_leggings"
+],
+"yoghurtPot": [
+"Yoghurt Pot",
+"Chargeable",
+"yoghurt_pot"
+]
+}

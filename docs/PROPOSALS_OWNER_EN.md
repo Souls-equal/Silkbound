@@ -6,13 +6,13 @@
 
 ## Proposed shared foundation
 
-- Keep build 51 as the Chapter I comparison point and build 27 as a **reference** for later chapters, without assuming they are interchangeable. First inventory saves, hooks, coordinates and gameplay differences; do not replace production World Code before validation.
+- **Owner-confirmed development baseline: [build 27](../world-code/HOLLOWREACH_CAMPAIGN_27_WORLD_CODE.js)**, identical to the supplied file. According to the owner, later versions, including build 51, did not work: use them only as historical references and do not automatically reintroduce their changes. First inventory saves, hooks, coordinates and gameplay differences; do not replace production World Code before validation.
 - Build one World Code layer that owns the callbacks (`tick`, join/leave, interactions, purchases) and delegates to individual systems. Code blocks trigger actions; they must not overwrite callbacks or share global player progression. The [Bloxd documentation](https://bloxd.io/docs/getting-started) distinguishes click-run code blocks from persistent World Code.
 - First deliverable in a test world: one chapter playable end to end, with the minimum systems, reproducible automated tests and in-game desktop/mobile checks. Keep a rollback version and back up the world before migration.
 
 ## 1. Animations, cutscenes and opening animation
 
-**Current state.** Build 51 retains an opening scene; the [historical README](README.txt) and [camera notes](MOONWEAVER_GAMECAMERA_NOTES.md) suggest approaches, but do not currently prove that every scene works. The API documents [`animateEntity`](https://bloxd.io/docs/api-reference#animateEntity) and the [`gameCamera`](https://bloxd.io/docs/client-options#gameCamera) option. Rendering and limitations must be tested in the target world.
+**Current state.** Build 27 contains an opening scene; the [historical README](README.txt) and [camera notes](MOONWEAVER_GAMECAMERA_NOTES.md) suggest approaches, but do not currently prove that every scene works. The API documents [`animateEntity`](https://bloxd.io/docs/api-reference#animateEntity) and the [`gameCamera`](https://bloxd.io/docs/client-options#gameCamera) option. Rendering and limitations must be tested in the target world.
 
 **Proposal.** Play one short, skippable opening on the first campaign launch, followed by brief cutscenes at key moments. A per-player controller manages preparation, playback, skipping, completion and cleanup; it restores the camera, HUD and controls even after death, disconnect or error. Offer a way to replay the opening without repeating it on every room entry. Diagnose and reuse existing scenes and animations rather than rewriting everything.
 
@@ -22,7 +22,7 @@
 
 ## 2. Playable chapters, difficulties and launch code blocks
 
-**Current state.** The [three-chapter specification](HOLLOWREACH_3_CHAPTER_SPEC.md) describes a narrative direction; build 51 targets Chapter I and build 27 retains more content. The kernel and blocks in `src/rooms/` and `code-blocks/chapter-1/` are experimental, not demonstrably integrated into build 51.
+**Current state.** The [three-chapter specification](HOLLOWREACH_3_CHAPTER_SPEC.md) describes a narrative direction; build 51 targets Chapter I and build 27 retains more content. The kernel and blocks in `src/rooms/` and `code-blocks/chapter-1/` are experimental, not demonstrably integrated into build 27; build 51 must not be used as the baseline.
 
 **Proposal.** Add a hub selector: unlocked chapter → difficulty → confirmation → instance/lane and state for the player or group. A launch block sends a validated request to World Code; it does not contain the game logic or progression by itself. Separate room data, bounds, enemies and rewards from shared rules. Start with Normal and Hard, with configurable health/damage modifiers and rewards; do not set final numbers before balancing. Persist unlocks and best completions; clean up entities and release the lane when a run ends or a player leaves.
 
@@ -72,7 +72,7 @@
 
 ## 7. Tutorial and arrows
 
-**Current state.** The campaign already contains tutorial elements; [HOLLOWREACH_FORWARD](HOLLOWREACH_FORWARD.md) mentions `setDirectionArrow` and clearing arrows. The exact build 51 logic and APIs used must be confirmed during the audit.
+**Current state.** The campaign already contains tutorial elements; [HOLLOWREACH_FORWARD](HOLLOWREACH_FORWARD.md) mentions `setDirectionArrow` and clearing arrows. The exact build 27 logic and APIs used must be confirmed during the audit.
 
 **Proposal.** A short, contextual and optional tutorial: movement/interactions → combat → first room → return to hub → forge/crates when available. Track one step per player with an objective and arrow to a known target; clear or update it on completion, skip, death and departure. Allow replay from the Guide; do not block indefinitely if a target is not loaded.
 

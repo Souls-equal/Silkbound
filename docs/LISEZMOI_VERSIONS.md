@@ -1,5 +1,9 @@
 # Hollowreach — dernières versions des fichiers importants
 
+> **Mise à jour — choix de l'owner :** ce document est historique. Les versions ultérieures, dont la 51, ne fonctionnaient pas selon l'owner. La base à poursuivre est le [build 27](../world-code/HOLLOWREACH_CAMPAIGN_27_WORLD_CODE.js), identique au fichier fourni par l'utilisateur. Les recommandations ci-dessous de privilégier le build 51 sont donc périmées.
+
+> **Owner update:** This is a historical document. According to the owner, later builds including 51 did not work; continue from [build 27](../world-code/HOLLOWREACH_CAMPAIGN_27_WORLD_CODE.js), which is identical to the supplied file. The recommendations below to use build 51 are obsolete.
+
 Extrait de `workspace-01a1dead….zip` (2 861 fichiers, 65 Mo) → ce dossier (≈ 390 fichiers, ≈ 7 Mo).
 Règle : pour chaque « famille » de fichiers numérotés (builds de campagne, UI V1…V22, Steward / Guide / Hall, Forge…), on ne garde que la plus récente. Les doublons exacts (même contenu) ont été retirés.
 

@@ -6,13 +6,13 @@ Français | [English](PROPOSALS_OWNER_EN.md)
 
 ## Base commune proposée
 
-- Garder le build 51 comme point de comparaison du chapitre I, et le build 27 comme **référence** des chapitres suivants, sans supposer qu'ils sont interchangeables. Inventorier d'abord les sauvegardes, hooks, coordonnées et différences de gameplay ; ne pas remplacer le code du monde de production avant validation.
+- **Base de développement confirmée par l'owner : le [build 27](../world-code/HOLLOWREACH_CAMPAIGN_27_WORLD_CODE.js)**, identique au fichier transmis. Les versions ultérieures, dont le build 51, ne fonctionnaient pas selon l'owner : ne les utiliser qu'à titre de référence historique, sans réintroduire leurs modifications automatiquement. Inventorier d'abord les sauvegardes, hooks, coordonnées et différences de gameplay ; ne pas remplacer le code du monde de production avant validation.
 - Construire une seule couche World Code qui possède les callbacks (`tick`, entrée/sortie, interactions, achats), puis délègue aux systèmes. Les blocs déclenchent des actions ; ils ne doivent pas écraser les callbacks ou partager une progression globale entre joueurs. La [documentation Bloxd](https://bloxd.io/docs/getting-started) distingue bien blocs au clic et World Code permanent.
 - Première livraison en monde de test : un chapitre jouable de bout en bout, avec les systèmes minimums, tests automatisés reproductibles et vérification PC/mobile en jeu. Conserver une version de retour arrière et sauvegarder le monde avant migration.
 
 ## 1. Animations, cinématiques et animation de départ
 
-**Constat.** Le build 51 conserve une scène d'ouverture ; [README historique](README.txt) et [notes caméra](MOONWEAVER_GAMECAMERA_NOTES.md) décrivent des pistes, mais pas une preuve actuelle que toutes les scènes fonctionnent. L'API documente [`animateEntity`](https://bloxd.io/docs/api-reference#animateEntity) et l'option [`gameCamera`](https://bloxd.io/docs/client-options#gameCamera). Leur rendu et leurs limites doivent être testés dans le monde cible.
+**Constat.** Le build 27 contient une scène d'ouverture ; [README historique](README.txt) et [notes caméra](MOONWEAVER_GAMECAMERA_NOTES.md) décrivent des pistes, mais pas une preuve actuelle que toutes les scènes fonctionnent. L'API documente [`animateEntity`](https://bloxd.io/docs/api-reference#animateEntity) et l'option [`gameCamera`](https://bloxd.io/docs/client-options#gameCamera). Leur rendu et leurs limites doivent être testés dans le monde cible.
 
 **Proposition.** Une ouverture unique au premier lancement de la campagne, courte et skippable, puis des cinématiques brèves aux moments clés. Un contrôleur par joueur gère préparation, lecture, skip, fin et nettoyage ; il restaure caméra, HUD et contrôles même en cas de mort, déconnexion ou erreur. Prévoir une option pour revoir l'ouverture, sans la répéter à chaque entrée dans une salle. Réutiliser les scènes et animations existantes après diagnostic plutôt que tout réécrire.
 
@@ -22,7 +22,7 @@ Français | [English](PROPOSALS_OWNER_EN.md)
 
 ## 2. Chapitres jouables, difficultés et blocs de lancement
 
-**Constat.** La [spec trois chapitres](HOLLOWREACH_3_CHAPTER_SPEC.md) définit une intention narrative ; le build 51 vise le chapitre I et le build 27 conserve plus de contenu. Le noyau et les blocs de `src/rooms/` et `code-blocks/chapter-1/` sont expérimentaux, non intégrés de façon démontrée au 51.
+**Constat.** La [spec trois chapitres](HOLLOWREACH_3_CHAPTER_SPEC.md) définit une intention narrative ; le build 51 vise le chapitre I et le build 27 conserve plus de contenu. Le noyau et les blocs de `src/rooms/` et `code-blocks/chapter-1/` sont expérimentaux, non intégrés de façon démontrée au 27 ; le 51 ne doit pas être pris comme base.
 
 **Proposition.** Un sélecteur au hub : chapitre débloqué → difficulté → confirmation → instance/lane et état propres au joueur ou groupe. Le bloc de lancement transmet une demande validée au World Code ; il ne contient ni la logique ni la progression à lui seul. Séparer les données de salles, limites, ennemis et récompenses des règles communes. Commencer avec Normal et Difficile ; modificateurs de santé/dégâts et récompenses configurables, sans chiffres définitifs avant équilibrage. Garder les déblocages et meilleures réussites persistants ; nettoyer les entités et libérer la lane au départ.
 
@@ -72,7 +72,7 @@ Français | [English](PROPOSALS_OWNER_EN.md)
 
 ## 7. Tutoriel et flèches
 
-**Constat.** La campagne contient déjà des éléments de tutoriel ; [HOLLOWREACH_FORWARD](HOLLOWREACH_FORWARD.md) mentionne `setDirectionArrow` et sa suppression. La logique exacte du build 51 et les API utilisées sont à confirmer pendant l'audit.
+**Constat.** La campagne contient déjà des éléments de tutoriel ; [HOLLOWREACH_FORWARD](HOLLOWREACH_FORWARD.md) mentionne `setDirectionArrow` et sa suppression. La logique exacte du build 27 et les API utilisées sont à confirmer pendant l'audit.
 
 **Proposition.** Tutoriel court, contextuel et optionnel : déplacement/interactions → combat → première salle → retour au hub → forge/caisse quand disponibles. Une étape par joueur avec objectif et flèche vers une cible connue ; retirer ou mettre à jour l'indicateur à la validation, au skip, à la mort et au départ. Permettre de le relancer depuis le Guide ; ne pas bloquer indéfiniment si la cible n'est pas chargée.
 
